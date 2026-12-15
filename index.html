@@ -208,6 +208,7 @@ body.menu-open .mnav li a{transform:none}
 /* ---------- Face shape finder ---------- */
 .finder{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,5vw,5rem);align-items:center}
 .shapes{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0}
+@media (max-width:640px){.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.shape{flex-direction:column;gap:.35rem;padding:.75rem .2rem;border-radius:16px;font-size:.8rem;justify-content:center}.fc b{padding:.65rem .75rem;font-size:.95rem}.fc b span{display:none}}
 .shape{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.2rem;border-radius:100px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:.92rem;transition:.4s var(--ease)}
 .shape svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 .shape:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -215,12 +216,16 @@ body.menu-open .mnav li a{transform:none}
 .rec{min-height:110px}
 .rec h4{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-bottom:.4rem}
 .rec p{color:var(--ink-2);max-width:44ch}
-.stage{position:relative;aspect-ratio:1.25;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(0,0,0,.25);display:grid;place-items:center;overflow:hidden}
-.frames{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:4%;padding:0 6%;transition:opacity .4s,transform .7s var(--ease)}
-.frames{position:absolute;inset:0;padding:0}
-.frames img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.frames.swap{opacity:0;transform:translateY(20px) scale(.95)}
-.stage .lbl{position:absolute;z-index:2;left:18px;top:18px;padding:.4rem .9rem;border-radius:100px;background:#fff;border:1px solid var(--line);font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.stage{position:relative;border-radius:26px;background:#f6f6f6;padding:clamp(1.2rem,2.4vw,2rem)}
+.stage .lbl{display:flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem}
+.stage .lbl::before{content:"";width:24px;height:1.5px;background:var(--red)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.4vw,1.1rem);transition:opacity .4s,transform .6s var(--ease)}
+.frames.swap{opacity:0;transform:translateY(16px)}
+.fc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.fc:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
+.fc img{display:block;width:100%;aspect-ratio:5/4;object-fit:contain;mix-blend-mode:multiply}
+.fc b{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-top:1px solid var(--line);font-family:var(--serif);font-weight:500;font-size:1.05rem}
+.fc b span{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 
 /* ---------- Brands ---------- */
 .brands{background:var(--ink);color:#fff;overflow:hidden}
@@ -575,16 +580,16 @@ footer a:hover{color:#fff}
     <div>
       <span class="eyebrow">Frame Finder</span>
       <h2 class="h2" data-split>Find frames that <em>flatter your face.</em></h2>
-      <p class="lead" data-reveal>Explore our most-loved frame shapes — then let our opticians match the right one to your face in store.</p>
+      <p class="lead" data-reveal>Pick your face shape to see the frame styles that suit you best — then let our opticians perfect the fit in store.</p>
       <div class="shapes" role="tablist" data-reveal>
         <button class="shape on" data-i="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Round</button>
         <button class="shape" data-i="1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Square</button>
         <button class="shape" data-i="2"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10"/></svg>Oval</button>
         <button class="shape" data-i="3"><svg viewBox="0 0 24 24"><path d="M4 5h16l-3 10-5 6-5-6z"/></svg>Heart</button>
       </div>
-      <div class="rec" id="rec" aria-live="polite"><h4>Round frames</h4><p>A timeless, softer look that balances strong, angular features — great for square and heart-shaped faces.</p></div>
+      <div class="rec" id="rec" aria-live="polite"><h4>Round face</h4><p>Angular frames add definition and balance soft, rounded features.</p></div>
     </div>
-    <div class="stage" data-reveal><div class="frames" id="frames"><img src="assets/frame-round.jpg" alt="Round frames"></div><span class="lbl" id="frameLbl">Round</span></div>
+    <div class="stage" data-reveal><span class="lbl" id="frameLbl">Best frames for a round face</span><div class="frames" id="frames"><div class="fc"><img src="assets/frame-square.jpg" alt="Square frames"><b>Square <span>Suits you</span></b></div><div class="fc"><img src="assets/frame-wayfarer.jpg" alt="Wayfarer frames"><b>Wayfarer <span>Suits you</span></b></div></div></div>
   </div>
 </section>
 
@@ -874,23 +879,23 @@ footer a:hover{color:#fff}
 
   /* ---------- Frame finder ---------- */
   const REC = [
-    ['Round frames', 'A timeless, softer look that balances strong, angular features — great for square and heart-shaped faces.', 'round', 'Round'],
-    ['Square frames', 'Clean lines that add definition to softer features — great for round and oval faces.', 'square', 'Square'],
-    ['Oval frames', 'A balanced, versatile shape that suits almost every face — an easy everyday choice.', 'oval', 'Oval'],
-    ['Heart frames', 'A playful statement shape for sunglasses — fun, bold and made to stand out.', 'heart', 'Heart']
+    ['Round face', 'Angular frames add definition and balance soft, rounded features.', 'round', [['square', 'Square'], ['wayfarer', 'Wayfarer']]],
+    ['Square face', 'Curved frames soften a strong jawline and defined angles.', 'square', [['round', 'Round'], ['oval', 'Oval']]],
+    ['Oval face', 'Balanced proportions — almost any frame suits you. Classic shapes look great.', 'oval', [['aviator', 'Aviator'], ['square', 'Square']]],
+    ['Heart face', 'Frames lighter on top and wider at the bottom balance a broader forehead.', 'heart', [['aviator', 'Aviator'], ['round', 'Round']]]
   ];
+  ['square', 'wayfarer', 'round', 'oval', 'aviator'].forEach(k => { const i = new Image(); i.src = `assets/frame-${k}.jpg`; });
   const frames = $('#frames');
-  REC.forEach(r => { const i = new Image(); i.src = `assets/frame-${r[2]}.jpg`; });
   $$('.shape').forEach(b => b.addEventListener('click', () => {
     $$('.shape').forEach(x => x.classList.toggle('on', x === b));
-    const [t, p, list, lbl] = REC[+b.dataset.i];
+    const [t, p, face, list] = REC[+b.dataset.i];
     frames.classList.add('swap');
     setTimeout(() => {
-      frames.innerHTML = `<img src="assets/frame-${list}.jpg" alt="${lbl} frames">`;
-      $('#frameLbl').textContent = lbl;
-      $('#rec').innerHTML = `<h4>${t.replace('&', '&amp;')}</h4><p>${p}</p>`;
+      frames.innerHTML = list.map(([k, n]) => `<div class="fc"><img src="assets/frame-${k}.jpg" alt="${n} frames"><b>${n} <span>Suits you</span></b></div>`).join('');
+      $('#frameLbl').textContent = `Best frames for ${face === 'oval' ? 'an' : 'a'} ${face} face`;
+      $('#rec').innerHTML = `<h4>${t}</h4><p>${p}</p>`;
       frames.classList.remove('swap');
-    }, 320);
+    }, 300);
   }));
 
   /* ---------- FAQ ---------- */
