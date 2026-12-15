@@ -1,3 +1,5 @@
 .claude
 .git
 .gitignore
+.env.local
+.env*
