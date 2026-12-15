@@ -217,8 +217,10 @@ body.menu-open .mnav li a{transform:none}
 .rec p{color:var(--ink-2);max-width:44ch}
 .stage{position:relative;aspect-ratio:1.25;border-radius:26px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
 .stage::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fde5e7 0%,rgba(253,229,231,0) 70%)}
-.stage img{position:relative;width:76%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.22));transition:opacity .4s,transform .7s var(--ease)}
-.stage img.swap{opacity:0;transform:translateY(20px) rotate(-6deg) scale(.95)}
+.frames{position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:4%;padding:0 6%;transition:opacity .4s,transform .7s var(--ease)}
+.frames img{width:76%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.22))}
+.frames.multi img{width:30%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.2))}
+.frames.swap{opacity:0;transform:translateY(20px) scale(.95)}
 .stage .lbl{position:absolute;left:22px;bottom:20px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 
 /* ---------- Brands ---------- */
@@ -583,7 +585,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="rec" id="rec" aria-live="polite"><h4>Try: Wayfarer &amp; rectangular</h4><p>Angular frames add definition and balance softer, rounder features.</p></div>
     </div>
-    <div class="stage" data-reveal><img id="frameImg" src="assets/glasses-wayfarer.png" alt="Recommended frame style"><span class="lbl" id="frameLbl">Wayfarer</span></div>
+    <div class="stage" data-reveal><div class="frames" id="frames"><img src="assets/glasses-wayfarer.png" alt="Wayfarer frames"></div><span class="lbl" id="frameLbl">Wayfarer &amp; rectangular</span></div>
   </div>
 </section>
 
@@ -873,17 +875,24 @@ footer a:hover{color:#fff}
 
   /* ---------- Frame finder ---------- */
   const REC = [
-    ['Try: Wayfarer & rectangular', 'Angular frames add definition and balance softer, rounder features.', 'assets/glasses-wayfarer.png', 'Wayfarer'],
-    ['Try: Aviator & round', 'Curved, softer frames balance a strong jaw and defined angles.', 'assets/glasses-aviator.png', 'Aviator'],
-    ['Lucky you — try anything bold', 'Balanced proportions suit most styles. Go for a statement shape!', 'assets/glasses-heart.png', 'Statement'],
-    ['Try: Cat-eye & light frames', 'Upswept or lightweight frames draw attention and balance a wider forehead.', 'assets/glasses-cateye.png', 'Cat-eye']
+    ['Try: Wayfarer & rectangular', 'Angular frames add definition and balance soft, rounded features.', ['wayfarer'], 'Wayfarer & rectangular'],
+    ['Try: Cat-eye & round', 'Curved, softer frames balance a strong jawline and defined angles.', ['cateye'], 'Cat-eye & round'],
+    ['Lucky you — most frames suit you', 'Balanced proportions work with almost any style: wayfarer, aviator or cat-eye.', ['wayfarer', 'aviator', 'cateye'], 'Wayfarer · Aviator · Cat-eye'],
+    ['Try: Aviator & rimless', 'Frames that are lighter on top and wider at the bottom balance a broader forehead.', ['aviator'], 'Aviator & rimless']
   ];
-  const fimg = $('#frameImg');
+  const NAME = { wayfarer: 'Wayfarer', aviator: 'Aviator', cateye: 'Cat-eye' };
+  const frames = $('#frames');
   $$('.shape').forEach(b => b.addEventListener('click', () => {
     $$('.shape').forEach(x => x.classList.toggle('on', x === b));
-    const [t, p, src, lbl] = REC[+b.dataset.i];
-    fimg.classList.add('swap');
-    setTimeout(() => { fimg.src = src; $('#frameLbl').textContent = lbl; $('#rec').innerHTML = `<h4>${t.replace('&','&amp;')}</h4><p>${p}</p>`; fimg.classList.remove('swap'); }, 320);
+    const [t, p, list, lbl] = REC[+b.dataset.i];
+    frames.classList.add('swap');
+    setTimeout(() => {
+      frames.innerHTML = list.map(k => `<img src="assets/glasses-${k}.png" alt="${NAME[k]} frames">`).join('');
+      frames.classList.toggle('multi', list.length > 1);
+      $('#frameLbl').textContent = lbl;
+      $('#rec').innerHTML = `<h4>${t.replace('&', '&amp;')}</h4><p>${p}</p>`;
+      frames.classList.remove('swap');
+    }, 320);
   }));
 
   /* ---------- FAQ ---------- */
