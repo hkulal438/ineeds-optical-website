@@ -208,7 +208,6 @@ body.menu-open .mnav li a{transform:none}
 /* ---------- Face shape finder ---------- */
 .finder{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,5vw,5rem);align-items:center}
 .shapes{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0}
-@media (max-width:640px){.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.shape{flex-direction:column;gap:.35rem;padding:.75rem .2rem;border-radius:16px;font-size:.8rem;justify-content:center}.fc b{padding:.65rem .75rem;font-size:.95rem}.fc b span{display:none}}
 .shape{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.2rem;border-radius:100px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:.92rem;transition:.4s var(--ease)}
 .shape svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 .shape:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -223,9 +222,21 @@ body.menu-open .mnav li a{transform:none}
 .frames.swap{opacity:0;transform:translateY(16px)}
 .fc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .fc:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
-.fc img{display:block;width:100%;aspect-ratio:5/4;object-fit:contain;mix-blend-mode:multiply}
-.fc b{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-top:1px solid var(--line);font-family:var(--serif);font-weight:500;font-size:1.05rem}
-.fc b span{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.fc .ppl{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.fc .ppl figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee}
+.fc .ppl img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.fc:hover .ppl img{transform:scale(1.05)}
+.fc .ppl figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .55rem;border-radius:100px}
+.fc .ft{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border-top:1px solid var(--line)}
+.fc .ft img{width:64px;aspect-ratio:5/4;object-fit:contain;mix-blend-mode:multiply;flex:none}
+.fc .ft b{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.1}
+.fc .ft span{display:block;font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:.2rem}
+@media (max-width:640px){
+  .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+  .shape{flex-direction:column;gap:.35rem;padding:.75rem .2rem;border-radius:16px;font-size:.8rem;justify-content:center}
+  .frames{grid-template-columns:1fr}
+  .fc .ft img{width:72px}
+}
 
 /* ---------- Brands ---------- */
 .brands{background:var(--ink);color:#fff;overflow:hidden}
@@ -884,14 +895,23 @@ footer a:hover{color:#fff}
     ['Oval face', 'Balanced proportions — almost any frame suits you. Classic shapes look great.', 'oval', [['aviator', 'Aviator'], ['square', 'Square']]],
     ['Heart face', 'Frames lighter on top and wider at the bottom balance a broader forehead.', 'heart', [['aviator', 'Aviator'], ['round', 'Round']]]
   ];
-  ['square', 'wayfarer', 'round', 'oval', 'aviator'].forEach(k => { const i = new Image(); i.src = `assets/frame-${k}.jpg`; });
+  const PPL = {
+    square: ['https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
+    wayfarer: ['https://images.unsplash.com/photo-1728871228369-0cbc3a23bec4?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1752486268217-7c925730663b?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
+    round: ['https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
+    oval: ['https://images.unsplash.com/photo-1752486268221-901251de97f5?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1771904866914-93f97b30db88?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
+    aviator: ['https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=420&h=525&q=75']
+  };
+  const card = ([k, n]) => `<div class="fc"><div class="ppl"><figure><img src="${PPL[k][0]}" alt="Woman wearing ${n.toLowerCase()} frames" loading="lazy"><figcaption>Women</figcaption></figure><figure><img src="${PPL[k][1]}" alt="Man wearing ${n.toLowerCase()} frames" loading="lazy"><figcaption>Men</figcaption></figure></div><div class="ft"><img src="assets/frame-${k}.jpg" alt=""><div><b>${n}</b><span>Suits you</span></div></div></div>`;
+  ['square', 'wayfarer', 'round', 'oval', 'aviator'].forEach(k => { [`assets/frame-${k}.jpg`, ...PPL[k]].forEach(u => { const i = new Image(); i.src = u; }); });
+  $('#frames').innerHTML = REC[0][3].map(card).join('');
   const frames = $('#frames');
   $$('.shape').forEach(b => b.addEventListener('click', () => {
     $$('.shape').forEach(x => x.classList.toggle('on', x === b));
     const [t, p, face, list] = REC[+b.dataset.i];
     frames.classList.add('swap');
     setTimeout(() => {
-      frames.innerHTML = list.map(([k, n]) => `<div class="fc"><img src="assets/frame-${k}.jpg" alt="${n} frames"><b>${n} <span>Suits you</span></b></div>`).join('');
+      frames.innerHTML = list.map(card).join('');
       $('#frameLbl').textContent = `Best frames for ${face === 'oval' ? 'an' : 'a'} ${face} face`;
       $('#rec').innerHTML = `<h4>${t}</h4><p>${p}</p>`;
       frames.classList.remove('swap');
