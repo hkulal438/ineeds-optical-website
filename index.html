@@ -216,6 +216,17 @@ body.menu-open .mnav li a{transform:none}
 .rec small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
 .rec h4{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-bottom:.4rem}
 .rec p{color:var(--ink-2);max-width:44ch}
+.ftype{display:flex;align-items:center;gap:1rem;margin-bottom:.6rem}
+.ftype svg{width:58px;height:58px;flex:none;border-radius:50%;background:#fdecec;padding:6px;fill:var(--red)}
+.ftype svg .o{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.ftype small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.2rem}
+.ftype h4{margin:0}
+.facetag{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.9rem;font-size:.85rem}
+.facetag span{background:#fff;border:1px solid var(--line);border-radius:100px;padding:.45rem .9rem;color:var(--ink-2)}
+.facetag b{color:var(--ink);font-weight:600}
+.facetag span:last-child{background:var(--ink);border-color:var(--ink);color:#fff}
+.facetag span:last-child b{color:#fff}
+.facetag i{font-style:normal;color:var(--red);font-weight:600}
 .stage{position:relative;border-radius:26px;background:#f6f6f6;padding:clamp(1rem,2vw,1.6rem);transition:opacity .4s,transform .6s var(--ease)}
 .stage.swap{opacity:0;transform:translateY(16px)}
 .rf{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
@@ -235,6 +246,7 @@ body.menu-open .mnav li a{transform:none}
   .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
   .shape{flex-direction:column;gap:.35rem;padding:.75rem .2rem;border-radius:16px;font-size:.8rem;justify-content:center}
   .rf{grid-template-columns:1fr}
+  .facetag i{display:none}
   .rf .tx{padding:.2rem 1.1rem 1.1rem}
 }
 
@@ -601,7 +613,8 @@ footer a:hover{color:#fff}
       <div class="rec" id="rec" aria-live="polite"></div>
     </div>
     <div class="stage" id="stage" data-reveal>
-      <div class="rf"><img id="rfImg" src="assets/rec-round.jpg" alt="Round frames"><div class="tx"><small>Frame shape</small><b id="rfName">Round</b><p id="rfWhy"></p></div></div>
+      <div class="facetag" id="faceTag"></div>
+      <div class="rf"><img id="rfImg" src="assets/rec-round.jpg" alt="Round frames"><div class="tx"><small>Recommended frame</small><b id="rfName">Round</b><p id="rfWhy"></p></div></div>
       <div class="seeon" id="seeOn">See it on</div>
       <div class="ppl"><figure><img id="pW" src="https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Woman wearing round frames"><figcaption>Women</figcaption></figure><figure><img id="pM" src="https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Man wearing round frames"><figcaption>Men</figcaption></figure></div>
     </div>
@@ -894,16 +907,17 @@ footer a:hover{color:#fff}
 
   /* ---------- Frame finder ---------- */
   const REC = [
-    { face: 'Round', img: 'assets/rec-round.jpg', desc: 'Soft, circular lenses for a timeless, friendly look.', why: 'Softens angular features — great for square and heart-shaped faces.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Square', img: 'assets/frame-square.jpg', desc: 'Clean, straight lines for a sharp, confident look.', why: 'Adds definition — great for round and oval faces.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Oval', img: 'assets/frame-oval.jpg', desc: 'Gently curved lenses — balanced, light and easy to wear.', why: 'A versatile shape that suits almost every face.', w: 'https://images.unsplash.com/photo-1752486268221-901251de97f5?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1771904866914-93f97b30db88?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Heart', title: 'Aviator', img: 'assets/rec-aviator.jpg', desc: 'Best for heart-shaped faces — a wider forehead with a narrower chin.', why: 'Draws attention downward and balances a wider forehead.', w: 'https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
+    { face: 'Round', fdesc: 'A round face has soft curves, with similar width and length.', fshape: '<circle cx="24" cy="24" r="17"/>', img: 'assets/rec-round.jpg', desc: 'Soft, circular lenses for a timeless, friendly look.', why: 'Softens angular features — great for square and heart-shaped faces.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Square', fdesc: 'A square face has a strong jawline and broad forehead, with equal width and length.', fshape: '<rect x="8" y="7" width="32" height="34" rx="6"/>', img: 'assets/frame-square.jpg', desc: 'Clean, straight lines for a sharp, confident look.', why: 'Adds definition — great for round and oval faces.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Oval', fdesc: 'An oval face is well-balanced, with a slightly wider forehead and a rounded jawline.', fshape: '<ellipse cx="24" cy="24" rx="14" ry="19"/>', img: 'assets/frame-oval.jpg', desc: 'Gently curved lenses — balanced, light and easy to wear.', why: 'A versatile shape that suits almost every face.', w: 'https://images.unsplash.com/photo-1752486268221-901251de97f5?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1771904866914-93f97b30db88?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Heart', fdesc: 'A heart face has a wider forehead and a narrower chin — the face tapers down.', fshape: '<path d="M7 14c0-5 8-8 17-8s17 3 17 8c0 11-8 23-17 28C15 37 7 25 7 14z"/>', title: 'Aviator', img: 'assets/rec-aviator.jpg', desc: 'Best for heart-shaped faces — a wider forehead with a narrower chin.', why: 'Draws attention downward and balances a wider forehead.', w: 'https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
   ];
   REC.forEach(r => [r.img, r.w, r.m].forEach(src => { const i = new Image(); i.src = src; }));
   const stage = $('#stage');
   const render = r => {
     const t = r.title || r.face, n = t.toLowerCase();
-    $('#rec').innerHTML = `<small>Frame shape</small><h4>${t} frames</h4><p>${r.desc}</p>`;
+    $('#rec').innerHTML = `<div class="ftype"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="o">${r.fshape}</g><circle cx="18" cy="22" r="1.8"/><circle cx="30" cy="22" r="1.8"/><path class="o" d="M19 30q5 4 10 0"/></svg><div><small>Face type</small><h4>${r.face} face</h4></div></div><p>${r.fdesc}</p>`;
+    $('#faceTag').innerHTML = `<span>Face type: <b>${r.face}</b></span><i>→</i><span>Best frame: <b>${t}</b></span>`;
     $('#rfImg').src = r.img; $('#rfImg').alt = `${t} frames`;
     $('#rfName').textContent = t; $('#rfWhy').textContent = r.why;
     $('#seeOn').textContent = `See ${n} frames on`;
