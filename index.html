@@ -897,15 +897,15 @@ footer a:hover{color:#fff}
     { face: 'Round', img: 'assets/rec-round.jpg', desc: 'Soft, circular lenses for a timeless, friendly look.', why: 'Softens angular features — great for square and heart-shaped faces.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
     { face: 'Square', img: 'assets/frame-square.jpg', desc: 'Clean, straight lines for a sharp, confident look.', why: 'Adds definition — great for round and oval faces.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
     { face: 'Oval', img: 'assets/frame-oval.jpg', desc: 'Gently curved lenses — balanced, light and easy to wear.', why: 'A versatile shape that suits almost every face.', w: 'https://images.unsplash.com/photo-1752486268221-901251de97f5?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1771904866914-93f97b30db88?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Heart', img: 'assets/frame-heart.jpg', desc: 'Playful heart-shaped lenses for a bold statement.', why: 'A fun sunglasses style — made to stand out.', w: 'https://images.unsplash.com/photo-1712718665107-31e7d1553b84?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1758874089540-51bcecd9afd2?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
+    { face: 'Heart', title: 'Aviator', img: 'assets/rec-aviator.jpg', desc: 'Best for heart-shaped faces — a wider forehead with a narrower chin.', why: 'Draws attention downward and balances a wider forehead.', w: 'https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
   ];
   REC.forEach(r => [r.img, r.w, r.m].forEach(src => { const i = new Image(); i.src = src; }));
   const stage = $('#stage');
   const render = r => {
-    const n = r.face.toLowerCase();
-    $('#rec').innerHTML = `<small>Frame shape</small><h4>${r.face} frames</h4><p>${r.desc}</p>`;
-    $('#rfImg').src = r.img; $('#rfImg').alt = `${r.face} frames`;
-    $('#rfName').textContent = r.face; $('#rfWhy').textContent = r.why;
+    const t = r.title || r.face, n = t.toLowerCase();
+    $('#rec').innerHTML = `<small>Frame shape</small><h4>${t} frames</h4><p>${r.desc}</p>`;
+    $('#rfImg').src = r.img; $('#rfImg').alt = `${t} frames`;
+    $('#rfName').textContent = t; $('#rfWhy').textContent = r.why;
     $('#seeOn').textContent = `See ${n} frames on`;
     $('#pW').src = r.w; $('#pW').alt = `Woman wearing ${n} frames`;
     $('#pM').src = r.m; $('#pM').alt = `Man wearing ${n} frames`;
