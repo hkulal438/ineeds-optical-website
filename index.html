@@ -212,30 +212,30 @@ body.menu-open .mnav li a{transform:none}
 .shape svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 .shape:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .shape.on{background:var(--ink);color:#fff;box-shadow:none}
-.rec{min-height:110px}
+.rec{min-height:120px}
+.rec small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
 .rec h4{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-bottom:.4rem}
 .rec p{color:var(--ink-2);max-width:44ch}
-.stage{position:relative;border-radius:26px;background:#f6f6f6;padding:clamp(1.2rem,2.4vw,2rem)}
-.stage .lbl{display:flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem}
-.stage .lbl::before{content:"";width:24px;height:1.5px;background:var(--red)}
-.frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.4vw,1.1rem);transition:opacity .4s,transform .6s var(--ease)}
-.frames.swap{opacity:0;transform:translateY(16px)}
-.fc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.fc:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
-.fc .ppl{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
-.fc .ppl figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee}
-.fc .ppl img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.fc:hover .ppl img{transform:scale(1.05)}
-.fc .ppl figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .55rem;border-radius:100px}
-.fc .ft{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border-top:1px solid var(--line)}
-.fc .ft img{width:64px;aspect-ratio:5/4;object-fit:contain;mix-blend-mode:multiply;flex:none}
-.fc .ft b{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.1}
-.fc .ft span{display:block;font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:.2rem}
+.stage{position:relative;border-radius:26px;background:#f6f6f6;padding:clamp(1rem,2vw,1.6rem);transition:opacity .4s,transform .6s var(--ease)}
+.stage.swap{opacity:0;transform:translateY(16px)}
+.rf{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.rf img{width:100%;aspect-ratio:1000/640;object-fit:contain;display:block}
+.rf .tx{padding:1rem 1.4rem 1rem .4rem}
+.rf .tx small{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.rf .tx b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin:.3rem 0 .5rem}
+.rf .tx p{font-size:.9rem;color:var(--ink-2);line-height:1.5}
+.seeon{display:flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:1.1rem 0 .7rem}
+.seeon::before{content:"";width:24px;height:1.5px;background:var(--red)}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.2vw,.9rem)}
+.ppl figure{margin:0;position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#eee}
+.ppl img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ppl figure:hover img{transform:scale(1.05)}
+.ppl figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.64rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:100px}
 @media (max-width:640px){
   .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
   .shape{flex-direction:column;gap:.35rem;padding:.75rem .2rem;border-radius:16px;font-size:.8rem;justify-content:center}
-  .frames{grid-template-columns:1fr}
-  .fc .ft img{width:72px}
+  .rf{grid-template-columns:1fr}
+  .rf .tx{padding:.2rem 1.1rem 1.1rem}
 }
 
 /* ---------- Brands ---------- */
@@ -591,16 +591,20 @@ footer a:hover{color:#fff}
     <div>
       <span class="eyebrow">Frame Finder</span>
       <h2 class="h2" data-split>Find frames that <em>flatter your face.</em></h2>
-      <p class="lead" data-reveal>Pick your face shape to see the frame styles that suit you best — then let our opticians perfect the fit in store.</p>
+      <p class="lead" data-reveal>Pick your face shape to see the frame that suits you best — then let our opticians perfect the fit in store.</p>
       <div class="shapes" role="tablist" data-reveal>
         <button class="shape on" data-i="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Round</button>
         <button class="shape" data-i="1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Square</button>
         <button class="shape" data-i="2"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10"/></svg>Oval</button>
-        <button class="shape" data-i="3"><svg viewBox="0 0 24 24"><path d="M4 5h16l-3 10-5 6-5-6z"/></svg>Heart</button>
+        <button class="shape" data-i="3"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>Heart</button>
       </div>
-      <div class="rec" id="rec" aria-live="polite"><h4>Round face</h4><p>Angular frames add definition and balance soft, rounded features.</p></div>
+      <div class="rec" id="rec" aria-live="polite"></div>
     </div>
-    <div class="stage" data-reveal><span class="lbl" id="frameLbl">Best frames for a round face</span><div class="frames" id="frames"><div class="fc"><img src="assets/frame-square.jpg" alt="Square frames"><b>Square <span>Suits you</span></b></div><div class="fc"><img src="assets/frame-wayfarer.jpg" alt="Wayfarer frames"><b>Wayfarer <span>Suits you</span></b></div></div></div>
+    <div class="stage" id="stage" data-reveal>
+      <div class="rf"><img id="rfImg" src="assets/rec-rectangular.jpg" alt="Rectangular frames"><div class="tx"><small>Recommended frame</small><b id="rfName">Rectangular</b><p id="rfWhy"></p></div></div>
+      <div class="seeon" id="seeOn">See it on</div>
+      <div class="ppl"><figure><img id="pW" src="https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Woman wearing rectangular frames"><figcaption>Women</figcaption></figure><figure><img id="pM" src="https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Man wearing rectangular frames"><figcaption>Men</figcaption></figure></div>
+    </div>
   </div>
 </section>
 
@@ -890,32 +894,26 @@ footer a:hover{color:#fff}
 
   /* ---------- Frame finder ---------- */
   const REC = [
-    ['Round face', 'Angular frames add definition and balance soft, rounded features.', 'round', [['square', 'Square'], ['wayfarer', 'Wayfarer']]],
-    ['Square face', 'Curved frames soften a strong jawline and defined angles.', 'square', [['round', 'Round'], ['oval', 'Oval']]],
-    ['Oval face', 'Balanced proportions — almost any frame suits you. Classic shapes look great.', 'oval', [['aviator', 'Aviator'], ['square', 'Square']]],
-    ['Heart face', 'Frames lighter on top and wider at the bottom balance a broader forehead.', 'heart', [['aviator', 'Aviator'], ['round', 'Round']]]
+    { face: 'Round', desc: 'A circular face with soft curves and similar width and length.', frame: 'rectangular', name: 'Rectangular', why: 'Adds definition and angles to balance the softness of a round face.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Square', desc: 'A strong jawline and broad forehead, with equal width and length.', frame: 'round', name: 'Round', why: 'Softens angular features and adds balance to a strong jawline.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Oval', desc: 'Well-balanced, with a slightly wider forehead and a rounded jawline.', frame: 'wayfarer', name: 'Wayfarer', why: 'Complements your natural balance and adds character without overwhelming.', w: 'https://images.unsplash.com/photo-1728871228369-0cbc3a23bec4?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268217-7c925730663b?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Heart', desc: 'A wider forehead with a narrower chin — the face tapers down.', frame: 'aviator', name: 'Aviator', why: 'Draws attention downward and balances a wider forehead.', w: 'https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
   ];
-  const PPL = {
-    square: ['https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
-    wayfarer: ['https://images.unsplash.com/photo-1728871228369-0cbc3a23bec4?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1752486268217-7c925730663b?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
-    round: ['https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
-    oval: ['https://images.unsplash.com/photo-1752486268221-901251de97f5?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1771904866914-93f97b30db88?auto=format&fit=crop&crop=faces&w=420&h=525&q=75'],
-    aviator: ['https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=420&h=525&q=75', 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=420&h=525&q=75']
+  REC.forEach(r => [`assets/rec-${r.frame}.jpg`, r.w, r.m].forEach(src => { const i = new Image(); i.src = src; }));
+  const stage = $('#stage');
+  const render = r => {
+    $('#rec').innerHTML = `<small>Your face shape</small><h4>${r.face} face</h4><p>${r.desc}</p>`;
+    $('#rfImg').src = `assets/rec-${r.frame}.jpg`; $('#rfImg').alt = `${r.name} frames`;
+    $('#rfName').textContent = r.name; $('#rfWhy').textContent = r.why;
+    $('#seeOn').textContent = `See ${r.name.toLowerCase()} frames on`;
+    $('#pW').src = r.w; $('#pW').alt = `Woman wearing ${r.name.toLowerCase()} frames`;
+    $('#pM').src = r.m; $('#pM').alt = `Man wearing ${r.name.toLowerCase()} frames`;
   };
-  const card = ([k, n]) => `<div class="fc"><div class="ppl"><figure><img src="${PPL[k][0]}" alt="Woman wearing ${n.toLowerCase()} frames" loading="lazy"><figcaption>Women</figcaption></figure><figure><img src="${PPL[k][1]}" alt="Man wearing ${n.toLowerCase()} frames" loading="lazy"><figcaption>Men</figcaption></figure></div><div class="ft"><img src="assets/frame-${k}.jpg" alt=""><div><b>${n}</b><span>Suits you</span></div></div></div>`;
-  ['square', 'wayfarer', 'round', 'oval', 'aviator'].forEach(k => { [`assets/frame-${k}.jpg`, ...PPL[k]].forEach(u => { const i = new Image(); i.src = u; }); });
-  $('#frames').innerHTML = REC[0][3].map(card).join('');
-  const frames = $('#frames');
+  render(REC[0]);
   $$('.shape').forEach(b => b.addEventListener('click', () => {
     $$('.shape').forEach(x => x.classList.toggle('on', x === b));
-    const [t, p, face, list] = REC[+b.dataset.i];
-    frames.classList.add('swap');
-    setTimeout(() => {
-      frames.innerHTML = list.map(card).join('');
-      $('#frameLbl').textContent = `Best frames for ${face === 'oval' ? 'an' : 'a'} ${face} face`;
-      $('#rec').innerHTML = `<h4>${t}</h4><p>${p}</p>`;
-      frames.classList.remove('swap');
-    }, 300);
+    stage.classList.add('swap');
+    setTimeout(() => { render(REC[+b.dataset.i]); stage.classList.remove('swap'); }, 300);
   }));
 
   /* ---------- FAQ ---------- */
