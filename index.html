@@ -591,7 +591,7 @@ footer a:hover{color:#fff}
     <div>
       <span class="eyebrow">Frame Finder</span>
       <h2 class="h2" data-split>Find frames that <em>flatter your face.</em></h2>
-      <p class="lead" data-reveal>Pick your face shape to see the frame that suits you best — then let our opticians perfect the fit in store.</p>
+      <p class="lead" data-reveal>Explore our most-loved frame shapes — then let our opticians match the right one to your face in store.</p>
       <div class="shapes" role="tablist" data-reveal>
         <button class="shape on" data-i="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Round</button>
         <button class="shape" data-i="1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>Square</button>
@@ -601,9 +601,9 @@ footer a:hover{color:#fff}
       <div class="rec" id="rec" aria-live="polite"></div>
     </div>
     <div class="stage" id="stage" data-reveal>
-      <div class="rf"><img id="rfImg" src="assets/rec-rectangular.jpg" alt="Rectangular frames"><div class="tx"><small>Recommended frame</small><b id="rfName">Rectangular</b><p id="rfWhy"></p></div></div>
+      <div class="rf"><img id="rfImg" src="assets/rec-round.jpg" alt="Round frames"><div class="tx"><small>Frame shape</small><b id="rfName">Round</b><p id="rfWhy"></p></div></div>
       <div class="seeon" id="seeOn">See it on</div>
-      <div class="ppl"><figure><img id="pW" src="https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Woman wearing rectangular frames"><figcaption>Women</figcaption></figure><figure><img id="pM" src="https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Man wearing rectangular frames"><figcaption>Men</figcaption></figure></div>
+      <div class="ppl"><figure><img id="pW" src="https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Woman wearing round frames"><figcaption>Women</figcaption></figure><figure><img id="pM" src="https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75" alt="Man wearing round frames"><figcaption>Men</figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -894,20 +894,21 @@ footer a:hover{color:#fff}
 
   /* ---------- Frame finder ---------- */
   const REC = [
-    { face: 'Round', desc: 'A circular face with soft curves and similar width and length.', frame: 'rectangular', name: 'Rectangular', why: 'Adds definition and angles to balance the softness of a round face.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Square', desc: 'A strong jawline and broad forehead, with equal width and length.', frame: 'round', name: 'Round', why: 'Softens angular features and adds balance to a strong jawline.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Oval', desc: 'Well-balanced, with a slightly wider forehead and a rounded jawline.', frame: 'wayfarer', name: 'Wayfarer', why: 'Complements your natural balance and adds character without overwhelming.', w: 'https://images.unsplash.com/photo-1728871228369-0cbc3a23bec4?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268217-7c925730663b?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Heart', desc: 'A wider forehead with a narrower chin — the face tapers down.', frame: 'aviator', name: 'Aviator', why: 'Draws attention downward and balances a wider forehead.', w: 'https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
+    { face: 'Round', img: 'assets/rec-round.jpg', desc: 'Soft, circular lenses for a timeless, friendly look.', why: 'Softens angular features — great for square and heart-shaped faces.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Square', img: 'assets/frame-square.jpg', desc: 'Clean, straight lines for a sharp, confident look.', why: 'Adds definition — great for round and oval faces.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Oval', img: 'assets/frame-oval.jpg', desc: 'Gently curved lenses — balanced, light and easy to wear.', why: 'A versatile shape that suits almost every face.', w: 'https://images.unsplash.com/photo-1752486268221-901251de97f5?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1771904866914-93f97b30db88?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
+    { face: 'Heart', img: 'assets/frame-heart.jpg', desc: 'Playful heart-shaped lenses for a bold statement.', why: 'A fun sunglasses style — made to stand out.', w: 'https://images.unsplash.com/photo-1712718665107-31e7d1553b84?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1758874089540-51bcecd9afd2?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
   ];
-  REC.forEach(r => [`assets/rec-${r.frame}.jpg`, r.w, r.m].forEach(src => { const i = new Image(); i.src = src; }));
+  REC.forEach(r => [r.img, r.w, r.m].forEach(src => { const i = new Image(); i.src = src; }));
   const stage = $('#stage');
   const render = r => {
-    $('#rec').innerHTML = `<small>Your face shape</small><h4>${r.face} face</h4><p>${r.desc}</p>`;
-    $('#rfImg').src = `assets/rec-${r.frame}.jpg`; $('#rfImg').alt = `${r.name} frames`;
-    $('#rfName').textContent = r.name; $('#rfWhy').textContent = r.why;
-    $('#seeOn').textContent = `See ${r.name.toLowerCase()} frames on`;
-    $('#pW').src = r.w; $('#pW').alt = `Woman wearing ${r.name.toLowerCase()} frames`;
-    $('#pM').src = r.m; $('#pM').alt = `Man wearing ${r.name.toLowerCase()} frames`;
+    const n = r.face.toLowerCase();
+    $('#rec').innerHTML = `<small>Frame shape</small><h4>${r.face} frames</h4><p>${r.desc}</p>`;
+    $('#rfImg').src = r.img; $('#rfImg').alt = `${r.face} frames`;
+    $('#rfName').textContent = r.face; $('#rfWhy').textContent = r.why;
+    $('#seeOn').textContent = `See ${n} frames on`;
+    $('#pW').src = r.w; $('#pW').alt = `Woman wearing ${n} frames`;
+    $('#pM').src = r.m; $('#pM').alt = `Man wearing ${n} frames`;
   };
   render(REC[0]);
   $$('.shape').forEach(b => b.addEventListener('click', () => {
