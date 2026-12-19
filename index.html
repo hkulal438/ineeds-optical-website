@@ -352,6 +352,12 @@ footer a:hover{color:#fff}
 /* WhatsApp + cursor */
 .wa{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);transition:transform .4s var(--ease)}
 .wa:hover{transform:scale(1.08)}
+.fsoc{display:flex;gap:.7rem;margin-top:1.4rem}
+.fsoc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid #333;transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.fsoc a:hover{transform:translateY(-3px);border-color:transparent}
+.fsoc a.s-ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.fsoc a.s-wa:hover{background:#25D366}
+.fsoc svg{width:19px;height:19px;fill:#fff}
 .wa svg{width:30px;height:30px;fill:#fff}
 .cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .35s,opacity .3s;mix-blend-mode:normal}
 .cursor.big{width:56px;height:56px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--red)}
@@ -745,10 +751,10 @@ footer a:hover{color:#fff}
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><div class="flogo"><img src="assets/logo.png" alt="i·needs"></div><p style="margin-top:1.3rem;max-width:34ch">A group of professional scientific opticians committed to excellence in eye care — for over 30 years.</p></div>
+      <div><div class="flogo"><img src="assets/logo.png" alt="i·needs"></div><p style="margin-top:1.3rem;max-width:34ch">A group of professional scientific opticians committed to excellence in eye care — for over 30 years.</p><div class="fsoc"><a class="s-ig" href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener" aria-label="i·needs on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1C2.7 8.5 2.7 8.9 2.7 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm5.1-8.3a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3z"/></svg></a><a class="s-wa" href="https://wa.me/918095428199" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg></a></div></div>
       <div><h5>Explore</h5><ul><li><a href="#shop">Eyewear</a></li><li><a href="#eye-test">Eye Test</a></li><li><a href="#finder">Frame Finder</a></li><li><a href="#brands">Brands</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h5>Our Stores</h5><ul><li>Mangaluru · Manipal · Surathkal</li><li>Udupi · Kundapura · Padubidri</li><li>Karkala · Kalasa · Hebri</li></ul></div>
-      <div><h5>Get in Touch</h5><ul><li><a href="tel:+918095428199">+91 80954 28199</a></li><li><a href="https://maps.google.com/?cid=4826128417507577075" target="_blank" rel="noopener">Society Building, NH-66,<br>Surathkal, Mangaluru 575014</a></li><li><a href="#book">Book an eye test →</a></li></ul></div>
+      <div><h5>Get in Touch</h5><ul><li><a href="tel:+918095428199">+91 80954 28199</a></li><li><a href="https://maps.google.com/?cid=4826128417507577075" target="_blank" rel="noopener">Society Building, NH-66,<br>Surathkal, Mangaluru 575014</a></li><li><a href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener">Instagram: @chaithanya_ineeds</a></li><li><a href="#book">Book an eye test →</a></li></ul></div>
     </div>
     <div class="fbot"><span>© <span id="yr"></span> i·needs Multi Brand Optical Store. All rights reserved.</span><span>30+ Years of Excellence in Eyecare</span></div>
   </div>
