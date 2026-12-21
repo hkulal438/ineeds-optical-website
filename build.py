@@ -222,6 +222,7 @@ def V(path):
 
 
 def cta_band(R, out, store=None):
+    return ''  # band above the footer removed (client request)
     if out == 'contact.html':
         return ''
     if store:
