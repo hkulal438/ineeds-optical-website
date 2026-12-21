@@ -649,3 +649,30 @@ footer,.footer{font-size:.98rem}
   .cta2-tx p{display:block}
   .cta2-btn{width:100%;justify-content:center}
 }
+
+/* =========================================================
+   POPPINS — site-wide type scale
+   ========================================================= */
+body{font-family:'Poppins',system-ui,sans-serif;font-weight:400;font-size:1rem;line-height:1.75;letter-spacing:0}
+h1,h2,h3,h4,.h2,.h3{font-family:'Poppins',system-ui,sans-serif}
+.h2{font-weight:600;font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.15;letter-spacing:-.025em}
+.h2 em{font-weight:600}
+.phero h1{font-weight:600;font-size:clamp(2.3rem,4.6vw,4rem);line-height:1.1;letter-spacing:-.03em}
+.phero p,.lead{font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.75;font-weight:400}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.2em}
+.card h3,.gcard h3,.scard h3,.person h3,.princ h3{font-weight:600;font-size:clamp(1.15rem,1.4vw,1.35rem);letter-spacing:-.01em}
+.card p,.gcard p,.scard p,.person p,.princ p,.list-ticks li{font-size:.95rem}
+.cat b{font-weight:600;font-size:clamp(1.1rem,1.3vw,1.25rem);letter-spacing:-.01em}
+.cat small{font-size:.88rem}
+.btn{font-weight:600;font-size:.95rem}
+.nav a{font-size:.92rem;font-weight:500}
+.cta2-tx h2{font-weight:700;font-size:clamp(1.9rem,3vw,2.8rem);letter-spacing:-.02em}
+.cta2-tx small{font-weight:400}
+.cta2-btn{font-weight:600}
+.htag{font-weight:600}
+.hb{font-weight:600}
+.hn{font-weight:700;font-size:1.62cqw;letter-spacing:-.04em}
+footer h5{font-weight:600}
+@media (max-width:640px){.h2{font-size:clamp(1.75rem,7.4vw,2.2rem)}.phero h1{font-size:clamp(2rem,9vw,2.6rem)}.cat b{font-size:1.02rem}}
+.cta2-tx h2{font-size:clamp(1.8rem,2.55vw,2.6rem)}
+@media (min-width:1001px){.cta2-tx h2{white-space:nowrap}}

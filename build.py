@@ -233,7 +233,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <meta name="theme-color" content="#E30613">
 <link rel="icon" href="{R}assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 {lf_css}<link rel="stylesheet" href="{R}assets/site.css?v={V('assets/site.css')}"><link rel="stylesheet" href="{R}assets/pages.css?v={V('assets/pages.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -587,7 +587,7 @@ def myopia():
     <path d="M140 110q-16 40 0 80" stroke="#0E0E0E" stroke-width="3"/><ellipse cx="160" cy="150" rx="14" ry="44" stroke="#E30613" stroke-width="3" fill="#fff1f1"/>
     <path class="ray" d="M10 100 L160 120 L420 150" stroke="#E30613" stroke-width="2"/><path class="ray" d="M10 200 L160 180 L420 150" stroke="#E30613" stroke-width="2"/>
     <circle cx="420" cy="150" r="7" fill="#E30613"/><path d="M470 60q30 90 0 180" stroke="#6B6B6B" stroke-width="3"/>
-    <text x="400" y="128" font-family="Plus Jakarta Sans" font-size="13" fill="#E30613">focus</text><text x="452" y="275" font-family="Plus Jakarta Sans" font-size="13" fill="#6B6B6B">retina</text>
+    <text x="400" y="128" font-family="Poppins" font-size="13" fill="#E30613">focus</text><text x="452" y="275" font-family="Poppins" font-size="13" fill="#6B6B6B">retina</text>
   </svg></div>
 </div></section>
 <section class="sec soft"><div class="wrap">{head("Why it matters", "Early care makes <em>a difference.</em>", "Slowing myopia during childhood helps keep vision more stable as your child grows.", True)}
