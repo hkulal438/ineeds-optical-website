@@ -499,7 +499,7 @@ def home():
     <span class="hn" style="left:25.45%;top:47.4%;--w:8.7cqw" data-to="400000" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:54.4%;--w:6.1cqw" data-to="2000" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:62.2%;--w:3.3cqw" data-to="15" aria-hidden="true"><b>0</b><i>+</i></span>
-    <span class="hn" style="left:25.45%;top:68.1%;--w:3.3cqw" data-to="15" aria-hidden="true"><b>0</b><i>+</i></span>
+    <span class="hn" style="left:25.45%;top:68.1%;--w:3.3cqw" data-to="13" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:73.7%;--w:1.05cqw" data-to="1" aria-hidden="true"><b>0</b></span>
   </div>
     <div class="hbar">
