@@ -646,24 +646,72 @@ def doctors():
     R = ''
     body = phero(R, ['Doctors &amp; Optometrists'], 'Expert care from <em>qualified professionals.</em>', 'A consultant eye specialist at the iNeeds Clinic, Surathkal, and qualified optometrists across our stores.',
                  '<img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva" style="object-position:25% 30%">', btn('#doctors', 'Meet our doctors') + btn('#hospitals', 'Hospital associations', True))
-    svc = ['Comprehensive eye check-up', 'Phacoemulsification cataract surgery', 'Diabetic retinopathy screening &amp; management', 'Cornea clinic', 'Glaucoma evaluation', 'Oculoplasty', 'Paediatric ophthalmology', 'Medical retina', 'Refractive surgery', 'Non-contact tonometry', 'Indirect ophthalmoscopy / slit lamp', 'Anterior segment imaging']
-    body += f'''<section class="sec" id="doctors"><div class="wrap">{head("Our Doctors", "iNeeds <em>Clinic,</em> Surathkal.", "Clinic &amp; multi brand optical store — Society Building, NH-66, near Service Bus Stand, Surathkal.")}
-  <div class="person" data-reveal><div class="ph"><img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva" style="object-position:22% 30%" loading="lazy"></div>
-    <div><h3>Dr Ajay A. Kudva</h3><p class="role">Consultant Eye Specialist &amp; Phacorefractive Surgeon</p><div class="quals"><span class="chip">MBBS</span><span class="chip">MS (Ophthalmology)</span><span class="chip">iNeeds Clinic · Surathkal</span></div>
-      <p style="color:var(--ink-2)">Services available at the clinic:</p><ul class="list-ticks two">{''.join(f"<li>{x}</li>" for x in svc)}</ul>
-      <p style="margin-top:1.4rem">{btn("stores/surathkal/", "Visit iNeeds Surathkal")}</p></div></div>
+    svc = [('Comprehensive eye check-up', 'Vision, eye pressure and eye health, checked in one visit.'),
+           ('Cataract surgery', 'Phacoemulsification: small-incision cataract removal with a lens implant.'),
+           ('Diabetic eye care', 'Screening and ongoing care for diabetic retinopathy.'),
+           ('Cornea clinic', 'Care for corneal infections, injuries and dry eyes.'),
+           ('Glaucoma evaluation', 'Eye-pressure checks and optic nerve assessment.'),
+           ('Oculoplasty', 'Procedures for the eyelids and tear ducts.'),
+           ('Children’s eye care', 'Paediatric eye check-ups and treatment for growing eyes.'),
+           ('Medical retina', 'Diagnosis and treatment of retina conditions.'),
+           ('Refractive surgery', 'Options to reduce your dependence on glasses.'),
+           ('Non-contact tonometry', 'A quick, touch-free test of eye pressure.'),
+           ('Slit lamp examination', 'A detailed look at the front and back of the eye.'),
+           ('Anterior segment imaging', 'High-detail images of the front of the eye.')]
+    svc_html = ''.join(f'<div class="dx-svc" data-reveal><span class="n">{k:02d}</span><h3>{t}</h3><p>{d}</p></div>' for k, (t, d) in enumerate(svc, 1))
+    steps = [('Book', 'Call or WhatsApp us to fix a time that suits you.'), ('Check-up', 'A complete eye examination by the eye specialist.'),
+             ('Advice', 'A clear explanation of your results and options.'), ('Care', 'Treatment, glasses or lenses — all under one roof.')]
+    steps_html = ''.join(f'<li data-reveal><i>{k}</i><b>{t}</b><span>{d}</span></li>' for k, (t, d) in enumerate(steps, 1))
+    body += f'''<section class="dx-doc" id="doctors"><div class="wrap dx-doc-grid">
+  <figure class="dx-ph" data-reveal>
+    <span class="dx-frame" aria-hidden="true"></span>
+    <img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva" style="object-position:24% 32%" loading="lazy">
+    <figcaption class="dx-cred"><b>MS</b><span>Ophthalmology</span></figcaption>
+    <span class="dx-tag">{I["pin"]}iNeeds Clinic · Surathkal</span>
+  </figure>
+  <div class="dx-tx">
+    <span class="eyebrow">Our Eye Specialist</span>
+    <h2 class="dx-name" data-split>Dr Ajay A. Kudva</h2>
+    <p class="dx-role">Consultant Eye Specialist &amp; Phacorefractive Surgeon</p>
+    <p class="dx-bio" data-reveal>Dr Ajay leads the iNeeds Clinic at our Surathkal store, where complete eye check-ups, cataract care and refractive treatment sit right next to our optical store. See the doctor, get your prescription and choose your glasses, all in one visit.</p>
+    <dl class="dx-facts" data-reveal>
+      <div><dt>Qualifications</dt><dd>MBBS, MS Ophthalmology</dd></div>
+      <div><dt>Speciality</dt><dd>Cataract &amp; refractive surgery</dd></div>
+      <div><dt>Clinic</dt><dd>Society Building, NH-66, Surathkal</dd></div>
+      <div><dt>Consultations</dt><dd>By appointment</dd></div>
+    </dl>
+    <div class="dx-cta" data-reveal>{btn("contact.html#book", "Book a consultation")}{btn("stores/surathkal/", "Visit the clinic", True)}</div>
+  </div>
 </div></section>
-<section class="sec soft" id="optometrists"><div class="wrap">{head("Optometrists &amp; Opticians", "The team behind <em>every eye test.</em>")}
-  <div class="person" data-reveal><div class="ph"><img src="assets/img/yogish.jpg" alt="H Yogish Nayak" loading="lazy"></div>
-    <div><h3>H Yogish Nayak</h3><p class="role">Optometrist &amp; Optician</p><div class="quals"><span class="chip">Optometry</span><span class="chip">iNeeds</span></div>
-      <p style="color:var(--ink-2)">“Your eyes deserve professional care, not just a pair of spectacles.” Yogish leads iNeeds’ focus on comprehensive eye testing, genuine products and reliable after-sales service across our stores.</p></div></div>
-  <div class="cards" style="margin-top:18px"><div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>More profiles coming soon</b>Optometrists from each store — qualifications, specialisations and photographs.</div></div>
-    <div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>Associated doctors</b>Visiting ophthalmologists and consultants.</div></div>
-    <div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>Your profile here</b>Designed to add new profiles easily.</div></div></div>
+
+<section class="sec dx-svcs" id="services"><div class="wrap">
+  <div class="dx-head"><div><span class="eyebrow">Clinic services</span><h2 class="h2" data-split>Complete eye care, <em>under one roof.</em></h2></div>
+    <p class="lead">Twelve specialist services at the iNeeds Clinic, Surathkal — from a routine check-up to eye surgery.</p></div>
+  <div class="dx-grid">{svc_html}</div>
+  <div class="dx-visit"><h3>Your visit, step by step</h3><ol>{steps_html}</ol></div>
 </div></section>
-<section class="sec" id="hospitals"><div class="wrap">{head("Hospital &amp; Institutional Associations", "Working with <em>hospitals and institutions.</em>", "Partner hospitals, eye-care institutions and referral associations — logos and details shown subject to approval.")}
-  <div class="cards c4">{''.join(f'<div class="ghost" data-reveal><div>{I["c-hosp"].replace("<svg", "<svg")}<b>Partner {k}</b>Logo &amp; association details {TBC}</div></div>' for k in range(1, 5))}</div>
-</div></section>'''
+
+<section class="dx-opt" id="optometrists"><div class="wrap dx-opt-grid">
+  <figure class="dx-opt-ph" data-reveal><img src="assets/img/yogish.jpg" alt="H Yogish Nayak" loading="lazy"></figure>
+  <div class="dx-opt-tx">
+    <span class="eyebrow">Optometrists &amp; Opticians</span>
+    <blockquote data-reveal><span class="q" aria-hidden="true">“</span>Your eyes deserve professional care, not just a pair of spectacles.</blockquote>
+    <div class="dx-sign" data-reveal><b>H Yogish Nayak</b><span>Optometrist &amp; Optician</span></div>
+    <p data-reveal>Yogish leads our focus on careful eye testing, genuine products and reliable after-sales service. Every iNeeds store has trained optometrists and opticians who test your eyes and fit your glasses with the same care.</p>
+    <div class="dx-team" data-reveal>
+      <div><span class="av">{I["c-users"]}</span><b>Store optometrists</b><small>Profiles coming soon</small></div>
+      <div><span class="av">{I["c-rx"]}</span><b>Trained opticians</b><small>Profiles coming soon</small></div>
+      <div><span class="av">{I["c-hosp"]}</span><b>Visiting doctors</b><small>Profiles coming soon</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="hospitals"><div class="wrap">
+  <div class="dx-head"><div><span class="eyebrow">Hospital &amp; institutional associations</span><h2 class="h2" data-split>Working with <em>trusted partners.</em></h2></div>
+    <p class="lead">Partner hospitals, eye-care institutions and referral associations. Logos will appear here once approved.</p></div>
+  <div class="dx-logos">{''.join(f'<div data-reveal>{I["c-hosp"]}<span>Partner hospital</span>{TBC}</div>' for _ in range(4))}</div>
+</div></section>
+'''
     body += band(R, 'Book a consultation.', 'Eye check-ups at the iNeeds Clinic, Surathkal, and eye tests at all our stores.', btn('contact.html#book', 'Book an appointment') + btn(f'https://wa.me/{MAIN_WA}', 'WhatsApp us', True, True))
     page('doctors.html', 'Doctors, Optometrists &amp; Hospital Associations | iNeeds Opticals', 'Meet Dr Ajay A. Kudva, consultant eye specialist at the iNeeds Clinic, Surathkal, and the optometrists of iNeeds Opticals.', body, 'doctors.html')
 
