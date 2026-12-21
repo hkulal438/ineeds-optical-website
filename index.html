@@ -3,536 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>i·needs — Multi Brand Optical Store | 30+ Years of Excellence in Eyecare</title>
-<meta name="description" content="i·needs Multi Brand Optical Store — 13 stores across Mangaluru, Manipal, Surathkal, Udupi, Kundapura, Padubidri, Karkala, Kalasa and Hebri. Expert eye testing, 2,000+ frame designs, sunglasses and contact lenses from the world's leading brands.">
+<title>iNeeds Opticals — Multi Brand Optical Store | 13 Stores in Mangaluru &amp; Udupi</title>
+<meta name="description" content="iNeeds Opticals (i·needs Multi Brand Optical Store) — 30+ years of eyecare, 13 stores across Mangaluru, Surathkal, Udupi, Manipal, Kundapura and more. Comprehensive eye testing, authorised international brands, contact lenses and myopia control lenses.">
+<link rel="canonical" href="https://ineeds-optical.vercel.app/">
+<meta property="og:title" content="iNeeds Opticals — Multi Brand Optical Store | 13 Stores in Mangaluru &amp;amp; Udupi"><meta property="og:description" content="iNeeds Opticals (i·needs Multi Brand Optical Store) — 30+ years of eyecare, 13 stores across Mangaluru, Surathkal, Udupi, Manipal, Kundapura and more. Comprehensive eye testing, authorised international brands, contact lenses and myopia control lenses."><meta property="og:type" content="website"><meta property="og:url" content="https://ineeds-optical.vercel.app/"><meta property="og:image" content="https://ineeds-optical.vercel.app/assets/img/store-surathkal.jpg">
 <meta name="theme-color" content="#E30613">
 <link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-:root{
-  --red:#E30613; --red-d:#B8050F; --ink:#0E0E0E; --ink-2:#2B2B2B; --mute:#6B6B6B;
-  --bg:#FFFFFF; --soft:#F5F5F5; --line:#E7E7E7;
-  --serif:'Playfair Display', Georgia, serif; --sans:'Lexend Deca', system-ui, sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1); --hdr:84px; --bar:38px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{width:min(1280px,90vw);margin-inline:auto}
-em{font-family:inherit;font-style:normal;font-weight:inherit;color:var(--red)}
-.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.74rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
-.eyebrow::before{content:"";width:30px;height:1.5px;background:currentColor}
-.h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:1.08;letter-spacing:-.015em;margin:.9rem 0 1.1rem}
-.lead{font-size:1.05rem;color:var(--ink-2);max-width:54ch}
-.sec{padding:clamp(80px,11vw,150px) 0;position:relative}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.4rem,4vw,3.6rem)}
-.sec-head .lead{max-width:40ch}
-/* split words */
-.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.sw>span{display:inline-block}
-/* reveal fallback */
-.js [data-reveal]{opacity:0}
-.no-anim [data-reveal]{opacity:1!important}
-
-/* buttons */
-.btn{--bg:var(--red);--fg:#fff;--hbg:var(--ink);--hfg:#fff;display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.6rem;border-radius:100px;background:var(--bg);color:var(--fg);font-weight:500;font-size:.92rem;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease);white-space:nowrap}
-.btn::before{content:"";position:absolute;inset:0;background:var(--hbg);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
-.btn:hover::before{transform:none}
-.btn:hover{color:var(--hfg)}
-.btn svg{width:17px;height:17px;transition:transform .45s var(--ease)}
-.btn:hover svg{transform:translateX(4px)}
-.btn-line{--bg:transparent;--fg:var(--ink);--hbg:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
-.btn-white{--bg:#fff;--fg:var(--ink);--hbg:var(--red);--hfg:#fff}
-.btn-glass{--bg:rgba(255,255,255,.12);--fg:#fff;--hbg:#fff;--hfg:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);backdrop-filter:blur(6px)}
-
-/* ---------- Loader ---------- */
-#loader{position:fixed;inset:0;z-index:1000;background:var(--red);display:grid;place-items:center;transition:transform 1s var(--ease) .1s}
-#loader.done{transform:translateY(-100%)}
-#loader svg{width:min(220px,56vw);overflow:visible}
-#loader .ln{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.3s var(--ease) forwards}
-#loader p{color:#fff;font-family:var(--serif);text-align:center;margin-top:1rem;opacity:0;animation:up .7s .5s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-/* ---------- Top bar + Header ---------- */
-.topbar{background:var(--ink);color:#d6d6d6;font-size:.78rem;height:var(--bar);display:flex;align-items:center;position:relative;z-index:101}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.topbar a{color:#fff}
-.topbar .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:.5rem;vertical-align:middle;animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.25}}
-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);height:var(--hdr);display:flex;align-items:center;transition:height .4s var(--ease),box-shadow .4s}
-header.small{height:68px;box-shadow:0 10px 30px -18px rgba(0,0,0,.25)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.logo img{height:46px;width:auto;transition:height .4s var(--ease)}
-header.small .logo img{height:38px}
-.menu{display:flex;gap:2rem;list-style:none;font-size:.9rem;font-weight:400}
-.menu a{position:relative;padding:.4rem 0}
-.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-.menu a:hover::after,.menu a.active::after{transform:scaleX(1);transform-origin:left}
-.nav-cta{display:flex;align-items:center;gap:.8rem}
-.nav-cta .btn{padding:.8rem 1.3rem}
-.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--ink);position:relative}
-.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:#fff;transition:.45s var(--ease)}
-.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:26px}
-body.menu-open .burger i:nth-child(1){top:22.5px;transform:rotate(45deg)}
-body.menu-open .burger i:nth-child(2){top:22.5px;transform:rotate(-45deg)}
-.mnav{position:fixed;inset:0;z-index:99;background:var(--ink);color:#fff;padding:calc(var(--hdr) + var(--bar) + 30px) 7vw 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:circle(0 at calc(100% - 50px) 60px);transition:clip-path .8s var(--ease);visibility:hidden}
-body.menu-open .mnav{clip-path:circle(150% at calc(100% - 50px) 60px);visibility:visible}
-.mnav ul{list-style:none}
-.mnav li{overflow:hidden;border-bottom:1px solid #262626}
-.mnav li a{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:2rem;padding:.7rem 0;transform:translateY(100%);transition:transform .7s var(--ease)}
-.mnav li a span{font-family:var(--sans);font-size:.75rem;color:var(--red)}
-body.menu-open .mnav li a{transform:none}
-.mnav li:nth-child(2) a{transition-delay:.05s}.mnav li:nth-child(3) a{transition-delay:.1s}.mnav li:nth-child(4) a{transition-delay:.15s}.mnav li:nth-child(5) a{transition-delay:.2s}.mnav li:nth-child(6) a{transition-delay:.25s}
-.mnav .mfoot{display:grid;gap:.8rem;font-size:.9rem;color:#bbb}
-
-/* ---------- Hero ---------- */
-.hero{position:relative;background:#f6f6f6;color:var(--ink);padding:clamp(2rem,4vw,3.5rem) 0 clamp(1.6rem,3vw,2.4rem);overflow:hidden}
-.hero::before{content:"";position:absolute;right:-12vw;top:-20%;width:46vw;height:140%;background:#fff;border-radius:50%}
-.track{display:grid}
-.slide{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .6s var(--ease),visibility .6s}
-.slide.on{visibility:visible;opacity:1;z-index:1}
-.slide .in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center;position:relative}
-.slide .txt{max-width:560px}
-.slide h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 1.2rem;color:var(--ink)}
-.slide h1 span{color:var(--red)}
-.slide p{font-size:1.05rem;color:#555;max-width:44ch}
-.slide .ctas{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
-.slide .media{position:relative;justify-self:end;width:100%;max-width:640px;aspect-ratio:3/2}
-.slide .media::before{content:"";position:absolute;right:-16px;bottom:-16px;width:55%;height:70%;background:var(--red);border-radius:26px}
-.slide .media .fr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e9e9e9;box-shadow:0 30px 60px -25px rgba(0,0,0,.35)}
-.slide .media img{width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-ui{position:relative;z-index:2;margin-top:clamp(1.8rem,3vw,2.6rem)}
-.hero-ui .wrap{display:flex;align-items:center;gap:1.6rem}
-.bars{display:flex;gap:10px;flex:0 1 260px}
-.bar{flex:1;height:3px;background:rgba(0,0,0,.14);border-radius:3px;overflow:hidden;position:relative;cursor:pointer}
-.bar::before{content:"";position:absolute;inset:-10px 0}
-.bar i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
-.bar.done i{transform:scaleX(1)}
-.count{white-space:nowrap;font-family:var(--sans);font-size:.9rem;letter-spacing:.08em;color:var(--mute)}
-.count b{font-size:1.25rem;font-weight:600;color:var(--ink)}
-.arrows{display:flex;gap:.6rem;margin-left:auto}
-.arrows button{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);display:grid;place-items:center;transition:.4s var(--ease);color:var(--ink)}
-.arrows button:hover{background:var(--red);color:#fff;box-shadow:inset 0 0 0 1.5px var(--red)}
-.arrows svg{width:18px;height:18px}
-@media (max-width:980px){
-  .slide .in{grid-template-columns:1fr;gap:2.4rem}
-  .slide .txt{max-width:none}
-  .slide .media{justify-self:start;max-width:640px;width:calc(100% - 12px)}
-}
-
-/* ---------- Stats ---------- */
-.stats{border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
-.stat{padding:2.4rem 1.4rem;border-left:1px solid var(--line);text-align:center}
-.stat:first-child{border-left:0}
-.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1}
-.stat b sup{color:var(--red);font-size:.5em;vertical-align:super}
-.stat>span{font-size:.8rem;color:var(--mute);letter-spacing:.04em}
-
-/* ---------- Strip ---------- */
-.strip{background:var(--red);color:#fff;overflow:hidden;padding:1.15rem 0;white-space:nowrap}
-.strip .track{display:inline-flex;animation:marq 34s linear infinite}
-.strip span{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,2rem);display:inline-flex;align-items:center;gap:2.6rem;padding-right:2.6rem}
-.strip span::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ---------- Categories (bento) ---------- */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(220px,22vw,300px);gap:16px}
-.tile{position:relative;border-radius:22px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate;background:#222}
-.tile.big{grid-column:span 2;grid-row:span 2}
-.tile.wide{grid-column:1/-1}
-.tile.wide img{object-position:center 60%}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72));transition:background .6s}
-.tile:hover img{transform:scale(1.07)}
-.tile .in{padding:1.6rem 1.7rem;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
-.tile small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-bottom:.3rem}
-.tile h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.1}
-.tile.big h3{font-size:clamp(1.9rem,3.4vw,3rem)}
-.tile .go{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:.5s var(--ease)}
-.tile .go svg{width:17px;height:17px}
-.tile:hover .go{background:var(--red);color:#fff;transform:rotate(-45deg)}
-
-/* ---------- About ---------- */
-.about{background:var(--soft)}
-.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(3rem,6vw,6rem);align-items:center}
-.about-media{position:relative}
-.about-media .main{border-radius:26px;overflow:hidden;aspect-ratio:4/4.6}
-.about-media .main img{width:100%;height:115%;object-fit:cover}
-.about-media .tag{position:absolute;right:-24px;bottom:40px;background:var(--red);color:#fff;border-radius:20px;padding:1.4rem 1.6rem;box-shadow:0 30px 50px -20px rgba(227,6,19,.55)}
-.about-media .tag b{font-family:var(--serif);font-size:2.8rem;line-height:1;display:block;font-weight:600}
-.about-media .tag span{font-size:.8rem;letter-spacing:.08em}
-.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.6rem;margin:2rem 0 2.4rem}
-.ticks li{display:flex;gap:.7rem;font-size:.95rem;align-items:flex-start}
-.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
-
-/* ---------- Eye test journey ---------- */
-.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,6rem);align-items:start}
-.j-media{position:sticky;top:calc(68px + 40px);aspect-ratio:4/4.4;border-radius:26px;overflow:hidden;background:#ddd}
-.j-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
-.j-media img.on{opacity:1;transform:none}
-.j-media .num{position:absolute;left:24px;top:24px;background:#fff;color:var(--ink);border-radius:100px;padding:.45rem 1rem;font-size:.8rem;font-weight:500;z-index:2}
-.steps{list-style:none}
-.step{padding:3.2rem 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .6s}
-.step:last-child{border-bottom:1px solid var(--line)}
-.step.on{opacity:1}
-.step .n{font-family:var(--sans);font-weight:500;letter-spacing:.1em;color:var(--red);font-size:1.1rem}
-.step h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.3rem);margin:.4rem 0 .6rem}
-.step p{color:var(--ink-2);max-width:44ch}
-.step .m-img{display:none}
-
-/* ---------- Focus lens ---------- */
-.focus{background:var(--ink);color:#fff}
-.focus .lead{color:#bdbdbd}
-.focus-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,5vw,5rem);align-items:center}
-.chart-box{position:relative;background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;min-height:500px;display:grid;place-items:center;cursor:none;touch-action:none}
-.chart{font-family:var(--serif);font-weight:700;text-align:center;line-height:1.25;letter-spacing:.32em;padding:2rem;user-select:none}
-.chart div:nth-child(1){font-size:5rem}.chart div:nth-child(2){font-size:3.4rem}.chart div:nth-child(3){font-size:2.5rem}.chart div:nth-child(4){font-size:1.85rem}.chart div:nth-child(5){font-size:1.35rem}.chart div:nth-child(6){font-size:1rem}.chart div:nth-child(7){font-size:.78rem;color:var(--red)}
-.chart.blur{filter:blur(7px);opacity:.7}
-.chart.sharp{position:absolute;inset:0;display:grid;place-content:center;background:#fff;clip-path:circle(0 at 50% 50%)}
-.lens{position:absolute;width:210px;height:210px;border-radius:50%;border:10px solid var(--ink);box-shadow:0 0 0 2px var(--red),0 30px 60px rgba(0,0,0,.3);pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--ease);left:50%;top:50%;z-index:3}
-.lens::after{content:"";position:absolute;right:-68px;bottom:-60px;width:88px;height:16px;background:var(--ink);border-radius:8px;transform:rotate(45deg)}
-.chart-box.active .lens{transform:translate(-50%,-50%) scale(1)}
-.chart-box .hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-
-/* ---------- Face shape finder ---------- */
-.finder{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,5vw,5rem);align-items:center}
-.shapes{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0}
-.shape{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.2rem;border-radius:100px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:.92rem;transition:.4s var(--ease)}
-.shape svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
-.shape:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.shape.on{background:var(--ink);color:#fff;box-shadow:none}
-.rec{min-height:120px}
-.rec small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:.35rem}
-.rec h4{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-bottom:.4rem}
-.rec p{color:var(--ink-2);max-width:44ch}
-.ftype{display:flex;align-items:center;gap:1.2rem;margin-bottom:.8rem}
-.fphoto{position:relative;flex:none;width:clamp(120px,11vw,150px);aspect-ratio:1;margin:0;border-radius:18px;overflow:hidden;background:#e9e9e9;box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
-.fphoto img{position:absolute;display:block;max-width:none;opacity:0;transition:opacity .4s}
-.fphoto svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.4;stroke-dasharray:3 2;stroke-linecap:round;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.55))}
-.ftype small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.2rem}
-.ftype h4{margin:0}
-.facetag{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.9rem;font-size:.85rem}
-.facetag span{background:#fff;border:1px solid var(--line);border-radius:100px;padding:.45rem .9rem;color:var(--ink-2)}
-.facetag b{color:var(--ink);font-weight:600}
-.facetag span:last-child{background:var(--ink);border-color:var(--ink);color:#fff}
-.facetag span:last-child b{color:#fff}
-.facetag i{font-style:normal;color:var(--red);font-weight:600}
-.stage{position:relative;border-radius:26px;background:#f6f6f6;padding:clamp(1rem,2vw,1.6rem);transition:opacity .4s,transform .6s var(--ease)}
-.stage.swap{opacity:0;transform:translateY(16px)}
-.rf{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
-.rf img{width:100%;aspect-ratio:1000/640;object-fit:contain;display:block}
-.rf .tx{padding:1rem 1.4rem 1rem .4rem}
-.rf .tx small{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
-.rf .tx b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin:.3rem 0 .5rem}
-.rf .tx p{font-size:.9rem;color:var(--ink-2);line-height:1.5}
-.seeon{display:flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin:1.1rem 0 .7rem}
-.seeon::before{content:"";width:24px;height:1.5px;background:var(--red)}
-.ppl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.2vw,.9rem)}
-.ppl figure{margin:0;position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#eee}
-.ppl img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.ppl figure:hover img{transform:scale(1.05)}
-.ppl figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);font-size:.64rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:100px}
-@media (max-width:640px){
-  .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
-  .shape{flex-direction:column;gap:.35rem;padding:.75rem .2rem;border-radius:16px;font-size:.8rem;justify-content:center}
-  .rf{grid-template-columns:1fr}
-  .facetag i{display:none}
-  .rf .tx{padding:.2rem 1.1rem 1.1rem}
-}
-
-/* ---------- Brands ---------- */
-.brands{background:var(--ink);color:#fff;overflow:hidden}
-.brands .lead{color:#bdbdbd}
-.brands .center{text-align:center}
-.brands .center .lead{margin:0 auto}
-.brands .eyebrow::after{content:"";width:30px;height:1.5px;background:currentColor}
-.rowm{display:flex;width:max-content;gap:14px;margin-bottom:14px;animation:marq 50s linear infinite}
-.rowm.rev{animation-direction:reverse;animation-duration:58s}
-.brands:hover .rowm{animation-play-state:paused}
-.bp{flex:none;min-width:200px;height:86px;padding:0 2rem;border-radius:100px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:1.35rem;white-space:nowrap;transition:background .4s,color .4s,transform .4s var(--ease)}
-.bp:hover{background:var(--red);color:#fff;transform:translateY(-5px)}
-.f1,.f2,.f3,.f4,.f5{font-family:var(--sans);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
-.partners{margin-top:clamp(4rem,7vw,6rem);padding-top:clamp(3rem,5vw,4rem);border-top:1px solid #262626}
-.partners h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.2rem);text-align:center;margin-bottom:.4rem}
-.partners>p{text-align:center;color:#9a9a9a;margin-bottom:2.4rem;font-size:.95rem}
-.pgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
-.pl{background:#fff;border-radius:18px;height:120px;display:grid;place-items:center;padding:1.2rem;transition:transform .5s var(--ease),box-shadow .5s}
-.pl img{max-height:64px;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.75;transition:filter .5s,opacity .5s}
-.pl:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(227,6,19,.8)}
-.pl:hover img{filter:none;opacity:1}
-@media (hover:none){.pl img{filter:none;opacity:1}}
-@media (max-width:640px){.pl:last-child{grid-column:1/-1}}
-
-/* ---------- Why ---------- */
-.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.why{padding:2.2rem 1.8rem;border-radius:22px;background:var(--soft);position:relative;overflow:hidden;isolation:isolate;transition:color .5s}
-.why::before{content:"";position:absolute;inset:0;background:var(--red);z-index:-1;transform:translateY(101%);transition:transform .6s var(--ease)}
-.why:hover::before{transform:none}
-.why:hover{color:#fff}
-.why .ic{width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;margin-bottom:2.4rem}
-.why .ic svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:1.6}
-.why h4{font-family:var(--serif);font-weight:500;font-size:1.4rem;line-height:1.2;margin-bottom:.5rem}
-.why p{font-size:.9rem;color:var(--mute);transition:color .5s}
-.why:hover p{color:rgba(255,255,255,.88)}
-
-/* ---------- Stores ---------- */
-.stores{background:var(--soft)}
-.store-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,5vw,5rem);align-items:start}
-.cities{list-style:none;border-top:1px solid var(--line)}
-.cities li{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.6rem);transition:padding .5s var(--ease),color .4s;cursor:default}
-.cities li:hover{padding-left:12px;color:var(--red)}
-.cities li span{font-family:var(--sans);font-size:.75rem;color:var(--mute);letter-spacing:.06em}
-.cities li.feat span{color:var(--red)}
-.card-store{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.4);position:sticky;top:110px}
-.card-store .addr{color:inherit;text-decoration:none}
-.card-store .addr span{display:block;margin-top:.35rem;font-size:.8rem;font-weight:500;color:var(--red)}
-.card-store .addr:hover span{text-decoration:underline}
-.card-store iframe{width:100%;height:300px;border:0;display:block;filter:grayscale(.2)}
-.card-store .in{padding:2rem 2.2rem 2.3rem}
-.pill{display:inline-block;background:#fde8ea;color:var(--red);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:.35rem .8rem;border-radius:100px;font-weight:500}
-.card-store h4{font-family:var(--serif);font-size:1.9rem;font-weight:500;margin:.8rem 0 .5rem}
-.card-store p{color:var(--ink-2);font-size:.95rem}
-.card-store .row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
-
-/* ---------- FAQ ---------- */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem,5vw,5rem)}
-.qa{border-bottom:1px solid var(--line)}
-.qa:first-child{border-top:1px solid var(--line)}
-.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:1.5rem 0;font-family:var(--serif);font-size:clamp(1.1rem,1.6vw,1.3rem);font-weight:500}
-.qa .pm{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);position:relative;transition:.4s var(--ease)}
-.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .4s var(--ease)}
-.qa .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
-.qa.open .pm{background:var(--red);color:#fff;box-shadow:none}
-.qa.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
-.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.qa.open .ans{grid-template-rows:1fr}
-.qa .ans>div{overflow:hidden}
-.qa .ans p{padding:0 0 1.5rem;color:var(--ink-2);max-width:60ch}
-
-/* ---------- Book ---------- */
-.book{padding:0 0 clamp(80px,10vw,130px)}
-.book-box{background:var(--red);color:#fff;border-radius:34px;padding:clamp(2.4rem,5vw,4.6rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.4rem,5vw,4.5rem);position:relative;overflow:hidden}
-.book-box::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;border:1px solid rgba(255,255,255,.18);left:-240px;bottom:-320px;box-shadow:0 0 0 80px rgba(255,255,255,.04),0 0 0 160px rgba(255,255,255,.03)}
-.book-box .eyebrow{color:#fff}
-.book-box .h2{color:#fff}
-.book-box .h2 em{color:#fff}
-.book-box .lead{color:rgba(255,255,255,.88)}
-.book-box .contact{margin-top:2rem;display:grid;gap:.6rem;font-size:.95rem}
-.book-box .contact a{font-weight:500}
-form{position:relative;background:#fff;color:var(--ink);border-radius:24px;padding:clamp(1.6rem,3vw,2.4rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-form .full{grid-column:1/-1}
-label{display:grid;gap:.35rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500}
-input,select{font:inherit;font-size:1rem;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:300;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%;transition:border-color .3s;-webkit-appearance:none;appearance:none}
-select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E0E0E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 1rem center/16px no-repeat #fff}
-input:focus,select:focus{outline:none;border-color:var(--red)}
-form .btn{justify-content:center;width:100%;padding:1.05rem}
-form small{grid-column:1/-1;color:var(--mute);font-size:.78rem;text-align:center}
-
-/* ---------- Footer ---------- */
-footer{background:var(--ink);color:#b5b5b5;padding:80px 0 28px}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:3rem}
-.flogo{background:#fff;border-radius:14px;padding:12px 16px;display:inline-block}
-.flogo img{height:42px}
-footer h5{color:#fff;font-family:var(--serif);font-weight:500;font-size:1.15rem;margin-bottom:1.1rem}
-footer ul{list-style:none;display:grid;gap:.55rem;font-size:.92rem}
-footer a:hover{color:#fff}
-.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:4rem;padding-top:1.6rem;border-top:1px solid #262626;font-size:.8rem}
-
-/* WhatsApp + cursor */
-.wa{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);transition:transform .4s var(--ease)}
-.wa:hover{transform:scale(1.08)}
-.fsoc{display:flex;gap:.7rem;margin-top:1.4rem}
-.fsoc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid #333;transition:background .3s,border-color .3s,transform .3s var(--ease)}
-.fsoc a:hover{transform:translateY(-3px);border-color:transparent}
-.fsoc a.s-ig:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
-.fsoc a.s-wa:hover{background:#25D366}
-.fsoc svg{width:19px;height:19px;fill:#fff}
-.wa svg{width:30px;height:30px;fill:#fff}
-.cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .35s,opacity .3s;mix-blend-mode:normal}
-.cursor.big{width:56px;height:56px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--red)}
-@media (hover:none),(pointer:coarse){.cursor{display:none}}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1180px){
-  .menu{gap:1.4rem;font-size:.85rem}
-  .pgrid{grid-template-columns:repeat(4,1fr)}
-  .why-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:980px){
-  :root{--hdr:72px}
-  .menu,.nav-cta .btn{display:none}
-  .burger{display:block}
-  .stats .wrap{grid-template-columns:repeat(3,1fr)}
-  .stat:nth-child(4){border-left:0}
-  .stat:nth-child(n+4){border-top:1px solid var(--line)}
-  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
-  .tile{height:250px}
-  .tile.big{grid-column:span 2;grid-row:auto;height:380px}
-  .about-grid,.journey-grid,.focus-grid,.finder,.store-grid,.faq-grid,.book-box{grid-template-columns:1fr}
-  .about-media .tag{right:16px}
-  .j-media{display:none}
-  .step{opacity:1;padding:2.4rem 0}
-  .step .m-img{display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/10;margin-bottom:1.4rem}
-  .step .m-img img{width:100%;height:100%;object-fit:cover}
-  .card-store{position:static}
-  .fgrid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  :root{--bar:34px}
-  .wrap{width:88vw}
-  .topbar .hide-s{display:none}
-  .topbar .wrap{justify-content:center}
-  .logo img{height:38px}
-  .slide h1{font-size:clamp(2.1rem,9.6vw,2.7rem);margin:.8rem 0 .8rem}
-  .slide p{font-size:.95rem}
-  .slide .ctas{margin-top:1.3rem;flex-wrap:nowrap;gap:.6rem}
-  .slide .ctas .btn{padding:.85rem 1rem;font-size:.8rem;gap:.45rem}
-  .slide .ctas .btn svg{width:14px;height:14px}
-  .slide .media::before{right:-10px;bottom:-10px;border-radius:20px}
-  .slide .media .fr{border-radius:20px}
-  .arrows{display:none}
-  .bars{flex:1}
-  .stats .wrap{grid-template-columns:repeat(2,1fr)}
-  .stat{padding:1.6rem .8rem;border-left:0;border-top:1px solid var(--line)}
-  .stat:nth-child(1){grid-column:1/-1;border-top:0}
-  .stat:nth-child(even){border-right:1px solid var(--line)}
-  .bento{grid-template-columns:1fr;gap:12px}
-  .tile{height:230px}
-  .tile.big,.tile.wide{grid-column:auto}
-  .tile.big{height:340px}
-  .ticks{grid-template-columns:1fr}
-  .about-media .tag{padding:1rem 1.2rem;bottom:20px}
-  .about-media .tag b{font-size:2rem}
-  .chart-box{min-height:420px}
-  .chart div:nth-child(1){font-size:3.6rem}.chart div:nth-child(2){font-size:2.6rem}.chart div:nth-child(3){font-size:2rem}
-  .lens{width:170px;height:170px}
-  .bp{min-width:150px;height:66px;font-size:1.05rem;padding:0 1.4rem}
-  .f1,.f2,.f3,.f4,.f5{font-size:.82rem}
-  .pgrid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .pl{height:96px}
-  .pl img{max-height:50px}
-  .why-grid{grid-template-columns:1fr}
-  .why .ic{margin-bottom:1.4rem}
-  form{grid-template-columns:1fr}
-  .book-box{border-radius:26px}
-  .fgrid{grid-template-columns:1fr;gap:2.2rem}
-  .wa{width:52px;height:52px;right:16px;bottom:16px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Optician", "name": "iNeeds Opticals", "url": "https://ineeds-optical.vercel.app/", "telephone": "+918095428199", "image": "https://ineeds-optical.vercel.app/assets/logo.png"}</script>
 </head>
-<body>
-
+<body data-root="">
 <div id="loader" aria-hidden="true"><div>
   <svg viewBox="0 0 240 90"><circle class="ln" cx="58" cy="50" r="34"/><circle class="ln" cx="182" cy="50" r="34" style="animation-delay:.12s"/><path class="ln" d="M92 47 Q120 30 148 47 M24 46 L6 28 M216 46 L234 28" style="animation-delay:.2s"/></svg>
-  <p>Bringing the world into focus…</p>
+  <p>Clearer vision for a better life…</p>
 </div></div>
+<div class="curtain" id="curtain" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
 <div class="cursor" id="cursor"></div>
-
 <div class="topbar"><div class="wrap">
-  <span><i class="dot"></i>13 stores across coastal Karnataka<span class="hide-s"> · 30+ years of trusted eyecare</span></span>
-  <span class="hide-s">Call <a href="tel:+918095428199">+91 80954 28199</a></span>
+  <span><i class="dot"></i>13 stores across coastal Karnataka<span class="hide-s"> · Trusted since 1994</span></span>
+  <span class="soc hide-s"><a href="tel:+918095428199"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> +91 80954 28199</a><a href="https://wa.me/918095428199" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg> WhatsApp</a><a href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></svg> Instagram</a></span>
 </div></div>
-
 <header id="hdr">
-  <nav class="wrap nav">
-    <a href="#top" class="logo" aria-label="i·needs home"><img src="assets/logo.png" alt="i·needs Multi Brand Optical Store"></a>
-    <ul class="menu">
-      <li><a href="#shop">Eyewear</a></li>
-      <li><a href="#eye-test">Eye Test</a></li>
-      <li><a href="#finder">Frame Finder</a></li>
-      <li><a href="#brands">Brands</a></li>
-      <li><a href="#stores">Stores</a></li>
-    </ul>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="index.html" class="logo" aria-label="iNeeds Opticals home"><img src="assets/logo.png" alt="iNeeds Opticals — i·needs Multi Brand Optical Store"></a>
+    <ul class="menu"><li><a href="index.html" class="active">Home</a></li><li><a href="about.html">About <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><ul class="dd"><li><a href="about.html">About iNeeds</a></li><li><a href="about.html#legacy">Our Legacy &amp; Journey</a></li><li><a href="why-ineeds.html">Why iNeeds?</a></li><li><a href="why-ineeds.html#training">Certifications &amp; Training</a></li><li><a href="why-ineeds.html#reviews">Customer Testimonials</a></li></ul></li><li><a href="products.html">Products <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><ul class="dd"><li><a href="products.html#rx">Eyeglasses (RX)</a></li><li><a href="products.html#sunglasses">Sunglasses</a></li><li><a href="products.html#rx-sun">Prescription Sunglasses</a></li><li><a href="products.html#transition">Transition Lenses</a></li><li><a href="products.html#contact">Contact Lenses</a></li><li><a href="products.html#smart">Smart Glasses</a></li><li><a href="products.html#lens-brands">Premium Lens Brands</a></li><li><a href="myopia-control.html">Myopia Control Lenses<small>For children</small></a></li></ul></li><li><a href="locations.html">Locations <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><ul class="dd cols"><li><a href="stores/surathkal/">Surathkal<small>Dakshina Kannada</small></a></li><li><a href="stores/bejai/">Bejai<small>Dakshina Kannada</small></a></li><li><a href="stores/moodabidri/">Moodabidri<small>Dakshina Kannada</small></a></li><li><a href="stores/udupi/">Udupi<small>Udupi</small></a></li><li><a href="stores/manipal/">Manipal<small>Udupi</small></a></li><li><a href="stores/padubidri/">Padubidri<small>Udupi</small></a></li><li><a href="stores/karkala/">Karkala<small>Udupi</small></a></li><li><a href="stores/kundapura/">Kundapura<small>Udupi</small></a></li><li><a href="stores/hebri/">Hebri<small>Udupi</small></a></li><li><a href="stores/kalasa/">Kalasa<small>Chikkamagaluru</small></a></li><li style="grid-column:1/-1"><a href="locations.html" style="color:var(--red);font-weight:500">All locations &amp; map →</a></li></ul></li><li><a href="doctors.html">Doctors <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><ul class="dd"><li><a href="doctors.html">Doctors &amp; Optometrists</a></li><li><a href="doctors.html#hospitals">Hospital Associations</a></li></ul></li><li><a href="corporate.html">Corporate</a></li><li><a href="gallery.html">Gallery <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><ul class="dd"><li><a href="gallery.html">Photos</a></li><li><a href="gallery.html#videos">Videos</a></li><li><a href="gallery.html#csr">CSR &amp; Campaigns</a></li></ul></li><li><a href="contact.html">Contact</a></li></ul>
     <div class="nav-cta">
-      <a href="#book" class="btn">Book Eye Test <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+      <a href="locations.html" class="btn">Find a Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </nav>
 </header>
-
-<div class="mnav" id="mnav">
-  <ul>
-    <li><a href="#shop">Eyewear <span>01</span></a></li>
-    <li><a href="#eye-test">Eye Test <span>02</span></a></li>
-    <li><a href="#finder">Frame Finder <span>03</span></a></li>
-    <li><a href="#brands">Brands <span>04</span></a></li>
-    <li><a href="#stores">Stores <span>05</span></a></li>
-    <li><a href="#book">Book Eye Test <span>06</span></a></li>
-  </ul>
-  <div class="mfoot"><a href="tel:+918095428199">+91 80954 28199</a><span>Mangaluru · Manipal · Surathkal · Udupi · Kundapura · Padubidri · Karkala · Kalasa · Hebri</span></div>
+<div class="mnav" id="mnav"><ul><li><a href="index.html">Home <span>01</span></a></li><li><a href="about.html">About <span>02</span></a><div class="sub"><a href="about.html">About iNeeds</a><a href="about.html#legacy">Our Legacy &amp; Journey</a><a href="why-ineeds.html">Why iNeeds?</a><a href="why-ineeds.html#training">Certifications &amp; Training</a><a href="why-ineeds.html#reviews">Customer Testimonials</a></div></li><li><a href="products.html">Products <span>03</span></a><div class="sub"><a href="products.html#rx">Eyeglasses (RX)</a><a href="products.html#sunglasses">Sunglasses</a><a href="products.html#rx-sun">Prescription Sunglasses</a><a href="products.html#transition">Transition Lenses</a><a href="products.html#contact">Contact Lenses</a><a href="products.html#smart">Smart Glasses</a><a href="products.html#lens-brands">Premium Lens Brands</a><a href="myopia-control.html">Myopia Control Lenses</a></div></li><li><a href="locations.html">Locations <span>04</span></a><div class="sub"><a href="stores/surathkal/">Surathkal</a><a href="stores/bejai/">Bejai</a><a href="stores/moodabidri/">Moodabidri</a><a href="stores/udupi/">Udupi</a><a href="stores/manipal/">Manipal</a><a href="stores/padubidri/">Padubidri</a><a href="stores/karkala/">Karkala</a><a href="stores/kundapura/">Kundapura</a><a href="stores/hebri/">Hebri</a><a href="stores/kalasa/">Kalasa</a></div></li><li><a href="doctors.html">Doctors <span>05</span></a><div class="sub"><a href="doctors.html">Doctors &amp; Optometrists</a><a href="doctors.html#hospitals">Hospital Associations</a></div></li><li><a href="corporate.html">Corporate <span>06</span></a></li><li><a href="gallery.html">Gallery <span>07</span></a><div class="sub"><a href="gallery.html">Photos</a><a href="gallery.html#videos">Videos</a><a href="gallery.html#csr">CSR &amp; Campaigns</a></div></li><li><a href="contact.html">Contact <span>08</span></a></li></ul>
+  <div class="mfoot"><a href="tel:+918095428199">+91 80954 28199</a><a href="https://wa.me/918095428199" target="_blank" rel="noopener">WhatsApp us</a><span>Surathkal · Bejai · Moodabidri · Udupi · Manipal · Padubidri · Karkala · Kundapura · Hebri · Kalasa</span></div>
 </div>
-
 <main id="top">
-<!-- HERO -->
-<section class="hero" id="hero" aria-roledescription="carousel">
-  <div class="track">
-    <div class="slide on"><div class="wrap in">
-      <div class="txt">
-        <h1>30+ Years of <span>Excellence</span> in Eyecare</h1>
-        <p>A group of professional scientific opticians — 2,000+ frame designs, the world's finest lenses and expert eye testing, all under one roof.</p>
-        <div class="ctas"><a href="#book" class="btn">Book an Eye Test <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#shop" class="btn btn-line">Explore Eyewear</a></div>
+<section class="hglass" id="hero">
+  <div class="wrap">
+    <h1 class="sr">iNeeds Opticals — 30+ years of eyecare across coastal Karnataka</h1>
+    <div class="arc">
+      <svg class="arcline" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path d="M30 250 C 180 40, 820 40, 970 250"/></svg>
+      <a class="lm lm0" href="stores/surathkal/" style="--i:0"><span class="ph"><img src="assets/img/land-surathkal.jpg" alt="Lighthouse, Surathkal"></span><span class="tag"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Surathkal</span></a><a class="lm lm1" href="stores/manipal/" style="--i:1"><span class="ph"><img src="assets/img/land-manipal.jpg" alt="Manipal"></span><span class="tag"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Manipal</span></a><a class="lm lm2" href="stores/udupi/" style="--i:2"><span class="ph"><img src="assets/img/land-udupi.jpg" alt="Udupi Sri Krishna Temple"></span><span class="tag"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Udupi</span></a><a class="lm lm3" href="stores/moodabidri/" style="--i:3"><span class="ph"><img src="assets/img/land-moodabidri.jpg" alt="Temple pillars"></span><span class="tag"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Moodabidri</span></a><a class="lm lm4" href="stores/bejai/" style="--i:4"><span class="ph"><img src="assets/img/land-mangaluru.jpg" alt="Light House Hill, Mangaluru"></span><span class="tag"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mangaluru</span></a>
+    </div>
+    <div class="specs">
+      <span class="temple l"></span><span class="temple r"></span>
+      <span class="bridge"></span>
+      <div class="glens lensL"><ul class="lstats"><li><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="4"/><circle cx="7" cy="12" r="3"/><circle cx="25" cy="12" r="3"/><path d="M9 26c0-3.9 3.1-7 7-7s7 3.1 7 7M2 24c0-3 2.2-5 5-5 1 0 2 .3 2.8.8M30 24c0-3-2.2-5-5-5-1 0-2 .3-2.8.8"/></svg><div><b><span class="num" data-to="400000">4,00,000</span>+</b><span>Customers</span></div></li><li><svg viewBox="0 0 32 32"><circle cx="9" cy="17" r="6"/><circle cx="23" cy="17" r="6"/><path d="M15 16q1-1.5 2 0M3 15l-1.5-3M29 15l1.5-3"/></svg><div><b><span class="num" data-to="2000">2,000</span>+</b><span>Designs</span></div></li><li><svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="8"/><path d="m11 18.5-2 10.5 7-4 7 4-2-10.5"/></svg><div><b><span class="num" data-to="15">15</span>+</b><span>Awards</span></div></li><li><svg viewBox="0 0 32 32"><path d="M4 12 6 5h20l2 7M4 12h24M4 12c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4M6 16v11h20V16M13 27v-6h6v6"/></svg><div><b><span class="num" data-to="13">13</span></b><span>Stores in 7 Cities</span></div></li><li><svg viewBox="0 0 32 32"><path d="m3 14 5-5 5 3 3-2 5 1 8 4M3 14l7 8 3-2 3 3 3-2 2 2 4-4 4-3M13 12l5 5"/></svg><div><b><span class="num" data-to="1">1</span></b><span>Trusted Brand</span></div></li></ul><i class="shine"></i></div>
+      <div class="mid">
+        <img class="mlogo" src="assets/logo-full.png" alt="i·needs Multi Brand Optical Store">
+        <div class="yrs"><b>30<sup>+</sup></b><span class="ribbon">Years</span></div>
       </div>
-      <div class="media"><div class="fr"><img src="https://images.unsplash.com/photo-1758600587839-56ba05596c69?auto=format&fit=crop&w=1200&h=800&q=80" alt="Woman wearing stylish eyeglasses"></div></div>
-    </div></div>
-    <div class="slide"><div class="wrap in">
-      <div class="txt">
-        <h1><span>Sunglasses</span> Collection</h1>
-        <p>UV-protective sunglasses from Ray-Ban, Oakley, Carrera, Police and more — find the pair that suits you.</p>
-        <div class="ctas"><a href="#brands" class="btn">See Our Brands <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#stores" class="btn btn-line">Find a Store</a></div>
-      </div>
-      <div class="media"><div class="fr"><img src="https://images.unsplash.com/photo-1783697459692-2e0c1a28d5d8?auto=format&fit=crop&w=1200&h=800&q=80" alt="Woman wearing sunglasses" loading="lazy"></div></div>
-    </div></div>
-    <div class="slide"><div class="wrap in">
-      <div class="txt">
-        <h1>Comprehensive <span>Eye Test</span></h1>
-        <p>Accurate eye testing by trained opticians, with guidance from expert ophthalmologists — for every age.</p>
-        <div class="ctas"><a href="#book" class="btn">Book an Eye Test <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#eye-test" class="btn btn-line">How It Works</a></div>
-      </div>
-      <div class="media"><div class="fr"><img src="assets/eye-test.jpg" alt="Eye test in progress at an i·needs store" loading="lazy"></div></div>
-    </div></div>
+      <div class="glens lensR"><img src="assets/img/map-lens.jpg" alt="Map of iNeeds stores across Udupi and Dakshina Kannada"><i class="shine"></i></div>
+    </div>
+    <p class="tagline"><span>Premium Lenses</span><span>Expert Care</span><span>Trusted Since 1994</span></p>
+    <div class="hctas">
+      <button class="btn" data-near type="button"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Find a Store Near You <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn btn-line" href="locations.html"><svg viewBox="0 0 32 32"><path d="M4 12 6 5h20l2 7M4 12h24M4 12c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4M6 16v11h20V16M13 27v-6h6v6"/></svg> View All Locations</a>
+    </div>
+    <p id="nearOut" class="center" aria-live="polite"></p>
   </div>
-  <div class="hero-ui"><div class="wrap">
-    <div class="count"><b id="cnt">01</b> / 03</div>
-    <div class="bars" role="tablist" aria-label="Slides"><button class="bar" aria-label="Slide 1"><i></i></button><button class="bar" aria-label="Slide 2"><i></i></button><button class="bar" aria-label="Slide 3"><i></i></button></div>
-    <div class="arrows"><button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  </div></div>
+  <span class="swoosh" aria-hidden="true"></span>
 </section>
-
-<!-- STATS -->
-<section class="stats" aria-label="i·needs in numbers"><div class="wrap">
-  <div class="stat" data-reveal><b><span class="num" data-to="400000">4,00,000</span><sup>+</sup></b><span>Happy customers</span></div>
-  <div class="stat" data-reveal><b><span class="num" data-to="2000">2,000</span><sup>+</sup></b><span>Frame designs</span></div>
-  <div class="stat" data-reveal><b><span class="num" data-to="30">30</span><sup>+</sup></b><span>Years of excellence</span></div>
-  <div class="stat" data-reveal><b><span class="num" data-to="15">15</span><sup>+</sup></b><span>Awards won</span></div>
-  <div class="stat" data-reveal><b><span class="num" data-to="13">13</span></b><span>Stores, 1 trusted brand</span></div>
+<section class="cats cats-home"><div class="wrap"><div class="row"><a class="cat" href="products.html#rx"><span class="ic"><svg viewBox="0 0 32 32"><circle cx="9" cy="17" r="6"/><circle cx="23" cy="17" r="6"/><path d="M15 16q1-1.5 2 0M3 15l-1.5-3M29 15l1.5-3"/></svg></span><b>RX Glasses</b><small>Prescription eyewear</small></a><a class="cat" href="products.html#sunglasses"><span class="ic"><svg viewBox="0 0 32 32"><path d="M3 13h11v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM18 13h11v3a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM14 14h4"/><path d="M6 15.5 9 13M21 15.5 24 13"/></svg></span><b>Sunglasses</b><small>UV protection</small></a><a class="cat" href="products.html#transition"><span class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="5"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/><path d="M16 11v10" /></svg></span><b>Transition Lenses</b><small>Clear indoors, dark outside</small></a><a class="cat" href="myopia-control.html"><span class="ic"><svg viewBox="0 0 32 32"><path d="M2 16s5-8 14-8 14 8 14 8-5 8-14 8S2 16 2 16z"/><circle cx="16" cy="16" r="4.5"/><path d="M16 11.5v9"/></svg></span><b>Myopia Control Lenses</b><small>For growing eyes</small></a><a class="cat" href="products.html#contact"><span class="ic"><svg viewBox="0 0 32 32"><path d="M5 18c0-6 5-11 11-11s11 5 11 11"/><path d="M5 18c3 3 7 4 11 4s8-1 11-4"/><circle cx="16" cy="16" r="2"/></svg></span><b>Contact Lenses</b><small>Prescription &amp; cosmetic</small></a><a class="cat" href="products.html#lens-brands"><span class="ic"><svg viewBox="0 0 32 32"><path d="M16 3l3.4 7 7.6 1.1-5.5 5.3 1.3 7.6L16 20.4 9.2 24l1.3-7.6L5 11.1 12.6 10z"/></svg></span><b>Premium Lens Brands</b><small>ZEISS · Essilor · HOYA</small></a></div></div></section>
+<section class="sec" id="stores"><div class="wrap loc-home">
+  <div class="mapart" data-reveal><img src="assets/img/map-coastal.png" alt="Map of iNeeds stores in coastal Karnataka" loading="lazy"><div class="cap"><b>13</b>stores · 7 cities</div></div>
+  <div>
+    <span class="eyebrow">Our Locations</span>
+    <h2 class="h2" data-split>Find your <em>nearest iNeeds.</em></h2>
+    <p class="lead" data-reveal>13 stores across Mangaluru and Udupi — each with trained opticians, accurate eye testing and authorised brands. Tap a store to open its own page with directions, contact and WhatsApp.</p>
+    <div class="finder-bar" data-reveal><button class="btn" data-near type="button">Use my location <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><a href="locations.html" class="btn btn-line">Store locator &amp; map <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="region" data-reveal><h4>Dakshina Kannada</h4><div class="pins"><a class="pin" data-slug="surathkal" href="stores/surathkal/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Surathkal</a><a class="pin" data-slug="bejai" href="stores/bejai/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Bejai</a><a class="pin" data-slug="moodabidri" href="stores/moodabidri/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Moodabidri</a></div></div><div class="region" data-reveal><h4>Udupi District</h4><div class="pins"><a class="pin" data-slug="udupi" href="stores/udupi/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Udupi</a><a class="pin" data-slug="manipal" href="stores/manipal/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Manipal</a><a class="pin" data-slug="padubidri" href="stores/padubidri/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Padubidri</a><a class="pin" data-slug="karkala" href="stores/karkala/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Karkala</a><a class="pin" data-slug="kundapura" href="stores/kundapura/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Kundapura</a><a class="pin" data-slug="hebri" href="stores/hebri/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Hebri</a></div></div><div class="region" data-reveal><h4>Chikkamagaluru District</h4><div class="pins"><a class="pin" data-slug="kalasa" href="stores/kalasa/"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Kalasa</a></div></div>
+  </div>
 </div></section>
+<section class="sec soft"><div class="wrap split">
+  <div class="media-wrap" data-reveal><div class="media-r"><img src="assets/img/brothers-expo.jpg" alt="The i·needs brothers at an international optical expo" data-parallax loading="lazy"></div></div>
+  <div><span class="eyebrow">About iNeeds</span>
+    <h2 class="h2" data-split>From one store in Kundapur to <em>13 across the coast.</em></h2>
+    <p class="lead" data-reveal>iNeeds began in Kundapur in 1994 and opened in Surathkal in 2000. Three decades later, the family-run group of professional opticians cares for more than 4,00,000 customers — with comprehensive eye testing, quality lenses and authorised international and domestic brands.</p>
+    <ul class="list-ticks two" data-reveal><li>Started in 1994 in Kundapur</li><li>13 stores in 7 cities</li><li>15+ awards</li><li>Factory-trained team</li></ul>
+    <div class="finder-bar" data-reveal><a href="about.html#legacy" class="btn">Our legacy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="why-ineeds.html" class="btn btn-line">Why iNeeds? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Why iNeeds?</span><h2 class="h2" data-split>Your eyes deserve <em>professional care,</em> not just a pair of spectacles.</h2></div><p class=lead data-reveal>Trusted by 4,00,000+ customers and recognised with 15+ awards.</p></div>
+  <div class="cards"><div class="card" data-reveal><span class="ic"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 3.5 3.5L21 13"/></svg></span><h3>Only originals</h3><p>Authorised dealer for Ray-Ban, Oakley, ZEISS and Essilor — no copies, no grey market.</p></div><div class="card" data-reveal><span class="ic"><svg viewBox="0 0 32 32"><path d="M2 16s5-8 14-8 14 8 14 8-5 8-14 8S2 16 2 16z"/><circle cx="16" cy="16" r="4"/></svg></span><h3>Comprehensive eye testing</h3><p>Accurate tests by trained optometrists, with a consultant eye specialist at our Surathkal clinic.</p></div><div class="card" data-reveal><span class="ic"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M9 11h14M9 15h8"/><circle cx="22" cy="22" r="4"/><path d="m20 25-1 4 3-1.5 3 1.5-1-4"/></svg></span><h3>Certified lenses</h3><p>Lenses from ZEISS, Essilor, HOYA and other makers opticians trust.</p></div><div class="card" data-reveal><span class="ic"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 26c0-4.4 3.6-8 8-8s8 3.6 8 8M19 19.5c1-.3 2-.5 3-.5 3.9 0 7 3.1 7 7"/></svg></span><h3>Factory-trained team</h3><p>Founders and staff train at lens and frame factories in India and abroad.</p></div><div class="card" data-reveal><span class="ic"><svg viewBox="0 0 32 32"><path d="M4 12 6 5h20l2 7M4 12h24M4 12c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4M6 16v11h20V16M13 27v-6h6v6"/></svg></span><h3>13 stores, one standard</h3><p>The same guidance, products and after-sales care at every iNeeds store.</p></div><div class="card" data-reveal><span class="ic"><svg viewBox="0 0 32 32"><path d="M16 27S4 20 4 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 3.5C28 20 16 27 16 27z"/></svg></span><h3>Care for every age</h3><p>From a child’s first glasses to myopia control and progressive lenses.</p></div></div>
+  <p style="margin-top:2rem" data-reveal><a href="why-ineeds.html" class="btn btn-line">More reasons to choose iNeeds <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></section>
 
-<!-- SHOP BY CATEGORY -->
 <section class="sec" id="shop">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">Shop by Category</span><h2 class="h2" data-split>Eyewear for every <em>face, age &amp; moment.</em></h2></div>
+      <div><span class="eyebrow">Our Products &amp; Lens Solutions</span><h2 class="h2" data-split>Eyewear for every <em>face, age &amp; moment.</em></h2></div>
       <p class="lead" data-reveal>Walk into any i·needs store to try on thousands of frames, with an optician by your side to help you choose.</p>
     </div>
     <div class="bento">
-      <a href="#stores" class="tile big" data-reveal><img src="https://images.unsplash.com/photo-1610013598025-8e6562cefc4e?auto=format&fit=crop&w=1200&q=80" alt="Woman wearing black framed eyeglasses" loading="lazy"><div class="in"><div><small>2,000+ designs</small><h3>Eyeglasses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a href="#brands" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1783697459692-2e0c1a28d5d8?auto=format&fit=crop&w=800&q=80" alt="Woman wearing sunglasses" loading="lazy"><div class="in"><div><small>UV protection</small><h3>Sunglasses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a href="#brands" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1578903279423-9fe363f1f7b1?auto=format&fit=crop&w=800&q=80" alt="Close-up of an eye" loading="lazy"><div class="in"><div><small>Daily · Monthly · Coloured</small><h3>Contact Lenses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a href="#stores" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1742321694002-77d33db25f68?auto=format&fit=crop&w=800&q=80" alt="Smiling girl wearing glasses" loading="lazy"><div class="in"><div><small>Durable &amp; fun</small><h3>Kids Eyewear</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a href="#stores" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1486670082170-b54a98edda89?auto=format&fit=crop&w=800&q=80" alt="Woman wearing eyeglasses close up" loading="lazy"><div class="in"><div><small>Screen comfort</small><h3>Computer Glasses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a href="#brands" class="tile wide" data-reveal><img src="https://images.unsplash.com/photo-1590526599411-42bcd63d50fe?auto=format&fit=crop&w=1200&q=80" alt="Eyeglasses resting on a wooden table" loading="lazy"><div class="in"><div><small>Essilor · Zeiss · Hoya &amp; more</small><h3>Premium Lenses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="products.html" class="tile big" data-reveal><img src="https://images.unsplash.com/photo-1610013598025-8e6562cefc4e?auto=format&fit=crop&w=1200&q=80" alt="Woman wearing black framed eyeglasses" loading="lazy"><div class="in"><div><small>2,000+ designs</small><h3>Eyeglasses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="products.html#lens-brands" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1783697459692-2e0c1a28d5d8?auto=format&fit=crop&w=800&q=80" alt="Woman wearing sunglasses" loading="lazy"><div class="in"><div><small>UV protection</small><h3>Sunglasses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="products.html#lens-brands" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1578903279423-9fe363f1f7b1?auto=format&fit=crop&w=800&q=80" alt="Close-up of an eye" loading="lazy"><div class="in"><div><small>Daily · Monthly · Coloured</small><h3>Contact Lenses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="products.html" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1742321694002-77d33db25f68?auto=format&fit=crop&w=800&q=80" alt="Smiling girl wearing glasses" loading="lazy"><div class="in"><div><small>Durable &amp; fun</small><h3>Kids Eyewear</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="products.html" class="tile" data-reveal><img src="https://images.unsplash.com/photo-1486670082170-b54a98edda89?auto=format&fit=crop&w=800&q=80" alt="Woman wearing eyeglasses close up" loading="lazy"><div class="in"><div><small>Screen comfort</small><h3>Computer Glasses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="products.html#lens-brands" class="tile wide" data-reveal><img src="https://images.unsplash.com/photo-1590526599411-42bcd63d50fe?auto=format&fit=crop&w=1200&q=80" alt="Eyeglasses resting on a wooden table" loading="lazy"><div class="in"><div><small>Essilor · Zeiss · Hoya &amp; more</small><h3>Premium Lenses</h3></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
     </div>
   </div>
 </section>
@@ -542,29 +112,8 @@ footer a:hover{color:#fff}
   <span>Eyeglasses</span><span>Sunglasses</span><span>Contact Lenses</span><span>Eye Testing</span><span>Kids Eyewear</span><span>Premium Lenses</span><span>26+ Global Brands</span>
 </div></div>
 
-<!-- ABOUT -->
-<section class="sec about" id="about">
-  <div class="wrap about-grid">
-    <div class="about-media" data-reveal>
-      <div class="main"><img src="assets/store.jpg" alt="Inside an i·needs optical store" data-parallax loading="lazy"></div>
-      <div class="tag"><b>30+</b><span>YEARS OF EYECARE</span></div>
-    </div>
-    <div>
-      <span class="eyebrow">About i·needs</span>
-      <h2 class="h2" data-split>Three decades of helping coastal Karnataka <em>see clearly.</em></h2>
-      <p class="lead" data-reveal>i·needs is a group of professional scientific opticians committed to excellence in eye care. For over 30 years we've paired precise eye testing with a curated range of domestic and international eyewear — so every customer leaves seeing better and looking their best.</p>
-      <ul class="ticks" data-reveal>
-        <li>Trusted professional expertise</li>
-        <li>Advanced diagnostic instruments</li>
-        <li>Premium brands under one roof</li>
-        <li>Personalised care for all ages</li>
-      </ul>
-      <a href="#stores" class="btn" data-reveal>Visit a Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
 
-<!-- EYE TEST JOURNEY -->
+
 <section class="sec" id="eye-test">
   <div class="wrap">
     <div class="sec-head">
@@ -589,7 +138,8 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- FOCUS LENS -->
+
+
 <section class="sec focus">
   <div class="wrap focus-grid">
     <div>
@@ -607,7 +157,14 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- FRAME FINDER -->
+
+<section class="sec dark fp-red" style="background-color:var(--ink)"><div class="wrap split">
+  <div><span class="eyebrow">Myopia Control Lenses</span><h2 class="h2" data-split>Is your child’s eyesight <em>getting worse every year?</em></h2>
+    <p class="lead" data-reveal>Specially designed spectacle lenses can help slow the progression of short-sightedness in growing children. Our optometrists assess your child and explain whether myopia control lenses are right for them.</p>
+    <div class="finder-bar" data-reveal><a href="myopia-control.html" class="btn">Learn about myopia control <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#book" class="btn btn-glass">Book a child eye test</a></div></div>
+  <div class="media-r" data-reveal><img src="https://images.unsplash.com/photo-1742321694002-77d33db25f68?auto=format&fit=crop&w=1000&q=78" alt="Smiling child wearing glasses" loading="lazy" data-parallax></div>
+</div></section>
+
 <section class="sec" id="finder">
   <div class="wrap finder">
     <div>
@@ -631,7 +188,8 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- BRANDS -->
+
+
 <section class="sec brands" id="brands">
   <div class="wrap center" style="margin-bottom:3.4rem">
     <span class="eyebrow">Brands We Carry</span>
@@ -656,58 +214,24 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- WHY -->
-<section class="sec" id="why">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Why i·needs</span><h2 class="h2" data-split>Precision, trust &amp; <em>a little bit of style.</em></h2></div>
-      <p class="lead" data-reveal>Trusted by 4,00,000+ customers and recognised with 15+ awards.</p>
-    </div>
-    <div class="why-grid">
-      <div class="why" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><h4>Trusted Professional Expertise</h4><p>Scientific opticians with 30+ years of experience.</p></div>
-      <div class="why" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Advanced Diagnostic Instruments</h4><p>Modern equipment for accurate, reliable results.</p></div>
-      <div class="why" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h4>Multiple Convenient Locations</h4><p>13 stores across coastal Karnataka.</p></div>
-      <div class="why" data-reveal><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h4>Premium Brands Under One Roof</h4><p>26 eyewear brands and the world's top lens makers.</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Authorised Dealer For</span><h2 class="h2" data-split>Go for <em>originals</em> at iNeeds.</h2></div><p class=lead data-reveal>Don’t fall for imitation. Every frame and lens we sell comes from the brand or its authorised distributor.</p></div><div class="ads"><figure data-reveal><img src="assets/img/ad-rayban.jpg" alt="Ray-Ban prescription lenses at iNeeds" loading="lazy"></figure><figure data-reveal><img src="assets/img/ad-oakley.jpg" alt="Oakley authentic prescription at iNeeds" loading="lazy"></figure><figure data-reveal><img src="assets/img/ad-crizal.jpg" alt="Essilor Crizal Rock lenses at iNeeds" loading="lazy"></figure><figure data-reveal><img src="assets/img/ad-zeiss.jpg" alt="ZEISS DuraVision Gold lenses at iNeeds" loading="lazy"></figure></div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Doctors &amp; Optometrists</span><h2 class="h2" data-split>Expert eyes <em>looking after yours.</em></h2></div><p class=lead data-reveal>Our clinic and stores bring together a consultant eye specialist and qualified optometrists.</p></div>
+  <div class="cards c2">
+    <a class="card" href="doctors.html" data-reveal style="display:grid;grid-template-columns:120px 1fr;gap:1.4rem;align-items:center"><img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva" style="width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:30% 20%" loading="lazy"><div><h3>Dr Ajay A. Kudva</h3><p>MBBS, MS (Ophtho) · Consultant Eye Specialist and Phacorefractive Surgeon · iNeeds Clinic, Surathkal</p><span class="more">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="card" href="doctors.html#optometrists" data-reveal style="display:grid;grid-template-columns:120px 1fr;gap:1.4rem;align-items:center"><img src="assets/img/yogish.jpg" alt="H Yogish Nayak" style="width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#111" loading="lazy"><div><h3>H Yogish Nayak</h3><p>Optometrist &amp; Optician · iNeeds</p><span class="more">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  </div></div></section>
+<section class="sec soft"><div class="wrap split rev">
+  <div class="media-wrap" data-reveal><div class="media-r"><img src="assets/img/staff-essilor.jpg" alt="iNeeds staff at an EssilorLuxottica training visit" loading="lazy" data-parallax></div></div>
+  <div><span class="eyebrow">Certifications &amp; Training</span><h2 class="h2" data-split>Trained at the <em>factories that make your lenses.</em></h2>
+    <p class="lead" data-reveal>Our founders and staff regularly visit lens and frame manufacturers — from CooperVision’s Centre of Innovation to EssilorLuxottica — so the advice you get in store is current and precise.</p>
+    <div class="logos" style="grid-template-columns:repeat(3,1fr);margin-top:1.6rem" data-reveal><div><img src="assets/img/logo-essilor-experts.png" alt="Essilor Experts" loading="lazy"></div><div><img src="assets/img/logo-zeiss-partner.png" alt="ZEISS Vision Partner" loading="lazy"></div><div><img src="assets/img/logo-rayban.png" alt="Ray-Ban authorised" loading="lazy"></div></div>
+    <p style="margin-top:1.6rem" data-reveal><a href="why-ineeds.html#training" class="btn btn-line">See training &amp; certifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="center" style="margin-bottom:clamp(2.2rem,4vw,3.4rem)"><span class="eyebrow">Customer Testimonials</span><h2 class="h2" data-split>Loved by our <em>customers.</em></h2></div>
+  <div class="rating" data-reveal><div class="big">4.9</div><div><div class="stars">★★★★★</div><p style="font-size:.95rem;margin:.3rem 0">From 143 Google reviews of iNeeds Surathkal</p><div class="g">Selected Google reviews will appear here once approved by iNeeds.</div></div>
+    <div style="margin-left:auto"><a href="https://maps.google.com/?cid=4826128417507577075" class="btn btn-line" target="_blank" rel="noopener">Read reviews on Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="band" data-reveal><div><h2>Eye care for schools, companies &amp; institutions</h2><p>Eye-screening camps, staff eyewear and student programmes — tailored for schools, colleges, industries, banks and hospitals.</p></div><div class="ctas"><a href="corporate.html" class="btn">Corporate services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="https://wa.me/918095428199?text=Hi%20iNeeds%2C%20I%27d%20like%20to%20discuss%20a%20corporate%20or%20institutional%20eye-care%20programme." target="_blank" rel="noopener">Enquire on WhatsApp</a></div></div></div></section>
 
-<!-- STORES -->
-<section class="sec stores" id="stores">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Our Store Locations</span><h2 class="h2" data-split>Visit your <em>nearest store.</em></h2></div>
-      <p class="lead" data-reveal>13 stores across coastal Karnataka. Walk in for an eye check-up, try on frames and get expert advice.</p>
-    </div>
-    <div class="store-grid">
-      <ul class="cities" data-reveal>
-        <li>Mangaluru <span>Store</span></li>
-        <li>Manipal <span>Store</span></li>
-        <li class="feat">Surathkal <span>Featured below →</span></li>
-        <li>Udupi <span>Store</span></li>
-        <li>Kundapura <span>Store</span></li>
-        <li>Padubidri <span>Store</span></li>
-        <li>Karkala <span>Store</span></li>
-        <li>Kalasa <span>Store</span></li>
-        <li>Hebri <span>Store</span></li>
-      </ul>
-      <div class="card-store" data-reveal>
-        <iframe loading="lazy" title="i·needs Surathkal on Google Maps" src="https://maps.google.com/maps?q=12.9908419,74.7996029&amp;z=17&amp;output=embed"></iframe>
-        <div class="in">
-          <span class="pill">Surathkal</span>
-          <h4>i·needs Surathkal</h4>
-          <p><a class="addr" href="https://maps.google.com/?cid=4826128417507577075" target="_blank" rel="noopener">Society Building, NH-66, Near Service Bus Stop, Surathkal, Mangaluru, Karnataka 575014 <span>Open in Google Maps ↗</span></a></p>
-          <div class="row">
-            <a class="btn" href="tel:+918095428199">Call +91 80954 28199</a>
-            <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=12.9908419,74.7996029">Directions</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap faq-grid">
     <div><span class="eyebrow">Good to Know</span><h2 class="h2" data-split>Questions, <em>answered.</em></h2><p class="lead" data-reveal>Can't find what you're looking for? Message us on WhatsApp and our team will help.</p></div>
@@ -721,278 +245,39 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- BOOK -->
-<section class="book" id="book">
-  <div class="wrap">
-    <div class="book-box" data-reveal>
-      <div style="position:relative">
-        <span class="eyebrow">Book an Appointment</span>
-        <h2 class="h2">Your clearest view <em>starts here.</em></h2>
-        <p class="lead">Tell us when you'd like to visit — your request opens in WhatsApp, ready to send to our team.</p>
-        <div class="contact">
-          <span>Call: <a href="tel:+918095428199">+91 80954 28199</a></span>
-          <span>Or walk into any of our 13 stores.</span>
-        </div>
-      </div>
-      <form id="bookForm" novalidate>
-        <label class="full">Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>
-        <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="Mobile number" inputmode="tel"></label>
-        <label>Preferred date<input name="date" type="date"></label>
-        <label>Store<select name="store"><option>Surathkal</option><option>Mangaluru</option><option>Manipal</option><option>Udupi</option><option>Kundapura</option><option>Padubidri</option><option>Karkala</option><option>Kalasa</option><option>Hebri</option></select></label>
-        <label>I'm interested in<select name="service"><option>Eye test</option><option>Eyeglasses</option><option>Sunglasses</option><option>Contact lenses</option><option>Kids eyewear</option></select></label>
-        <div class="full"><button class="btn" type="submit">Send on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-        <small id="waNote">Your request goes to i·needs Surathkal on WhatsApp (+91 80954 28199). Nothing is stored on this website.</small>
-      </form>
-    </div>
-  </div>
-</section>
-</main>
 
+<section class="book" id="book"><div class="wrap"><div class="book-box" data-reveal>
+  <div style="position:relative"><span class="eyebrow">Book an Appointment</span><h2 class="h2">Your clearest view <em>starts here.</em></h2>
+    <p class="lead">Tell us when you'd like to visit — your request opens in WhatsApp, ready to send to the store you choose.</p>
+    <div class="contact"><span>Call: <a href="tel:+918095428199">+91 80954 28199</a></span><span>Or walk into any of our 13 stores.</span></div></div>
+  <form data-wa="Hi iNeeds, I'd like to book an appointment." novalidate>
+    <label class="full">Your name<input name="name" data-label="Name" required autocomplete="name" placeholder="Full name"></label>
+    <label>Phone<input name="phone" data-label="Phone" type="tel" required autocomplete="tel" placeholder="Mobile number" inputmode="tel"></label>
+    <label>Preferred date<input name="date" data-label="Preferred date" type="date"></label>
+    <label>Store<select name="store" data-label="Store"></select></label>
+    <label>I'm interested in<select name="service" data-label="Interested in"><option>Eye test</option><option>Eyeglasses</option><option>Sunglasses</option><option>Contact lenses</option><option>Myopia control lenses</option><option>Kids eyewear</option></select></label>
+    <div class="full"><button class="btn" type="submit">Send on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <small class="waNote"></small>
+  </form></div></div></section>
+</main>
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><div class="flogo"><img src="assets/logo.png" alt="i·needs"></div><p style="margin-top:1.3rem;max-width:34ch">A group of professional scientific opticians committed to excellence in eye care — for over 30 years.</p><div class="fsoc"><a class="s-ig" href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener" aria-label="i·needs on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1C2.7 8.5 2.7 8.9 2.7 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm5.1-8.3a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3z"/></svg></a><a class="s-wa" href="https://wa.me/918095428199" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg></a></div></div>
-      <div><h5>Explore</h5><ul><li><a href="#shop">Eyewear</a></li><li><a href="#eye-test">Eye Test</a></li><li><a href="#finder">Frame Finder</a></li><li><a href="#brands">Brands</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h5>Our Stores</h5><ul><li>Mangaluru · Manipal · Surathkal</li><li>Udupi · Kundapura · Padubidri</li><li>Karkala · Kalasa · Hebri</li></ul></div>
-      <div><h5>Get in Touch</h5><ul><li><a href="tel:+918095428199">+91 80954 28199</a></li><li><a href="https://maps.google.com/?cid=4826128417507577075" target="_blank" rel="noopener">Society Building, NH-66,<br>Surathkal, Mangaluru 575014</a></li><li><a href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener">Instagram: @chaithanya_ineeds</a></li><li><a href="#book">Book an eye test →</a></li></ul></div>
+      <div><div class="flogo"><img src="assets/logo.png" alt="iNeeds Opticals"></div><p style="margin-top:1.3rem;max-width:34ch">A group of professional scientific opticians committed to excellence in eye care — trusted since 1994.</p>
+        <div class="fsoc"><a class="s-ig" href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener" aria-label="iNeeds on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></svg></a><a class="s-wa" href="https://wa.me/918095428199" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div></div>
+      <div><h5>Explore</h5><ul><li><a href="about.html">About iNeeds</a></li><li><a href="about.html#legacy">Our Legacy</a></li><li><a href="why-ineeds.html">Why iNeeds?</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="corporate.html">Corporate Services</a></li><li><a href="gallery.html">Gallery &amp; CSR</a></li></ul></div>
+      <div><h5>Products</h5><ul><li><a href="products.html#rx">Eyeglasses</a></li><li><a href="products.html#sunglasses">Sunglasses</a></li><li><a href="products.html#transition">Transition Lenses</a></li><li><a href="products.html#contact">Contact Lenses</a></li><li><a href="myopia-control.html">Myopia Control</a></li><li><a href="products.html#lens-brands">Lens Brands</a></li></ul></div>
+      <div><h5>Our Stores</h5><div class="fstores"><a href="stores/surathkal/">Surathkal</a><a href="stores/bejai/">Bejai</a><a href="stores/moodabidri/">Moodabidri</a><a href="stores/udupi/">Udupi</a><a href="stores/manipal/">Manipal</a><a href="stores/padubidri/">Padubidri</a><a href="stores/karkala/">Karkala</a><a href="stores/kundapura/">Kundapura</a><a href="stores/hebri/">Hebri</a><a href="stores/kalasa/">Kalasa</a></div><p style="margin-top:.9rem"><a href="locations.html" style="color:#fff">All locations →</a></p></div>
+      <div><h5>Get in Touch</h5><ul><li><a href="tel:+918095428199">+91 80954 28199</a></li><li><a href="https://maps.google.com/?cid=4826128417507577075" target="_blank" rel="noopener">Society Building, NH-66,<br>Surathkal, Mangaluru 575014</a></li><li><a href="https://www.instagram.com/chaithanya_ineeds/" target="_blank" rel="noopener">Instagram: @chaithanya_ineeds</a></li><li><a href="contact.html">Contact &amp; enquiries →</a></li></ul></div>
     </div>
-    <div class="fbot"><span>© <span id="yr"></span> i·needs Multi Brand Optical Store. All rights reserved.</span><span>30+ Years of Excellence in Eyecare</span></div>
+    <div class="fbot"><span>© <span class="cy"></span> iNeeds Opticals · i·needs Multi Brand Optical Store. All rights reserved.</span><span>Premium Lenses · Expert Care · Trusted Since 1994</span></div>
   </div>
 </footer>
-
-<a class="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="https://wa.me/918095428199"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg></a>
-
+<a class="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="https://wa.me/918095428199"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-(() => {
-  const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
-  const hasGsap = !!window.gsap && !!window.ScrollTrigger;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (!hasGsap || reduce) document.documentElement.classList.add('no-anim');
-  $('#yr').textContent = new Date().getFullYear();
-
-  /* ---------- Brands rows ---------- */
-  const B = [["Ray-Ban","f1"],["Oakley","f3"],["Vogue","f4"],["Emporio Armani","f5"],["Maui Jim","f1"],["Nike","f2"],["adidas","f2"],["Police","f3"],["Montblanc","f2"],["Silhouette","f1"],["DKNY","f2"],["Tommy Hilfiger","f5"],["Calvin Klein","f5"],["Lacoste","f3"],["Levi's","f2"],["Polaroid","f2"],["ELLE","f4"],["Fossil","f3"],["Lee Cooper","f1"],["fcuk","f5"],["BOSS","f4"],["Carrera","f1"],["Charmant","f3"],["Stepper","f4"],["Esprit","f3"],["Puma","f2"]];
-  const row = a => { const h = a.map(([n,c]) => `<span class="bp ${c}">${n}</span>`).join(''); return h + h; };
-  $('#row1').innerHTML = row(B.slice(0,13)); $('#row2').innerHTML = row(B.slice(13));
-
-  /* ---------- Smooth scroll ---------- */
-  let lenis = null;
-  if (hasGsap && !reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    window.lenis = lenis;
-  }
-  const goTo = id => {
-    const el = $(id); if (!el) return;
-    const off = -($('#hdr').offsetHeight + 8);
-    if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.4 });
-    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + off, behavior: 'smooth' });
-  };
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href'); if (id.length < 2) return;
-    e.preventDefault(); document.body.classList.remove('menu-open'); lenis && lenis.start(); goTo(id);
-  }));
-
-  /* ---------- Header + menu ---------- */
-  const hdr = $('#hdr');
-  const onScroll = () => hdr.classList.toggle('small', scrollY > 120);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  $('#burger').addEventListener('click', () => {
-    const open = document.body.classList.toggle('menu-open');
-    if (lenis) open ? lenis.stop() : lenis.start();
-  });
-
-  /* ---------- Hero slider ---------- */
-  const slides = $$('.slide'), bars = $$('.bar'), DUR = 7;
-  let idx = 0, tween = null, busy = false;
-  const animateIn = (s, first) => {
-    if (!hasGsap || reduce) return;
-    const d = first ? .5 : 0;
-    gsap.fromTo($('.media .fr', s), { clipPath: 'inset(100% 0 0 0 round 26px)' }, { clipPath: 'inset(0% 0 0 0 round 26px)', duration: 1.1, ease: 'power4.inOut', delay: d });
-    gsap.fromTo($('.media img', s), { scale: 1.08 }, { scale: 1, duration: 1.6, ease: 'power3.out', delay: d });
-    gsap.fromTo($$('.eyebrow, h1, p, .ctas', s), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .08, delay: first ? .7 : .15 });
-  };
-  const runBar = () => {
-    bars.forEach((b, i) => { b.classList.toggle('done', i < idx); $('i', b).style.transform = i < idx ? 'scaleX(1)' : 'scaleX(0)'; });
-    if (tween) tween.kill();
-    const bi = $('i', bars[idx]);
-    if (hasGsap && !reduce) tween = gsap.fromTo(bi, { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: 'none', onComplete: () => show((idx + 1) % slides.length) });
-    else { bi.style.transform = 'scaleX(1)'; clearTimeout(tween); tween = { kill(){ clearTimeout(this.t); }, t: setTimeout(() => show((idx + 1) % slides.length), DUR * 1000) }; }
-  };
-  function show(n) {
-    if (n === idx) { if (n === idx) runBar(); return; }
-    const prev = slides[idx], next = slides[n]; idx = n;
-    $('#cnt').textContent = String(n + 1).padStart(2, '0');
-    prev.classList.remove('on'); next.classList.add('on');
-    animateIn(next); runBar();
-  }
-  bars.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  $('#next').addEventListener('click', () => show((idx + 1) % slides.length));
-  $('#prev').addEventListener('click', () => show((idx - 1 + slides.length) % slides.length));
-  // swipe
-  let sx = 0; const hero = $('#hero');
-  hero.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
-  hero.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show((idx + (dx < 0 ? 1 : -1) + slides.length) % slides.length); });
-  // preload other slides
-  slides.slice(1).forEach(s => { const i = new Image(); i.src = $('img', s).src; });
-
-  /* ---------- Loader + intro ---------- */
-  let started = false;
-  const start = () => {
-    if (started) return; started = true;
-    $('#loader').classList.add('done');
-    animateIn(slides[0], true); runBar();
-  };
-  document.fonts.ready.then(() => setTimeout(start, 1100));
-  setTimeout(start, 2600);
-
-  /* ---------- Split headings ---------- */
-  const split = el => {
-    const walk = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t => {
-          if (!t) return;
-          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const o = document.createElement('span'); o.className = 'sw';
-          const i = document.createElement('span'); i.textContent = t; o.appendChild(i); frag.appendChild(o);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
-    });
-    walk(el);
-  };
-
-  /* ---------- Scroll animations ---------- */
-  if (hasGsap && !reduce) {
-    gsap.registerPlugin(ScrollTrigger);
-    $$('[data-split]').forEach(h => {
-      split(h);
-      gsap.from($$('.sw>span', h), { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .045, scrollTrigger: { trigger: h, start: 'top 88%' } });
-    });
-    ScrollTrigger.batch('[data-reveal]', {
-      start: 'top 90%', once: true,
-      onEnter: els => gsap.fromTo(els, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: .09, overwrite: true })
-    });
-    $$('[data-parallax]').forEach(img => gsap.fromTo(img, { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-    // counters
-    $$('.num').forEach(n => {
-      const to = +n.dataset.to, o = { v: 0 };
-      gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 92%', once: true }, onUpdate: () => n.textContent = Math.round(o.v).toLocaleString('en-IN') });
-    });
-    // tag float
-    gsap.to('.about-media .tag', { y: -30, ease: 'none', scrollTrigger: { trigger: '.about-media', start: 'top bottom', end: 'bottom top', scrub: true } });
-  }
-
-  /* ---------- Journey steps ---------- */
-  const steps = $$('.step'), jimgs = $$('#jmedia img');
-  const so = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const i = steps.indexOf(e.target);
-    steps.forEach((s, k) => s.classList.toggle('on', k === i));
-    jimgs.forEach((m, k) => m.classList.toggle('on', k === i));
-    $('#jnum').textContent = 'Step 0' + (i + 1);
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(s => so.observe(s));
-
-  /* ---------- Active menu link ---------- */
-  const mo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.menu a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['shop','eye-test','finder','brands','stores'].forEach(id => mo.observe(document.getElementById(id)));
-
-  /* ---------- Focus lens ---------- */
-  const box = $('#chartBox'), sharp = $('#sharp'), lens = $('#lens');
-  const R = () => lens.offsetWidth / 2 - 10;
-  const move = (x, y) => { const r = box.getBoundingClientRect(); const lx = x - r.left, ly = y - r.top; sharp.style.clipPath = `circle(${R()}px at ${lx}px ${ly}px)`; lens.style.left = lx + 'px'; lens.style.top = ly + 'px'; };
-  box.addEventListener('pointerenter', e => { box.classList.add('active'); cursor && (cursor.style.opacity = 0); move(e.clientX, e.clientY); });
-  box.addEventListener('pointermove', e => move(e.clientX, e.clientY));
-  box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { box.classList.remove('active'); sharp.style.clipPath = 'circle(0 at 50% 50%)'; cursor && (cursor.style.opacity = 1); } });
-  box.addEventListener('pointerdown', e => { box.classList.add('active'); move(e.clientX, e.clientY); });
-  if (!fine) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { const r = box.getBoundingClientRect(); box.classList.add('active'); move(r.left + r.width / 2, r.top + r.height * .42); o.disconnect(); } }), { threshold: .6 }).observe(box);
-
-  /* ---------- Frame finder ---------- */
-  const REC = [
-    { face: 'Round', fdesc: 'A round face has soft curves, with similar width and length.', fshape: '<circle cx="50" cy="51.5" r="31.5"/>', fimg: 'assets/face-round.jpg', fp: [0.5, 0.5, 1], title: 'Rectangular', img: 'assets/rec-rectangular.jpg', desc: '', why: 'Adds definition and angles to balance the softness of a round face.', w: 'https://images.unsplash.com/photo-1581915649317-41fc6eb9597d?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268357-e43b17dbaa23?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Square', fdesc: 'A square face has a strong jawline and broad forehead, with equal width and length.', fshape: '<rect x="27" y="24" width="50" height="63" rx="2"/>', fimg: 'assets/face-square.jpg', fp: [0.5, 0.5, 1], title: 'Round', img: 'assets/rec-round.jpg', desc: '', why: 'Softens angular features and adds balance to a strong jawline.', w: 'https://images.unsplash.com/photo-1554250660-d8ba2d397fed?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1591258739299-5b65d5cbb235?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Oval', fdesc: 'An oval face is well-balanced, with a slightly wider forehead and a rounded jawline.', fshape: '<ellipse cx="50.5" cy="52" rx="23" ry="34"/>', fimg: 'assets/face-oval.jpg', fp: [0.5, 0.5, 1], title: 'Wayfarer', img: 'assets/rec-wayfarer.jpg', desc: '', why: 'Complements your natural balance and adds character without overwhelming.', w: 'https://images.unsplash.com/photo-1728871228369-0cbc3a23bec4?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1752486268217-7c925730663b?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' },
-    { face: 'Heart', fdesc: 'A heart face has a wider forehead and a narrower chin — the face tapers down.', fshape: '<g transform="translate(11 -8.6) scale(.78 1.03)"><path d="M50 30C44 18 18 16 18 38c0 20 16 38 32 52C66 76 82 58 82 38 82 16 56 18 50 30z"/></g>', fimg: 'assets/face-heart.jpg', fp: [0.5, 0.5, 1], title: 'Aviator', img: 'assets/rec-aviator.jpg', desc: 'Best for heart-shaped faces — a wider forehead with a narrower chin.', why: 'Draws attention downward and balances a wider forehead.', w: 'https://images.unsplash.com/photo-1707664025807-a6c9f7b9749c?auto=format&fit=crop&crop=faces&w=500&h=500&q=75', m: 'https://images.unsplash.com/photo-1578773729191-61366a60b850?auto=format&fit=crop&crop=faces&w=500&h=500&q=75' }
-  ];
-  REC.forEach(r => [r.img, r.w, r.m].forEach(src => { const i = new Image(); i.src = src; }));
-  const stage = $('#stage');
-  window.fitFace = (i, fx, fy, sc) => { const ar = i.naturalHeight / i.naturalWidth; i.style.width = sc * 100 + '%'; i.style.left = (50 - fx * sc * 100) + '%'; i.style.top = (50 - fy * sc * ar * 100) + '%'; i.style.opacity = 1; };
-  REC.forEach(r => { const i = new Image(); i.src = r.fimg; });
-  const render = r => {
-    const t = r.title || r.face, n = t.toLowerCase();
-    $('#rec').innerHTML = `<div class="ftype"><figure class="fphoto"><img src="${r.fimg}" alt="Example of a ${r.face.toLowerCase()} face" onload="fitFace(this,${r.fp})"><svg viewBox="0 0 100 100" aria-hidden="true">${r.fshape}</svg></figure><div><small>Face type</small><h4>${r.face} face</h4></div></div><p>${r.fdesc}</p>`;
-    $('#faceTag').innerHTML = `<span>Face type: <b>${r.face}</b></span><i>→</i><span>Best frame: <b>${t}</b></span>`;
-    $('#rfImg').src = r.img; $('#rfImg').alt = `${t} frames`;
-    $('#rfName').textContent = t; $('#rfWhy').textContent = r.why;
-    $('#seeOn').textContent = `See ${n} frames on`;
-    $('#pW').src = r.w; $('#pW').alt = `Woman wearing ${n} frames`;
-    $('#pM').src = r.m; $('#pM').alt = `Man wearing ${n} frames`;
-  };
-  render(REC[0]);
-  $$('.shape').forEach(b => b.addEventListener('click', () => {
-    $$('.shape').forEach(x => x.classList.toggle('on', x === b));
-    stage.classList.add('swap');
-    setTimeout(() => { render(REC[+b.dataset.i]); stage.classList.remove('swap'); }, 300);
-  }));
-
-  /* ---------- FAQ ---------- */
-  $$('.qa button').forEach(b => b.addEventListener('click', () => {
-    const qa = b.parentElement, open = !qa.classList.contains('open');
-    $$('.qa').forEach(q => { q.classList.remove('open'); $('button', q).setAttribute('aria-expanded', 'false'); });
-    if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
-    setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 550);
-  }));
-
-  /* ---------- Booking form → WhatsApp ---------- */
-  /* Each store's WhatsApp number: country code + number, digits only (e.g. '919876543210').
-     Leave a store empty ('') and its bookings go to the main number below. */
-  const MAIN_WA = '918095428199';
-  const STORE_WA = {
-    Surathkal: '918095428199',
-    Mangaluru: '',
-    Manipal:   '',
-    Udupi:     '',
-    Kundapura: '',
-    Padubidri: '',
-    Karkala:   '',
-    Kalasa:    '',
-    Hebri:     ''
-  };
-  const waFor = store => STORE_WA[store] || MAIN_WA;
-  const fmt = n => '+' + n.slice(0, 2) + ' ' + n.slice(2, 7) + ' ' + n.slice(7);
-  const bookForm = $('#bookForm');
-  const updateNote = () => {
-    const st = bookForm.store.value, own = !!STORE_WA[st];
-    $('#waNote').textContent = (own ? `Your request goes to i·needs ${st} on WhatsApp (${fmt(waFor(st))}).`
-      : `Your request for ${st} goes to our main WhatsApp line (${fmt(MAIN_WA)}) and we'll pass it to the store.`) + ' Nothing is stored on this website.';
-  };
-  bookForm.store.addEventListener('change', updateNote); updateNote();
-  bookForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, name = f.name.value.trim(), phone = f.phone.value.trim();
-    [f.name, f.phone].forEach(i => i.style.borderColor = i.value.trim() ? '' : 'var(--red)');
-    if (!name || !phone) return;
-    const msg = `Hi i·needs, I'd like to book an appointment.\nName: ${name}\nPhone: ${phone}\nStore: ${f.store.value}\nInterested in: ${f.service.value}` + (f.date.value ? `\nPreferred date: ${f.date.value}` : '');
-    window.open(`https://wa.me/${waFor(f.store.value)}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
-  });
-
-  /* ---------- Cursor ---------- */
-  var cursor = null;
-  if (fine) {
-    cursor = $('#cursor'); let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
-    (function loop() { cx += (tx - cx) * .22; cy += (ty - cy) * .22; cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-    $$('a, button, .tile, .bp, .pl').forEach(el => { el.addEventListener('mouseenter', () => cursor.classList.add('big')); el.addEventListener('mouseleave', () => cursor.classList.remove('big')); });
-  } else { $('#cursor').remove(); }
-})();
-</script>
+<script src="assets/stores.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
