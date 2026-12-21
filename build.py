@@ -228,9 +228,7 @@ def cta_band(R, out, store=None):
         label, href, ext = f'Talk to our {store["name"]} team', f'https://wa.me/{store.get("wa") or MAIN_WA}', ' target="_blank" rel="noopener"'
     else:
         label, href, ext = 'Talk to our experts', f'{R}contact.html', ''
-    return f'''<section class="cta2" aria-label="Get in touch">
-  <div class="cta2-art"><img src="{R}assets/img/store-sketch.jpg" alt="Sketch of the iNeeds store at Amrutha Saudha, Surathkal" loading="lazy" width="984" height="768"></div>
-  <span class="cta2-k" aria-hidden="true"></span>
+    return f'''<section class="cta2 cta2-solo" aria-label="Get in touch">
   <div class="cta2-red"><div class="cta2-in">
     <div class="cta2-tx"><small>{label}</small><h2>Need Our Services?</h2><p>Eye tests, frames, lenses &amp; contact lenses — 13 stores across coastal Karnataka.</p></div>
     <a class="cta2-btn" href="{href}"{ext}>Get in Touch{I["arrow"]}</a>
