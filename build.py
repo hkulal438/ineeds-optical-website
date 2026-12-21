@@ -174,7 +174,7 @@ def footer(R, store=None):
       <div><h5>Our Stores</h5><div class="fstores">{stores}</div><p style="margin-top:.9rem"><a href="{R}locations.html" style="color:#fff">All locations →</a></p></div>
       <div><h5>Get in Touch</h5><ul><li><a href="tel:{tel}">{teltxt}</a></li><li><a href="{amap}" target="_blank" rel="noopener">{addr}</a></li><li><a href="{IG}" target="_blank" rel="noopener">Instagram: @chaithanya_ineeds</a></li><li><a href="{R}contact.html">Contact &amp; enquiries →</a></li></ul></div>
     </div>
-    <div class="fbot"><span>© <span class="cy"></span> iNeeds Opticals · i·needs Multi Brand Optical Store. All rights reserved.</span><span>Premium Lenses · Expert Care · Trusted Since 1994</span></div>
+    <div class="fbot"><span>© <span class="cy"></span> iNeeds Opticals · i·needs Multi Brand Optical Store. All rights reserved.</span><span>Certified Lenses · Expert Care · Trusted Since 1994</span></div>
   </div>
 </footer>
 <a class="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="https://wa.me/{wa}">{I["wa"]}</a>'''
@@ -356,7 +356,7 @@ def home():
     hero = f'''<section class="himg" id="hero">
   <h1 class="sr">iNeeds Opticals — 30+ years of eyecare across coastal Karnataka</h1>
   <div class="himg-in"><div class="himg-art">
-    <img src="assets/img/hero-home.webp" srcset="assets/img/hero-home.webp 1600w, assets/img/hero-home@2x.webp 3200w" sizes="100vw" width="1600" height="902" alt="iNeeds Multi Brand Optical Store — 4,00,000+ customers, 2,000+ designs, 15+ awards, 30+ years. Stores in Mangaluru, Padubidri, Surathkal, Manipal, Udupi, Kundapura, Hebri, Karkala and Kalasa. Premium lenses, expert care, trusted since 1994." fetchpriority="high">
+    <img src="assets/img/hero-home.webp" srcset="assets/img/hero-home.webp 1600w, assets/img/hero-home@2x.webp 3200w" sizes="100vw" width="1600" height="902" alt="iNeeds Multi Brand Optical Store — 4,00,000+ customers, 2,000+ designs, 15+ awards, 30+ years. Stores in Mangaluru, Padubidri, Surathkal, Manipal, Udupi, Kundapura, Hebri, Karkala and Kalasa. Certified lenses, expert care, trusted since 1994." fetchpriority="high">
     {hs}
     <span class="hn" style="left:25.45%;top:47.4%;--w:8.7cqw" data-to="400000" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:54.4%;--w:6.1cqw" data-to="2000" aria-hidden="true"><b>0</b><i>+</i></span>
@@ -365,7 +365,7 @@ def home():
     <span class="hn" style="left:25.45%;top:73.7%;--w:1.05cqw" data-to="1" aria-hidden="true"><b>0</b></span>
   </div>
     <div class="hbar">
-      <p class="htag"><span>Premium Lenses</span><span>Expert Care</span><span>Trusted Since 1994</span></p>
+      <p class="htag"><span>Certified Lenses</span><span>Expert Care</span><span>Trusted Since 1994</span></p>
       <div class="hbtns">
         <button class="hb hb-red" data-near type="button">{I["pin"]}<span>Find a Store Near You</span>{I["arrow"]}</button>
         <a class="hb hb-line" href="locations.html">{I["c-store"]}<span>View All Locations</span></a>
