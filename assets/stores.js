@@ -17,7 +17,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=12.9908419,74.7996029",
    "maps": "https://maps.google.com/?cid=4826128417507577075",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/surathkal/"
   },
   {
    "slug": "bejai",
@@ -34,7 +34,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=iNeeds+Opticals+Poojan+Palace%2C+Bejai-Kuntikana+Airport+Road%2C+Kapikad%2C+Mangaluru%2C+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=iNeeds+Opticals+Poojan+Palace%2C+Bejai-Kuntikana+Airport+Road%2C+Kapikad%2C+Mangaluru%2C+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/bejai/"
   },
   {
    "slug": "car-street",
@@ -51,7 +51,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=iNeeds+Opticals+1st+Floor%2C+Prema+Plaza%2C+Opp.+Shrivari+Residency%2C+Bhavanthi+Street%2C+Temple+Square%2C+Mangaluru%2C+Karnataka+575001",
    "maps": "https://www.google.com/maps/search/?api=1&query=iNeeds+Opticals+1st+Floor%2C+Prema+Plaza%2C+Opp.+Shrivari+Residency%2C+Bhavanthi+Street%2C+Temple+Square%2C+Mangaluru%2C+Karnataka+575001",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/car-street/"
   },
   {
    "slug": "kadri",
@@ -68,7 +68,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=iNeeds+Opticals+Yenepoya+Mall%2C+near+Canara+Bank%2C+Kadri+Road%2C+Mangaluru%2C+Karnataka+575003",
    "maps": "https://www.google.com/maps/search/?api=1&query=iNeeds+Opticals+Yenepoya+Mall%2C+near+Canara+Bank%2C+Kadri+Road%2C+Mangaluru%2C+Karnataka+575003",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/kadri/"
   },
   {
    "slug": "moodabidri",
@@ -85,7 +85,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Moodabidri+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Moodabidri+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/moodabidri/"
   },
   {
    "slug": "udupi",
@@ -102,7 +102,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Udupi+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Udupi+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/udupi/"
   },
   {
    "slug": "manipal",
@@ -119,7 +119,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Manipal+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Manipal+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/manipal/"
   },
   {
    "slug": "padubidri",
@@ -136,7 +136,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=iNeeds+Opticals+Veena+Complex%2C+NH-66%2C+Padubidri%2C+Udupi+District%2C+Karnataka+574111",
    "maps": "https://www.google.com/maps/search/?api=1&query=iNeeds+Opticals+Veena+Complex%2C+NH-66%2C+Padubidri%2C+Udupi+District%2C+Karnataka+574111",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/padubidri/"
   },
   {
    "slug": "karkala",
@@ -153,7 +153,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Karkala+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Karkala+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/karkala/"
   },
   {
    "slug": "kundapura",
@@ -170,7 +170,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Kundapura+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Kundapura+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/kundapura/"
   },
   {
    "slug": "hebri",
@@ -187,7 +187,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=iNeeds+Opticals+Namratha+Trade+Center%2C+Shimoga+Road%2C+Hebri%2C+Udupi+District%2C+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=iNeeds+Opticals+Namratha+Trade+Center%2C+Shimoga+Road%2C+Hebri%2C+Udupi+District%2C+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/hebri/"
   },
   {
    "slug": "kalasa",
@@ -204,7 +204,7 @@ window.INEEDS = {
    "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Kalasa+Karnataka",
    "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Kalasa+Karnataka",
    "hours": "",
-   "url": ""
+   "url": "https://ineeds-branches.vercel.app/kalasa/"
   }
  ]
 };

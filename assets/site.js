@@ -6,6 +6,7 @@
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const D = window.INEEDS || { main: '918095428199', stores: [] };
   const ROOT = document.body.dataset.root || '';
+  const MAIN = document.body.dataset.main || ROOT;   // branch website links back to the main website
   if (!hasGsap || reduce) document.documentElement.classList.add('no-anim');
   $$('.cy').forEach(e => e.textContent = new Date().getFullYear());
   const fmt = n => '+' + n.slice(0, 2) + ' ' + n.slice(2, 7) + ' ' + n.slice(7);
@@ -294,7 +295,7 @@
           ${k ? '' : '<span class="nm-badge">Nearest to you</span>'}
           <div class="nm-top"><h3>iNeeds ${esc(s.name)}</h3><div class="nm-km"><b>${s.exact ? fmtKm(r.d) : '~' + (r.d < 1 ? '1 km' : fmtKm(r.d))}</b><span>${s.exact ? 'away' : 'approx.'}</span></div></div>
           <ul class="nm-meta"><li>${pinI}<span>${addr}</span></li><li>${phoneI}<a href="tel:${s.phone}">${esc(s.phone_txt)}</a></li><li>${clockI}<span>${s.hours ? esc(s.hours) : 'Timings to be confirmed'}</span></li></ul>
-          <div class="nm-acts"><a class="btn" href="${dirUrl(s, origin)}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a><a class="btn btn-line" href="${s.url || ROOT + 'stores/' + s.slug + '/'}">Store page</a></div>
+          <div class="nm-acts"><a class="btn" href="${dirUrl(s, origin)}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a><a class="btn btn-line" href="${s.url}">Store page</a></div>
         </article>`;
       }).join('');
       nm.res.hidden = false;
@@ -401,7 +402,7 @@
     const declined = () => {
       snooze(365); done();
       open(`${head}<div class="ns-main"><b class="ns-t">Okay, we won’t ask again.</b>
-        <p>You can still find a store by typing your town on our Locations page.</p><a class="ns-more" href="${ROOT}locations.html#near-me">Search by town →</a></div>`);
+        <p>You can still find a store by typing your town on our Locations page.</p><a class="ns-more" href="${MAIN}locations.html#near-me">Search by town →</a></div>`);
       timer = setTimeout(close, 6000);
     };
     const locate = auto => {
@@ -415,13 +416,13 @@
         open(`${head}<div class="ns-main"><small>Your nearest iNeeds store</small><b class="ns-t">iNeeds ${esc(s.name)} <em>${dist}</em></b>
           <p>${s.address ? esc(s.address) : esc(s.area)}</p>
           <div class="ns-acts"><a class="btn" href="${dirUrl(s, '')}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a></div>
-          <a class="ns-more" href="${ROOT}locations.html#near-me">See all stores near you →</a></div>`);
+          <a class="ns-more" href="${MAIN}locations.html#near-me">See all stores near you →</a></div>`);
       }, e => {
         if (auto) { done(); return; }
         if (e.code === 1) return declined();          // the visitor said no in the browser too: respect it
         done();
         open(`${head}<div class="ns-main"><b class="ns-t">We couldn’t find your location.</b>
-          <p>GPS may be off. You can type your town instead.</p><a class="ns-more" href="${ROOT}locations.html#near-me">Search by town →</a></div>`);
+          <p>GPS may be off. You can type your town instead.</p><a class="ns-more" href="${MAIN}locations.html#near-me">Search by town →</a></div>`);
         timer = setTimeout(close, 8000);
       }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
     };
@@ -450,13 +451,13 @@
     if (nm.gps) { goTo($('#near-me')); gps(); return; }
     // home page: find the nearest store here, then offer the full list
     const out = $('#nearOut');
-    if (!window.isSecureContext || !navigator.geolocation) { location.href = ROOT + 'locations.html#near-me'; return; }
+    if (!window.isSecureContext || !navigator.geolocation) { location.href = MAIN + 'locations.html#near-me'; return; }
     out && (out.textContent = 'Finding your nearest store…');
     navigator.geolocation.getCurrentPosition(p => {
       const me = { lat: p.coords.latitude, lng: p.coords.longitude }, best = rank(me)[0];
       try { sessionStorage.setItem('ineeds-near', JSON.stringify(me)); } catch (e) {}
-      if (out) out.innerHTML = `Your nearest store is <b>iNeeds ${esc(best.s.name)}</b>, about ${fmtKm(best.d)} away. <a href="${dirUrl(best.s, '')}" target="_blank" rel="noopener" style="color:var(--red);font-weight:500">Get directions ↗</a> · <a href="${ROOT}locations.html#near-me" style="color:var(--red);font-weight:500">All stores near you →</a>`;
-    }, e => { if (out) out.innerHTML = (e.code === 1 ? 'Location access was blocked.' : 'We couldn’t get your location.') + ` <a href="${ROOT}locations.html#near-me" style="color:var(--red);font-weight:500">Search by town instead →</a>`; }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+      if (out) out.innerHTML = `Your nearest store is <b>iNeeds ${esc(best.s.name)}</b>, about ${fmtKm(best.d)} away. <a href="${dirUrl(best.s, '')}" target="_blank" rel="noopener" style="color:var(--red);font-weight:500">Get directions ↗</a> · <a href="${MAIN}locations.html#near-me" style="color:var(--red);font-weight:500">All stores near you →</a>`;
+    }, e => { if (out) out.innerHTML = (e.code === 1 ? 'Location access was blocked.' : 'We couldn’t get your location.') + ` <a href="${MAIN}locations.html#near-me" style="color:var(--red);font-weight:500">Search by town instead →</a>`; }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
   }));
 
   /* ---------- Locations page ---------- */
@@ -481,7 +482,7 @@
       const icon = L.divIcon({ className: 'mk', html: '<svg viewBox="0 0 34 44"><path d="M17 0C7.6 0 0 7.6 0 17c0 12.8 17 27 17 27s17-14.2 17-27C34 7.6 26.4 0 17 0z" fill="#E30613"/><circle cx="17" cy="17" r="6.5" fill="#fff"/></svg>', iconSize: [34, 44] });
       const pts = [];
       D.stores.forEach(s => {
-        const m = L.marker([s.lat, s.lng], { icon }).addTo(map).bindPopup(`<b>iNeeds ${s.name}</b><br>${s.area}<br><a href="${s.url || ROOT + 'stores/' + s.slug + '/'}">Store page →</a> &nbsp; <a href="${s.dir}" target="_blank" rel="noopener">Directions ↗</a>`);
+        const m = L.marker([s.lat, s.lng], { icon }).addTo(map).bindPopup(`<b>iNeeds ${s.name}</b><br>${s.area}<br><a href="${s.url}">Store page →</a> &nbsp; <a href="${s.dir}" target="_blank" rel="noopener">Directions ↗</a>`);
         m.on('click', () => highlight(s.slug, true)); markers[s.slug] = m; pts.push([s.lat, s.lng]);
       });
       map.fitBounds(pts, { padding: [40, 40] });
