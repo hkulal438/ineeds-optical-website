@@ -11,6 +11,15 @@ import json, os, re, html
 SITE = 'https://ineeds-optical.vercel.app'
 MAIN_WA = '918095428199'
 MAIN_TEL = '+918095428199'
+
+# ---- Search engines & analytics -------------------------------------------
+# Google Search Console: paste the "content" value of the HTML-tag verification method.
+GSC_VERIFY = ''
+# Bing Webmaster Tools (optional): the "content" value of its meta-tag verification.
+BING_VERIFY = ''
+# Google Analytics 4: the Measurement ID, looks like G-XXXXXXXXXX
+GA4_ID = ''
+
 MAIN_TEL_TXT = '+91 80954 28199'
 IG = 'https://www.instagram.com/chaithanya_ineeds/'
 GOOGLE_SURATHKAL = 'https://maps.google.com/?cid=4826128417507577075'
@@ -205,6 +214,62 @@ def cta_band(R, out, store=None):
 </section>'''
 
 
+PAGE_NAMES = {'about.html': 'About', 'why-ineeds.html': 'Why iNeeds', 'products.html': 'Products', 'myopia-control.html': 'Myopia Control',
+              'locations.html': 'Locations', 'doctors.html': 'Doctors', 'corporate.html': 'Corporate', 'gallery.html': 'Gallery', 'contact.html': 'Contact'}
+
+def head_extra(out, canon, title, desc, store):
+    R = '../' * out.count('/')
+    tags = [
+        '<meta name="robots" content="index, follow, max-image-preview:large">',
+        '<meta property="og:site_name" content="iNeeds Opticals"><meta property="og:locale" content="en_IN">',
+        f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE}/assets/img/store-surathkal.jpg">',
+        '<meta name="geo.region" content="IN-KA"><meta name="geo.placename" content="' + (f'{store["area"]}, Karnataka' if store else 'Mangaluru, Udupi, Karnataka') + '">',
+        '<meta name="format-detection" content="telephone=yes">',
+        f'<link rel="apple-touch-icon" href="{R}assets/logo.png">',
+        '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>',
+    ]
+    if store:
+        tags.append(f'<meta name="geo.position" content="{store["lat"]};{store["lng"]}"><meta name="ICBM" content="{store["lat"]}, {store["lng"]}">')
+    if out == 'index.html':
+        tags.append(f'<link rel="preload" as="image" href="assets/img/hero-home.webp" imagesrcset="assets/img/hero-home.webp 1600w, assets/img/hero-home@2x.webp 3200w" imagesizes="100vw" fetchpriority="high">')
+    if GSC_VERIFY: tags.append(f'<meta name="google-site-verification" content="{esc(GSC_VERIFY)}">')
+    if BING_VERIFY: tags.append(f'<meta name="msvalidate.01" content="{esc(BING_VERIFY)}">')
+    if GA4_ID:
+        tags.append(f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+                    f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA4_ID}",{{anonymize_ip:true}});</script>')
+    # ---- structured data
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "iNeeds Opticals", "alternateName": "Chaithanya iNeeds Multi Brand Optical Store",
+           "url": SITE + "/", "logo": SITE + "/assets/logo.png", "foundingDate": "1994", "telephone": MAIN_TEL, "sameAs": [IG],
+           "areaServed": ["Mangaluru", "Udupi", "Manipal", "Surathkal", "Karkala", "Kundapura", "Moodabidri", "Padubidri", "Hebri", "Kalasa"]}
+    graph = [org]
+    if out == 'index.html':
+        graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "iNeeds Opticals", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-IN"})
+        for x in STORES:
+            graph.append(optician(x))
+    if store:
+        graph.append(optician(store))
+    if out != 'index.html':
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
+        if store:
+            crumbs += [{"@type": "ListItem", "position": 2, "name": "Locations", "item": SITE + "/locations.html"},
+                       {"@type": "ListItem", "position": 3, "name": f"iNeeds {store['name']}", "item": canon}]
+        else:
+            crumbs.append({"@type": "ListItem", "position": 2, "name": PAGE_NAMES.get(out, title), "item": canon})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+    return '\n'.join(tags) + '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + '</script>'
+
+def optician(x):
+    url = f"{SITE}/stores/{x['slug']}/"
+    d = {"@type": "Optician", "@id": url + "#store", "name": f"iNeeds Opticals {x['name']}", "url": url, "telephone": x['phone'],
+         "image": SITE + "/assets/img/store-surathkal.jpg", "priceRange": "₹₹", "parentOrganization": {"@id": SITE + "/#org"},
+         "geo": {"@type": "GeoCoordinates", "latitude": x['lat'], "longitude": x['lng']}, "hasMap": x['maps']}
+    pin = re.search(r'\b(\d{6})\b', x['address'] or '')
+    addr = {"@type": "PostalAddress", "addressLocality": x['area'].split(',')[0], "addressRegion": "Karnataka", "addressCountry": "IN"}
+    if x['address']: addr["streetAddress"] = x['address']
+    if pin: addr["postalCode"] = pin.group(1)
+    d["address"] = addr
+    return d
+
 def page(out, title, desc, body, active='', store=None, loader=False, leaflet=False):
     depth = out.count('/')
     R = '../' * depth
@@ -237,7 +302,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
 {lf_css}<link rel="stylesheet" href="{R}assets/site.css?v={V('assets/site.css')}"><link rel="stylesheet" href="{R}assets/pages.css?v={V('assets/pages.css')}">
 <script>(function(d){{d.classList.add('js');try{{var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,r=document.referrer,inside=r&&new URL(r).origin===location.origin;if(inside&&t!=='reload')d.classList.add('nocurtain')}}catch(e){{}}}})(document.documentElement)</script>
-<script type="application/ld+json">{json.dumps(ld)}</script>
+{head_extra(out, canon, title, desc, store)}
 </head>
 <body data-root="{R}">
 {ldr}
@@ -256,6 +321,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 </html>
 '''
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
+    doc = re.sub(r'<img(?![^>]*decoding=)', '<img decoding="async"', doc)
     open(out, 'w', encoding='utf-8').write(doc)
     print('wrote', out)
 
@@ -490,8 +556,8 @@ def home():
     faq = old['FAQ']
     journey = old['EYE TEST JOURNEY'].replace('href="#stores"', 'href="locations.html"')
     body = '\n'.join([hero, catrow, glasses_guide(R), loc, about, whyhtml, shop, journey, old['FOCUS LENS'], myopia, old['FRAME FINDER'], brands, doctors, training, reviews, corp, faq, book_form(R)])
-    page('index.html', 'iNeeds Opticals — Multi Brand Optical Store | 13 Stores in Mangaluru &amp; Udupi',
-         'iNeeds Opticals (i·needs Multi Brand Optical Store) — 30+ years of eyecare, 13 stores across Mangaluru, Surathkal, Udupi, Manipal, Kundapura and more. Comprehensive eye testing, authorised international brands, contact lenses and myopia control lenses.',
+    page('index.html', 'iNeeds Opticals | Optical Store in Mangaluru &amp; Udupi',
+         'Eye testing, original branded glasses, sunglasses and contact lenses at 13 iNeeds Opticals stores in Mangaluru, Udupi and coastal Karnataka. Since 1994.',
          body, 'index.html', loader=True)
 
 # ================================================================ ABOUT + LEGACY
@@ -581,7 +647,7 @@ def why():
   <div class="rating" data-reveal><div class="big">4.9</div><div><div class="stars">★★★★★</div><p style="font-size:.95rem;margin:.3rem 0">From 143 Google reviews of iNeeds Surathkal</p><div class="g">Approved customer reviews will be displayed here.</div></div><div style="margin-left:auto">{btn(GOOGLE_SURATHKAL, "Read on Google", True, True)}</div></div>
 </div></section>'''
     body += band(R, 'Experience the iNeeds difference.', 'Book an eye test at the store nearest you.', btn('contact.html#book', 'Book an eye test') + btn('locations.html', 'Find a store', True))
-    page('why-ineeds.html', 'Why iNeeds? — Originals, Expert Care &amp; Trained Opticians | iNeeds Opticals', 'Why choose iNeeds Opticals: authorised brands, comprehensive eye testing, certified lenses, factory-trained staff and 13 stores across coastal Karnataka.', body, 'about.html')
+    page('why-ineeds.html', 'Why Choose iNeeds Opticals | Expert Eye Care', 'Why choose iNeeds Opticals: authorised brands, comprehensive eye testing, certified lenses, factory-trained staff and 13 stores across coastal Karnataka.', body, 'about.html')
 
 # ================================================================ PRODUCTS
 def products():
@@ -614,7 +680,7 @@ def products():
     body += f'<section class="sec prod soft" id="lens-brands"><div class="wrap">{head("08 · Premium &amp; Certified Lens Brands", "Lenses from the names <em>opticians trust.</em>", "Essilor Experts and ZEISS Vision Partner — plus HOYA, Nova, Kodak, CooperVision and Alcon.")}{lens_logos(R)}<div style="margin-top:2.4rem">{dealer_ads(R)}</div></div></section>'
     body += f'<section class="sec prod" id="frame-brands"><div class="wrap">{head("09 · Frame &amp; Sunglass Brands", "26 international brands, <em>under one roof.</em>")}<div class="brandgrid">' + ''.join(f'<span data-reveal>{b}</span>' for b in BRANDS_FRAMES) + '</div></div></section>'
     body += band(R, 'Try them on in store.', 'Our opticians will help you find the right frame and lens for your eyes and lifestyle.', btn('locations.html', 'Find a store') + btn('contact.html#book', 'Book an eye test', True))
-    page('products.html', 'Products — Rx Glasses, Rx Sunglasses, Sunglasses, Transition Glasses &amp; Contact Lenses | iNeeds Opticals', 'Rx (power) glasses, Rx sunglasses (prescription sunglasses), sunglasses, transition glasses, contact lenses, smart glasses and myopia control lenses from authorised brands at iNeeds Opticals.', body, 'products.html')
+    page('products.html', 'Glasses, Sunglasses &amp; Contact Lenses | iNeeds Opticals', 'Rx (power) glasses, Rx sunglasses (prescription sunglasses), sunglasses, transition glasses, contact lenses, smart glasses and myopia control lenses from authorised brands at iNeeds Opticals.', body, 'products.html')
 
 # ================================================================ MYOPIA
 def myopia():
@@ -685,7 +751,7 @@ def locations():
   <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing {len(STORES)} of 13 stores. Exact addresses, timings and the remaining branches will be added from the iNeeds team’s list. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
 </div></section>'''
     body += book_form(R)
-    page('locations.html', 'Store Locator — 13 iNeeds Stores in Mangaluru, Udupi &amp; Coastal Karnataka', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru (Bejai), Moodabidri, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
+    page('locations.html', 'Optical Stores Near You | iNeeds Store Locator', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru (Bejai), Moodabidri, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
 
 # ================================================================ DOCTORS
 def doctors():
@@ -863,7 +929,7 @@ def branch(s):
 <section class="sec"><div class="wrap">{head("Authorised brands", "Only <em>originals.</em>", "Frames, sunglasses and lenses from authorised brands — available across iNeeds stores.")}{lens_logos(R)}</div></section>'''
     body += book_form(R, s, f'Book at iNeeds {s["name"]}', f'Visit us in <em>{s["name"]}.</em>')
     body += f'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">Other iNeeds stores</span><h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">Visit another <em>branch.</em></h2><div class="others" style="margin-top:1.4rem">{others}</div><p style="margin-top:1.6rem">{btn(R + "index.html", "Back to iNeeds Opticals main site", True)}</p></div></section>'
-    page(f'stores/{s["slug"]}/index.html', f'iNeeds Opticals {s["name"]} — Optical Store &amp; Eye Testing in {s["area"]}',
+    page(f'stores/{s["slug"]}/index.html', f'iNeeds Opticals {s["name"]} | Optical Store &amp; Eye Test',
          f'iNeeds Opticals {s["name"]}: eye testing, eyeglasses, sunglasses and contact lenses in {s["area"]}. Call {s["phone_txt"]}, WhatsApp or get directions.', body, 'locations.html', store=s)
 
 # ================================================================ build
@@ -874,6 +940,9 @@ if __name__ == '__main__':
     for s in STORES: branch(s)
     # sitemap
     urls = ['', 'about.html', 'why-ineeds.html', 'products.html', 'myopia-control.html', 'locations.html', 'doctors.html', 'corporate.html', 'gallery.html', 'contact.html'] + [f'stores/{s["slug"]}/' for s in STORES]
-    open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    import datetime
+    today = datetime.date.today().isoformat()
+    pr = lambda u: '1.0' if u == '' else '0.9' if u in ('locations.html', 'products.html') else '0.8' if u.startswith('stores/') else '0.7'
+    open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod><priority>{pr(u)}</priority></url>\n' for u in urls) + '</urlset>\n')
     open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('done')

@@ -19,7 +19,7 @@
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
   if (hasGsap && !reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4,
+    lenis = new Lenis({ lerp: 0.16, smoothWheel: true, wheelMultiplier: 1, syncTouch: false,
       prevent: n => !!(n.closest && n.closest('#storeMap, .leaflet-container, iframe, .dd, .mnav, .ns, [data-lenis-prevent]')) });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -146,13 +146,12 @@
     gsap.registerPlugin(ScrollTrigger);
     $$('[data-split]').forEach(h => {
       split(h);
-      gsap.from($$('.sw>span', h), { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .045, scrollTrigger: { trigger: h, start: 'top 88%' } });
+      gsap.from($$('.sw>span', h), { yPercent: 105, duration: .75, ease: 'power3.out', stagger: .025, scrollTrigger: { trigger: h, start: 'top 94%' } });
     });
     ScrollTrigger.batch('[data-reveal]', {
-      start: 'top 90%', once: true,
-      onEnter: els => gsap.fromTo(els, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: .09, overwrite: true })
+      start: 'top 96%', once: true,
+      onEnter: els => gsap.fromTo(els, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out', stagger: .05, overwrite: true, clearProps: 'transform' })
     });
-    $$('[data-parallax]').forEach(img => gsap.fromTo(img, { yPercent: -8, scale: 1.12 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     $$('.num[data-to]').forEach(n => {
       const to = +n.dataset.to, o = { v: 0 };
       gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 92%', once: true }, onUpdate: () => n.textContent = Math.round(o.v).toLocaleString('en-IN') });

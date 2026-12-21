@@ -1114,3 +1114,18 @@ html.nocurtain .curtain{display:none!important}
 .ns-safe svg,.nm-safe svg{width:14px;height:14px;flex:none;margin-top:.1rem;fill:none;stroke:#1f8a4c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nm-safe{display:flex;gap:.5rem;align-items:flex-start;margin:1rem 0 0;font-size:.82rem;color:var(--mute);line-height:1.5}
 .ns-body{padding-right:2rem}
+
+/* =========================================================
+   PERFORMANCE: crisp, light scrolling
+   - no frosted-glass blur (it is redrawn on every scroll frame)
+   - images never scaled up, text rendered crisply
+   ========================================================= */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header{background:rgba(255,255,255,.985)!important}
+.gx-strip{background:#151517!important}
+.ph2-bub{background:#fff!important}
+.ns-x{background:#fff!important}
+[data-parallax]{transform:none!important}
+img{image-rendering:auto}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+.ns-x:hover{background:#111!important}
