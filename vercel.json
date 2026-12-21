@@ -6,7 +6,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/surathkal/:rest*",
+   "source": "/stores/surathkal/",
+   "destination": "https://ineeds-branches.vercel.app/surathkal/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/surathkal/:rest+",
    "destination": "https://ineeds-branches.vercel.app/surathkal/",
    "permanent": true
   },
@@ -16,7 +21,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/bejai/:rest*",
+   "source": "/stores/bejai/",
+   "destination": "https://ineeds-branches.vercel.app/bejai/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/bejai/:rest+",
    "destination": "https://ineeds-branches.vercel.app/bejai/",
    "permanent": true
   },
@@ -26,7 +36,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/car-street/:rest*",
+   "source": "/stores/car-street/",
+   "destination": "https://ineeds-branches.vercel.app/car-street/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/car-street/:rest+",
    "destination": "https://ineeds-branches.vercel.app/car-street/",
    "permanent": true
   },
@@ -36,7 +51,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/kadri/:rest*",
+   "source": "/stores/kadri/",
+   "destination": "https://ineeds-branches.vercel.app/kadri/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kadri/:rest+",
    "destination": "https://ineeds-branches.vercel.app/kadri/",
    "permanent": true
   },
@@ -46,7 +66,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/moodabidri/:rest*",
+   "source": "/stores/moodabidri/",
+   "destination": "https://ineeds-branches.vercel.app/moodabidri/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/moodabidri/:rest+",
    "destination": "https://ineeds-branches.vercel.app/moodabidri/",
    "permanent": true
   },
@@ -56,7 +81,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/udupi/:rest*",
+   "source": "/stores/udupi/",
+   "destination": "https://ineeds-branches.vercel.app/udupi/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/udupi/:rest+",
    "destination": "https://ineeds-branches.vercel.app/udupi/",
    "permanent": true
   },
@@ -66,7 +96,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/manipal/:rest*",
+   "source": "/stores/manipal/",
+   "destination": "https://ineeds-branches.vercel.app/manipal/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/manipal/:rest+",
    "destination": "https://ineeds-branches.vercel.app/manipal/",
    "permanent": true
   },
@@ -76,7 +111,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/padubidri/:rest*",
+   "source": "/stores/padubidri/",
+   "destination": "https://ineeds-branches.vercel.app/padubidri/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/padubidri/:rest+",
    "destination": "https://ineeds-branches.vercel.app/padubidri/",
    "permanent": true
   },
@@ -86,7 +126,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/karkala/:rest*",
+   "source": "/stores/karkala/",
+   "destination": "https://ineeds-branches.vercel.app/karkala/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/karkala/:rest+",
    "destination": "https://ineeds-branches.vercel.app/karkala/",
    "permanent": true
   },
@@ -96,7 +141,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/kundapura/:rest*",
+   "source": "/stores/kundapura/",
+   "destination": "https://ineeds-branches.vercel.app/kundapura/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kundapura/:rest+",
    "destination": "https://ineeds-branches.vercel.app/kundapura/",
    "permanent": true
   },
@@ -106,7 +156,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/hebri/:rest*",
+   "source": "/stores/hebri/",
+   "destination": "https://ineeds-branches.vercel.app/hebri/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/hebri/:rest+",
    "destination": "https://ineeds-branches.vercel.app/hebri/",
    "permanent": true
   },
@@ -116,7 +171,12 @@
    "permanent": true
   },
   {
-   "source": "/stores/kalasa/:rest*",
+   "source": "/stores/kalasa/",
+   "destination": "https://ineeds-branches.vercel.app/kalasa/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kalasa/:rest+",
    "destination": "https://ineeds-branches.vercel.app/kalasa/",
    "permanent": true
   }

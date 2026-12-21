@@ -979,7 +979,7 @@ if __name__ == '__main__':
     # Main website: old /stores/<slug>/ addresses move to the branch website
     red = []
     for x in STORES:
-        for src in (f"/stores/{x['slug']}", f"/stores/{x['slug']}/:rest*"):
+        for src in (f"/stores/{x['slug']}", f"/stores/{x['slug']}/", f"/stores/{x['slug']}/:rest+"):
             red.append({"source": src, "destination": branch_url(x['slug']), "permanent": True})
     open('vercel.json', 'w').write(json.dumps({"redirects": red}, indent=1))
     # Branch website: assets, entry page, sitemap, robots, subdomain routing for later
