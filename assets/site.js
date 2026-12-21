@@ -15,18 +15,6 @@
   const curtain = $('#curtain');
   const reveal = () => { if (curtain) { curtain.classList.add('up'); } };
   addEventListener('pageshow', e => { if (e.persisted && curtain) { curtain.classList.remove('cover'); curtain.classList.add('up'); } });
-  $$('a[href]').forEach(a => {
-    const h = a.getAttribute('href');
-    if (!h || h.startsWith('#') || h.startsWith('http') || h.startsWith('tel:') || h.startsWith('mailto:') || a.target === '_blank') return;
-    a.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || !curtain || reduce) return;
-      const url = new URL(h, location.href);
-      if (url.pathname === location.pathname && url.hash) return;
-      e.preventDefault();
-      curtain.classList.remove('up', 'down'); curtain.classList.add('cover');
-      setTimeout(() => location.href = url.href, 520);
-    });
-  });
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;

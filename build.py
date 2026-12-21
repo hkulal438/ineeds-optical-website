@@ -235,7 +235,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 {lf_css}<link rel="stylesheet" href="{R}assets/site.css?v={V('assets/site.css')}"><link rel="stylesheet" href="{R}assets/pages.css?v={V('assets/pages.css')}">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){{d.classList.add('js');try{{var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,r=document.referrer,inside=r&&new URL(r).origin===location.origin;if(inside&&t!=='reload')d.classList.add('nocurtain')}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body data-root="{R}">

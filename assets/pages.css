@@ -739,3 +739,6 @@ footer h5{font-weight:600}
   .rx-body{padding:1.6rem 1.4rem}
   .rx-steps{grid-template-columns:1fr}
 }
+
+/* Glasses curtain only on first open / refresh */
+html.nocurtain .curtain{display:none!important}
