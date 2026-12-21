@@ -377,6 +377,7 @@
   (function suggest() {
     const OFF = 'ineeds-ns-off', DONE = 'ineeds-ns-done';
     try { if (sessionStorage.getItem(DONE) || +localStorage.getItem(OFF) > Date.now()) return; } catch (e) {}
+    if (!document.querySelector('.himg')) return;   // Home page only
     if (!window.isSecureContext || !navigator.geolocation || !D.stores.length) return;
     const snooze = days => { try { localStorage.setItem(OFF, String(Date.now() + days * 864e5)); } catch (e) {} };
     const done = () => { try { sessionStorage.setItem(DONE, '1'); } catch (e) {} };
