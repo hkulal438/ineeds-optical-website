@@ -796,3 +796,82 @@ html.nocurtain .curtain{display:none!important}
 .cx-left .btn-line{display:inline-flex!important;opacity:1!important;visibility:visible!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:transparent!important}
 .cx-left .btn-line:hover{background:#fff!important;color:#111!important;border-color:#fff!important}
 .cx-left .ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* =========================================================
+   DOCTORS hero — two doctors + booking finder (client reference)
+   ========================================================= */
+.dh{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff5f5 0%,#fffafa 60%,#fff 100%);padding:clamp(2.6rem,5vw,4.5rem) 0 clamp(2.4rem,4vw,3.6rem)}
+.dh-top{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.dh .crumbs{color:var(--mute)}
+.dh .crumbs a{color:var(--ink-2)}
+.dh .crumbs a:hover{color:var(--red)}
+.dh h1{font-size:clamp(2.3rem,4.3vw,3.8rem);font-weight:700;line-height:1.22;letter-spacing:-.03em;color:#111;margin:.4rem 0 1.4rem}
+.dh .ul{position:relative;white-space:nowrap}
+.dh .ul::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.08em;height:.24em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 110 2 197 7' fill='none' stroke='%23e3131b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  transform:scaleX(0);transform-origin:left;animation:dhUl .9s cubic-bezier(.2,.7,.2,1) forwards}
+.dh .ul:nth-of-type(2)::after{animation-delay:.25s}
+.dh .ul:nth-of-type(3)::after{animation-delay:.5s}
+@keyframes dhUl{to{transform:none}}
+.dh-lead{font-size:1rem;line-height:1.75;color:var(--ink-2);max-width:52ch;margin:0 0 1.4rem}
+.dh-ticks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+.dh-ticks li{display:flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:500;color:#222}
+.dh-ticks svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--red);stroke:#fff;fill:none;stroke-width:3}
+.dh-right{position:relative;height:clamp(380px,36vw,500px)}
+.dh-dots{position:absolute;right:0;top:10%;width:46%;height:56%;background:radial-gradient(circle,var(--red) 2px,transparent 2.6px) 0 0/22px 22px;opacity:.35}
+.dh-ic{position:absolute;color:var(--red);font-weight:700;line-height:1;opacity:.75;animation:dhFloat 5s ease-in-out infinite}
+.dh-ic.i1{left:6%;top:14%;font-size:1.6rem}
+.dh-ic.i2{right:4%;top:2%;font-size:1.2rem;animation-delay:-2s}
+.dh-ic.i3{left:2%;bottom:30%;font-size:.6rem;animation-delay:-3.5s}
+@keyframes dhFloat{50%{transform:translateY(-8px)}}
+.dh-doc{position:absolute;bottom:0;margin:0}
+.dh-arch{overflow:hidden;border-radius:999px 999px 26px 26px;box-shadow:0 40px 70px -40px rgba(0,0,0,.55)}
+.dh-arch img{width:100%;height:100%;object-fit:cover;display:block}
+.dh-doc.d1{left:8%;width:40%;height:82%;z-index:1}
+.dh-doc.d1 .dh-arch{height:100%;background:#000}
+.dh-doc.d1 img{object-fit:cover;object-position:50% 12%}
+.dh-doc.d2{left:44%;width:46%;height:96%;z-index:2}
+.dh-doc.d2 .dh-arch{height:100%;background:var(--red);border:6px solid #fff}
+.dh-doc.d2 img{object-position:26% 30%}
+.dh-badge{position:absolute;display:grid;gap:.1rem;background:#fff;border-radius:16px;padding:.75rem 1rem;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);white-space:nowrap;
+  border-left:4px solid var(--red);animation:dhFloat 6s ease-in-out infinite}
+.dh-badge b{font-size:.92rem;font-weight:600;color:#111}
+.dh-badge span{font-size:.76rem;color:var(--red);font-weight:500}
+.dh-badge em{font-style:normal;font-size:.7rem;color:var(--mute)}
+.d1 .dh-badge{left:-14%;bottom:12%}
+.d2 .dh-badge{right:-8%;bottom:8%;animation-delay:-3s}
+.dh-find{position:relative;z-index:3;margin-top:clamp(1.6rem,3vw,2.4rem);background:#fff;border-radius:22px;padding:1.3rem 1.4rem 1.2rem;box-shadow:0 30px 60px -36px rgba(0,0,0,.35);border:1px solid rgba(17,17,17,.06)}
+.dh-row{display:grid;grid-template-columns:1fr 1fr auto;gap:.8rem}
+.dh-f{position:relative;display:flex;align-items:center;border:1.5px solid rgba(17,17,17,.12);border-radius:14px;background:#fff;transition:border-color .3s}
+.dh-f:focus-within{border-color:var(--red)}
+.dh-f svg{position:absolute;left:1rem;width:18px;height:18px;fill:none;stroke:var(--red);stroke-width:2;pointer-events:none}
+.dh-f select{appearance:none;-webkit-appearance:none;width:100%;border:0;background:transparent;font:inherit;font-size:.92rem;color:#222;padding:1rem 2.4rem 1rem 2.9rem;cursor:pointer;outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:16px}
+.dh-go{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-weight:600;padding:0 1.6rem;cursor:pointer;transition:background .3s,transform .3s}
+.dh-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;order:2}
+.dh-go:hover{background:#111;transform:translateY(-2px)}
+.dh-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1rem}
+.dh-chips span{font-size:.85rem;font-weight:600;color:#111;margin-right:.4rem}
+.dh-chips button{border:0;border-radius:10px;background:#f6f1f1;color:#444;font:inherit;font-size:.8rem;padding:.55rem .95rem;cursor:pointer;transition:background .3s,color .3s}
+.dh-chips button:hover,.dh-chips button.on{background:var(--red);color:#fff}
+@media (max-width:1000px){
+  .dh-top{grid-template-columns:1fr}
+  .dh-right{height:420px;max-width:560px;width:100%;margin:0 auto}
+}
+@media (max-width:640px){
+  .dh-row{grid-template-columns:1fr}
+  .dh-go{padding:1rem}
+  .dh-right{height:360px}
+  .dh-doc.d1{left:0;width:44%}
+  .dh-doc.d2{left:40%;width:58%}
+  .d1 .dh-badge{left:2%;bottom:4%}
+  .d2 .dh-badge{right:2%;bottom:auto;top:6%}
+  .dh-badge{padding:.55rem .75rem}
+  .dh-badge b{font-size:.8rem}
+  .dh .ul{white-space:normal}
+}
+.dh-find{display:block!important}
+.dh-row{grid-template-columns:1fr 1fr 170px!important}
+.dh-go{min-height:58px}
+@media (max-width:640px){.dh-row{grid-template-columns:1fr!important}.dh-badge{white-space:normal;max-width:62%}.d1 .dh-badge{left:2%;right:auto;max-width:92%}.d2 .dh-badge{max-width:92%}}
+.dh-chips button.on{background:var(--red)!important;color:#fff!important}

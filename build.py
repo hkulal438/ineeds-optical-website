@@ -644,8 +644,39 @@ def locations():
 # ================================================================ DOCTORS
 def doctors():
     R = ''
-    body = phero(R, ['Doctors &amp; Optometrists'], 'Expert care from <em>qualified professionals.</em>', 'A consultant eye specialist at the iNeeds Clinic, Surathkal, and qualified optometrists across our stores.',
-                 '<img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva" style="object-position:25% 30%">', btn('#doctors', 'Meet our doctors') + btn('#hospitals', 'Hospital associations', True))
+    dsvc = ['Eye check-up', 'Cataract surgery', 'Glaucoma check', 'Diabetic eye care', 'Children’s eye care', 'Contact lenses', 'Computer glasses']
+    sopts = ''.join(f'<option value="{x["wa"]}|{x["name"]}">iNeeds {x["name"]}</option>' for x in STORES)
+    body = f"""<section class="dh"><div class="wrap">
+  <div class="dh-top">
+    <div class="dh-left">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Doctors &amp; Optometrists</span></nav>
+      <h1>Expert <span class="ul">eye care</span><br>from <span class="ul">qualified</span><br><span class="ul">professionals</span></h1>
+      <p class="dh-lead">A consultant eye specialist at the iNeeds Clinic, Surathkal, and trained optometrists across our stores, so every eye test and every pair of glasses is done right.</p>
+      <ul class="dh-ticks"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Qualified eye doctor</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Trained optometrists</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Modern eye-test equipment</li></ul>
+    </div>
+    <div class="dh-right">
+      <span class="dh-dots" aria-hidden="true"></span>
+      <span class="dh-ic i1" aria-hidden="true">+</span><span class="dh-ic i2" aria-hidden="true">+</span><span class="dh-ic i3" aria-hidden="true">●</span>
+      <figure class="dh-doc d1"><div class="dh-arch"><img src="assets/img/yogish.jpg" alt="H Yogish Nayak, Optometrist and Optician"></div>
+        <figcaption class="dh-badge"><b>H Yogish Nayak</b><span>Optometrist &amp; Optician</span></figcaption></figure>
+      <figure class="dh-doc d2"><div class="dh-arch"><img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva, Consultant Eye Specialist"></div>
+        <figcaption class="dh-badge"><b>Dr Ajay A. Kudva</b><span>Consultant Eye Specialist</span><em>MBBS, MS Ophthalmology</em></figcaption></figure>
+    </div>
+  </div>
+  <form class="dh-find" id="dhFind" onsubmit="return false">
+    <div class="dh-row">
+      <label class="dh-f">{I["c-eye"]}<select id="dhSvc" aria-label="Choose a service"><option value="">Choose a service</option>{''.join(f'<option>{x}</option>' for x in dsvc)}</select></label>
+      <label class="dh-f">{I["pin"]}<select id="dhStore" aria-label="Choose your nearest store"><option value="">Choose your nearest store</option>{sopts}</select></label>
+      <button class="dh-go" type="submit" aria-label="Book on WhatsApp">{I["arrow"]}<span>Book</span></button>
+    </div>
+    <div class="dh-chips"><span>You may be looking for</span>{''.join(f'<button type="button" data-s="{x}">{x}</button>' for x in dsvc)}</div>
+  </form>
+</div></section>
+<script>(function(){{var f=document.getElementById('dhFind');if(!f)return;var s=document.getElementById('dhSvc'),t=document.getElementById('dhStore');
+f.querySelectorAll('.dh-chips button').forEach(function(b){{b.addEventListener('click',function(){{s.value=b.dataset.s;f.querySelectorAll('.dh-chips button').forEach(function(x){{x.classList.toggle('on',x===b)}});}})}});
+s.addEventListener('change',function(){{f.querySelectorAll('.dh-chips button').forEach(function(x){{x.classList.toggle('on',x.dataset.s===s.value)}})}});
+f.addEventListener('submit',function(){{var v=(t.value||'{MAIN_WA}|').split('|'),m='Hello iNeeds'+(v[1]?' '+v[1]:'')+', I would like to book '+(s.value?'a '+s.value.toLowerCase():'an eye check-up')+'.';window.open('https://wa.me/'+v[0]+'?text='+encodeURIComponent(m),'_blank','noopener');}});}})();</script>
+"""
     svc = ['Comprehensive eye check-up', 'Phacoemulsification cataract surgery', 'Diabetic retinopathy screening &amp; management', 'Cornea clinic', 'Glaucoma evaluation', 'Oculoplasty', 'Paediatric ophthalmology', 'Medical retina', 'Refractive surgery', 'Non-contact tonometry', 'Indirect ophthalmoscopy / slit lamp', 'Anterior segment imaging']
     body += f'''<section class="sec" id="doctors"><div class="wrap">{head("Our Doctors", "iNeeds <em>Clinic,</em> Surathkal.", "Clinic &amp; multi brand optical store — Society Building, NH-66, near Service Bus Stand, Surathkal.")}
   <div class="person" data-reveal><div class="ph"><img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva" style="object-position:22% 30%" loading="lazy"></div>
