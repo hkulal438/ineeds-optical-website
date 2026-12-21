@@ -121,11 +121,11 @@ def header(R, active, store=None):
             li.append(f'<li><a href="{R}{href}"{cls}>{name}</a></li>')
             continue
         if sub == 'STORES':
-            items = ''.join(f'<li><a href="{R}stores/{s["slug"]}/">{s["name"]}<small>{s["region"].replace(" District","")}</small></a></li>' for s in STORES)
+            items = ''.join(f'<li><a href="{R}stores/{s["slug"]}/">{s["name"]}</a></li>' for s in STORES)
             items += f'<li style="grid-column:1/-1"><a href="{R}locations.html" style="color:var(--red);font-weight:500">All locations &amp; map →</a></li>'
             dd = f'<ul class="dd cols">{items}</ul>'
         else:
-            dd = '<ul class="dd">' + ''.join(f'<li><a href="{R}{h}">{n}{f"<small>{x}</small>" if x else ""}</a></li>' for n, h, x in sub) + '</ul>'
+            dd = '<ul class="dd">' + ''.join(f'<li><a href="{R}{h}">{n}</a></li>' for n, h, x in sub) + '</ul>'
         li.append(f'<li><a href="{R}{href}"{cls}>{name} {I["chev"]}</a>{dd}</li>')
     tel, teltxt = (store['phone'], store['phone_txt']) if store else (MAIN_TEL, MAIN_TEL_TXT)
     wa = (store['wa'] or MAIN_WA) if store else MAIN_WA
@@ -528,7 +528,6 @@ def about():
     <div class="tli"><div class="tx"><span class="chip">Celebration</span><div class="yr">25 yrs</div><h3>25 years at Surathkal</h3><p>Celebrating 25 years of excellence in eyecare at Surathkal — with thanks to every customer who trusted us.</p></div><div class="im contain"><img src="assets/img/store-team.jpg" alt="iNeeds Surathkal team celebrating 25 years" loading="lazy"></div></div>
     <div class="tli"><div class="tx"><span class="chip">Today</span><div class="yr">30+</div><h3>One trusted brand</h3><p>4,00,000+ customers, 2,000+ designs and 15+ awards — and the same personal care that started it all.</p></div><div class="im"><img src="assets/img/staff-groups.jpg" alt="The iNeeds team" loading="lazy"></div></div>
   </div>
-  <p class="center" style="margin-top:3rem;color:var(--mute);font-size:.88rem" data-reveal>Founders’ names, family photographs and milestone years will be added from the iNeeds family archive. {TBC}</p>
 </div></section>
 <section class="sec"><div class="wrap">{head("The Founders", "The <em>i·needs brothers.</em>", "Hands-on leaders who still visit factories, expos and stores themselves.")}
   <div class="cards c2">
