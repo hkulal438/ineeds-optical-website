@@ -1170,3 +1170,5 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 .sl-dots i.on{background:#fff;width:20px;border-radius:4px}
 .tile-sl img.sl{object-position:50% 22%}
 @media (max-width:700px){.tile-sl img.sl{object-position:50% 18%}}
+img[src*="step-fit.webp"]{object-position:50% 0!important}
+img[src*="step-book.webp"]{object-position:70% 50%!important}
