@@ -345,7 +345,6 @@ footer a:hover{color:#fff}
 .fsoc svg{width:19px;height:19px;fill:#fff}
 .wa svg{width:30px;height:30px;fill:#fff}
 .cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .35s,opacity .3s;mix-blend-mode:normal}
-.cursor.big{width:56px;height:56px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--red)}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 
 /* ---------- Responsive ---------- */

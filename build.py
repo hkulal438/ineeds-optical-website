@@ -138,7 +138,7 @@ def header(R, active, store=None):
         elif sub:
             subs = '<div class="sub">' + ''.join(f'<a href="{R}{h}">{n}</a>' for n, h, x in sub) + '</div>'
         m.append(f'<li><a href="{R}{href}">{name} <span>{k+1:02d}</span></a>{subs}</li>')
-    return f'''<div class="curtain" id="curtain" aria-hidden="true"><img src="{R}assets/logo.png" alt=""></div>
+    return f'''<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 240 90"><circle cx="58" cy="50" r="34"/><circle cx="182" cy="50" r="34"/><path d="M92 47 Q120 30 148 47 M24 46 L6 28 M216 46 L234 28"/></svg></div>
 <div class="cursor" id="cursor"></div>
 <div class="topbar"><div class="wrap">
   <span><i class="dot"></i>{where}<span class="hide-s"> · Trusted since 1994</span></span>
@@ -286,7 +286,7 @@ BRANDS_FRAMES = ['Ray-Ban', 'Oakley', 'Vogue', 'Emporio Armani', 'Maui Jim', 'Mo
 def lens_logos(R):
     L = [('essilor', 'Essilor'), ('zeiss', 'ZEISS'), ('hoya', 'HOYA'), ('nova', 'Nova'), ('kodak', 'Kodak Lens'), ('coopervision', 'CooperVision'), ('alcon', 'Alcon')]
     return '<div class="logos">' + ''.join(f'<div data-reveal><img src="{R}assets/partners/{f}.png" alt="{n}" loading="lazy"></div>' for f, n in L) + \
-        f'<div data-reveal><img src="{R}assets/img/logo-zeiss-partner.png" alt="ZEISS Vision Partner" loading="lazy"></div></div>'
+        f'<div data-reveal><img src="{R}assets/img/logo-zeiss-partner.jpg" alt="ZEISS Vision Partner" loading="lazy"></div></div>'
 
 def dealer_ads(R):
     A = [('ad-rayban', 'Ray-Ban prescription lenses at iNeeds'), ('ad-oakley', 'Oakley authentic prescription at iNeeds'), ('ad-crizal', 'Essilor Crizal Rock lenses at iNeeds'), ('ad-zeiss', 'ZEISS DuraVision Gold lenses at iNeeds')]
@@ -320,31 +320,22 @@ def home():
     stats = [('c-users', '400000', '4,00,000', '+', 'Customers'), ('c-rx', '2000', '2,000', '+', 'Designs'), ('c-award', '15', '15', '+', 'Awards'),
              ('c-store', '13', '13', '', 'Stores in 7 Cities'), ('c-hands', '1', '1', '', 'Trusted Brand')]
     st = ''.join(f'<li>{I[i]}<div><b><span class="num" data-to="{to}">{tx}</span>{p}</b><span>{lab}</span></div></li>' for i, to, tx, p, lab in stats)
-    hero = f'''<section class="hglass" id="hero">
-  <div class="wrap">
-    <h1 class="sr">iNeeds Opticals — 30+ years of eyecare across coastal Karnataka</h1>
-    <div class="arc">
-      <svg class="arcline" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path d="M30 250 C 180 40, 820 40, 970 250"/></svg>
-      {lm}
-    </div>
-    <div class="specs">
-      <span class="temple l"></span><span class="temple r"></span>
-      <span class="bridge"></span>
-      <div class="glens lensL"><ul class="lstats">{st}</ul><i class="shine"></i></div>
-      <div class="mid">
-        <img class="mlogo" src="assets/logo-full.png" alt="i·needs Multi Brand Optical Store">
-        <div class="yrs"><b>30<sup>+</sup></b><span class="ribbon">Years</span></div>
-      </div>
-      <div class="glens lensR"><img src="assets/img/map-lens.jpg" alt="Map of iNeeds stores across Udupi and Dakshina Kannada"><i class="shine"></i></div>
-    </div>
-    <p class="tagline"><span>Premium Lenses</span><span>Expert Care</span><span>Trusted Since 1994</span></p>
-    <div class="hctas">
-      <button class="btn" data-near type="button">{I["pin"]} Find a Store Near You {I["arrow"]}</button>
-      <a class="btn btn-line" href="locations.html">{I["c-store"]} View All Locations</a>
-    </div>
-    <p id="nearOut" class="center" aria-live="polite"></p>
+    # Exact client-supplied hero image, with clickable hotspots (x, y, w, h in % of 1600x902)
+    spots = [('stores/bejai/', 'Mangaluru', 4.1, 41.6, 10, 18), ('stores/padubidri/', 'Padubidri', 4.7, 62.6, 10, 16.2),
+             ('stores/surathkal/', 'Surathkal', 11.6, 24.9, 10, 16.6), ('stores/manipal/', 'Manipal', 22.5, 15.5, 10, 17.7),
+             ('stores/udupi/', 'Udupi', 34.4, 10, 9.4, 18.9), ('stores/kundapura/', 'Kundapura', 46.3, 8.3, 10.6, 19.4),
+             ('stores/hebri/', 'Hebri', 60.3, 11.1, 9, 18.8), ('stores/karkala/', 'Karkala', 73.1, 18.3, 9.7, 18.3),
+             ('stores/kalasa/', 'Kalasa', 84.7, 33.3, 10, 18.8), ('locations.html', 'Store map', 61, 41, 23, 39)]
+    hs = ''.join(f'<a class="hs" href="{h}" aria-label="{n}" style="left:{x}%;top:{y}%;width:{w}%;height:{hh}%"></a>' for h, n, x, y, w, hh in spots)
+    hero = f'''<section class="himg" id="hero">
+  <h1 class="sr">iNeeds Opticals — 30+ years of eyecare across coastal Karnataka</h1>
+  <div class="himg-in">
+    <img src="assets/img/hero-home.webp" width="1600" height="902" alt="iNeeds Multi Brand Optical Store — 4,00,000+ customers, 2,000+ designs, 15+ awards, 30+ years. Stores in Mangaluru, Padubidri, Surathkal, Manipal, Udupi, Kundapura, Hebri, Karkala and Kalasa. Premium lenses, expert care, trusted since 1994." fetchpriority="high">
+    {hs}
+    <button class="hs hs-btn" data-near type="button" aria-label="Find a Store Near You" style="left:25.3%;top:90.4%;width:25.5%;height:6.2%"></button>
+    <a class="hs hs-btn" href="locations.html" aria-label="View All Locations" style="left:52.9%;top:90.4%;width:21.5%;height:6.2%"></a>
   </div>
-  <span class="swoosh" aria-hidden="true"></span>
+  <p id="nearOut" class="center" aria-live="polite"></p>
 </section>'''
     cats = [('c-rx', 'Rx Glasses', 'Power glasses', 'products.html#rx'), ('c-sun', 'Rx Sunglasses', 'Sunglasses with your power', 'products.html#rx-sun'),
             ('c-sun', 'Sunglasses', 'Without power · UV protection', 'products.html#sunglasses'), ('c-trans', 'Transition Glasses', 'Clear indoors, sunglasses outdoors', 'products.html#transition'),
@@ -401,7 +392,7 @@ def home():
   <div class="media-wrap" data-reveal><div class="media-r"><img src="assets/img/staff-essilor.jpg" alt="iNeeds staff at an EssilorLuxottica training visit" loading="lazy" data-parallax></div></div>
   <div><span class="eyebrow">Certifications &amp; Training</span><h2 class="h2" data-split>Trained at the <em>factories that make your lenses.</em></h2>
     <p class="lead" data-reveal>Our founders and staff regularly visit lens and frame manufacturers — from CooperVision’s Centre of Innovation to EssilorLuxottica — so the advice you get in store is current and precise.</p>
-    <div class="logos" style="grid-template-columns:repeat(3,1fr);margin-top:1.6rem" data-reveal><div><img src="assets/img/logo-essilor-experts.png" alt="Essilor Experts" loading="lazy"></div><div><img src="assets/img/logo-zeiss-partner.png" alt="ZEISS Vision Partner" loading="lazy"></div><div><img src="assets/img/logo-rayban.png" alt="Ray-Ban authorised" loading="lazy"></div></div>
+    <div class="logos" style="grid-template-columns:repeat(3,1fr);margin-top:1.6rem" data-reveal><div><img src="assets/img/logo-essilor-experts.jpg" alt="Essilor Experts" loading="lazy"></div><div><img src="assets/img/logo-zeiss-partner.jpg" alt="ZEISS Vision Partner" loading="lazy"></div><div><img src="assets/img/logo-rayban.jpg" alt="Ray-Ban authorised" loading="lazy"></div></div>
     <p style="margin-top:1.6rem" data-reveal>{btn("why-ineeds.html#training", "See training &amp; certifications", True)}</p></div>
 </div></section>'''
 
@@ -493,7 +484,7 @@ def why():
     <div><h4>Originals at iNeeds</h4><ul><li>Authorised brand products</li><li>Certified lenses</li><li>Tested UV protection</li><li>Fitting &amp; after-sales care</li></ul></div></div>
 </div></section>
 <section class="sec" id="training"><div class="wrap">{head("Certifications &amp; Professional Training", "Trained at the <em>source.</em>", "Founders and staff at factory visits and training programmes with the world’s leading lens and eyewear makers.")}
-  <div class="logos" style="margin-bottom:2.4rem"><div data-reveal><img src="assets/img/logo-essilor-experts.png" alt="Essilor Experts" loading="lazy"></div><div data-reveal><img src="assets/img/logo-zeiss-partner.png" alt="ZEISS Vision Partner" loading="lazy"></div><div data-reveal><img src="assets/img/logo-rayban.png" alt="Ray-Ban" loading="lazy"></div><div data-reveal><img src="assets/img/logo-oakley.png" alt="Oakley" loading="lazy"></div></div>
+  <div class="logos" style="margin-bottom:2.4rem"><div data-reveal><img src="assets/img/logo-essilor-experts.jpg" alt="Essilor Experts" loading="lazy"></div><div data-reveal><img src="assets/img/logo-zeiss-partner.jpg" alt="ZEISS Vision Partner" loading="lazy"></div><div data-reveal><img src="assets/img/logo-rayban.jpg" alt="Ray-Ban" loading="lazy"></div><div data-reveal><img src="assets/img/logo-oakley.jpg" alt="Oakley" loading="lazy"></div></div>
   <div class="masonry">
     <figure data-reveal><img src="assets/img/train-factory.jpg" alt="Founders in protective gear at a lens factory" loading="lazy"><figcaption>Founders at a lens factory</figcaption></figure>
     <figure data-reveal><img src="assets/img/train-coopervision.jpg" alt="At the CooperVision Centre of Innovation" loading="lazy"><figcaption>CooperVision Centre of Innovation</figcaption></figure>

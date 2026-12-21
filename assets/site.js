@@ -373,6 +373,5 @@
     cursor = cur; let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
     addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
     (function loop() { cx += (tx - cx) * .22; cy += (ty - cy) * .22; cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-    $$('a, button, .tile, .bp, .pl, .cat, .masonry figure').forEach(el => { el.addEventListener('mouseenter', () => cursor.classList.add('big')); el.addEventListener('mouseleave', () => cursor.classList.remove('big')); });
   } else if (cur) cur.remove();
 })();
