@@ -1148,3 +1148,16 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   .dhx .ph2-tx{padding-top:1.2rem}
 }
 .dhx-pts svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Doctors booking bar: full-width band below the hero ===== */
+.dhx+.dh-bar{background:#fff;padding:0;border-top:1px solid rgba(17,17,17,.07);border-bottom:1px solid rgba(17,17,17,.07);box-shadow:0 18px 40px -34px rgba(0,0,0,.25)}
+.dhx+.dh-bar>.wrap{width:min(1280px,90vw)!important}
+.dhx+.dh-bar .dh-find{margin:0!important;background:none;border:0;border-radius:0;box-shadow:none;padding:clamp(1.4rem,2.4vw,1.9rem) 0}
+.dhx+.dh-bar .dh-row{grid-template-columns:1fr 1fr 190px;gap:1rem}
+.dhx+.dh-bar .dh-f{min-height:58px;background:#fafafa}
+.dhx+.dh-bar .dh-f select{background:transparent}
+.dhx+.dh-bar .dh-go{min-height:58px;border-radius:14px}
+.dhx+.dh-bar .dh-chips{margin-top:1.1rem;gap:.55rem}
+.dhx+.dh-bar .dh-chips button{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:999px;padding:.5rem 1rem}
+.dhx+.dh-bar .dh-chips button:hover,.dhx+.dh-bar .dh-chips button.on{border-color:var(--red)}
+@media (max-width:900px){.dhx+.dh-bar .dh-row{grid-template-columns:1fr}.dhx+.dh-bar .dh-go{min-height:54px}}
