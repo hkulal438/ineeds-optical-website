@@ -1129,3 +1129,22 @@ header{background:rgba(255,255,255,.985)!important}
 img{image-rendering:auto}
 html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 .ns-x:hover{background:#111!important}
+
+/* ===== Doctors hero: client photo, text on the left ===== */
+.dhx{background:#eef4fa}
+.dhx-bg{position:absolute;inset:0;z-index:-1;background:url(img/doctors-hero.webp) right bottom/cover no-repeat}
+.dhx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,251,254,.96) 0%,rgba(248,251,254,.85) 30%,rgba(248,251,254,0) 50%)}
+.dhx .ph2-tx{max-width:540px}
+.dhx-pts{list-style:none;display:flex;flex-wrap:wrap;gap:12px 26px;margin:-.6rem 0 2rem;padding:0}
+.dhx-pts li{display:flex;align-items:center;gap:10px}
+.dhx-pts svg{width:40px;height:40px;padding:9px;border-radius:50%;background:#fff;color:#E30613;stroke:#E30613;box-shadow:0 6px 18px rgba(20,40,80,.1)}
+.dhx-pts span{font-family:'Lexend',sans-serif;font-size:.84rem;color:#555;line-height:1.35}
+.dhx-pts b{display:block;font-family:'Poppins',sans-serif;font-weight:600;color:#1d2033;font-size:.92rem}
+.dhx+.dh-bar{background:linear-gradient(180deg,#eef4fa,#fff)}
+@media (min-width:901px){.dhx{min-height:clamp(520px,calc(100svh - var(--hh,112px)),700px);display:flex;align-items:center}}
+@media (max-width:900px){
+  .dhx-bg{position:relative;height:clamp(240px,62vw,420px);background-position:72% bottom;background-size:cover}
+  .dhx-bg::after{background:linear-gradient(180deg,rgba(238,244,250,0) 70%,#eef4fa 100%)}
+  .dhx .ph2-tx{padding-top:1.2rem}
+}
+.dhx-pts svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

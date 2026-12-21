@@ -765,9 +765,13 @@ def doctors():
       <figure class="dc dc2"><img src="assets/img/cut-ajay.webp" alt="Dr Ajay A. Kudva, Consultant Eye Specialist">
         <figcaption class="dh-badge"><b>Dr Ajay A. Kudva</b><span>Consultant Eye Specialist</span><em>MBBS, MS Ophthalmology</em></figcaption></figure>
     </div>'''
-    doc_hero = phero2(R, ['Doctors &amp; Optometrists'], 'Expert eye care from <em>qualified professionals</em>',
-                      'A consultant eye specialist at the iNeeds Clinic, Surathkal, and trained optometrists across our stores, so every eye test and every pair of glasses is done right.',
-                      ctas=btn('#doctors', 'Meet our doctors'), art=doc_art)
+    doc_hero = f'''<section class="ph2 dhx"><div class="dhx-bg" role="img" aria-label="iNeeds eye doctors in the clinic"></div><div class="wrap"><div class="ph2-tx">
+  <span class="ph2-tag">Doctors &amp; Optometrists</span>
+  <h1>Expert eye care from <em>qualified professionals</em></h1>
+  <p class="ph2-lead">A consultant eye specialist at the iNeeds Clinic, Surathkal, and trained optometrists across our stores, so every eye test and every pair of glasses is done right.</p>
+  <ul class="dhx-pts"><li>{I["c-eye"]}<span><b>Eye specialist</b>MBBS, MS Ophthalmology</span></li><li>{I["c-rx"]}<span><b>Trained optometrists</b>At every iNeeds store</span></li></ul>
+  <div class="ctas">{btn('#doctors', 'Meet our doctors')}<a class="btn btn-line" href="stores/surathkal/">Visit the clinic</a></div>
+</div></div></section>'''
     body = doc_hero + f"""<section class="dh dh-bar"><div class="wrap">
   <form class="dh-find" id="dhFind" onsubmit="return false">
     <div class="dh-row">
