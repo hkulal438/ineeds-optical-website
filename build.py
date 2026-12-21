@@ -29,20 +29,34 @@ GOOGLE_SURATHKAL = 'https://maps.google.com/?cid=4826128417507577075'
 # exact: True when lat/lng/map are the store's verified Google listing; False = city-level, to be confirmed.
 STORES = [
     dict(slug='surathkal', name='Surathkal', area='Surathkal, Mangaluru', region='Dakshina Kannada',
-         address='Society Building, NH-66, Near Service Bus Stop, Surathkal, Mangaluru, Karnataka 575014',
+         address='Society Building, NH-66, Near Bus Stand, Surathkal, Mangaluru, Karnataka 575014',
          phone='+918095428199', phone_txt='+91 80954 28199', landline='0824 2478977', wa='918095428199',
          lat=12.9908419, lng=74.7996029, exact=True, maps=GOOGLE_SURATHKAL, since='2000',
          rating='4.9', reviews='143', clinic=True,
          note='Our Surathkal store opened in 2000 and is home to the iNeeds Clinic with consultant eye specialist Dr Ajay A. Kudva.'),
-    dict(slug='bejai', name='Bejai', area='Bejai, Mangaluru', region='Dakshina Kannada', lat=12.8869, lng=74.8455),
+    dict(slug='bejai', name='Bejai', area='Bejai, Mangaluru', region='Dakshina Kannada', lat=12.8905, lng=74.8470,
+         address='Poojan Palace, Bejai-Kuntikana Airport Road, Kapikad, Mangaluru, Karnataka',
+         phone='+918147280877', phone_txt='+91 81472 80877', wa='918147280877', clinic=True,
+         clinic_txt='Paediatric, diabetic and glaucoma speciality eye clinic.',
+         note='Clinic and multi brand optical store with a paediatric, diabetic and glaucoma speciality eye clinic.'),
+    dict(slug='car-street', name='Car Street', area='Car Street, Mangaluru', region='Dakshina Kannada', lat=12.8668, lng=74.8392,
+         address='1st Floor, Prema Plaza, Opp. Shrivari Residency, Bhavanthi Street, Temple Square, Mangaluru, Karnataka 575001'),
+    dict(slug='kadri', name='Kadri', area='Kadri, Mangaluru', region='Dakshina Kannada', lat=12.8853, lng=74.8552,
+         address='Yenepoya Mall, near Canara Bank, Kadri Road, Mangaluru, Karnataka 575003',
+         phone='+917892887713', phone_txt='+91 78928 87713', landline='+91 76761 96734', wa='917892887713'),
     dict(slug='moodabidri', name='Moodabidri', area='Moodabidri', region='Dakshina Kannada', lat=13.0716, lng=74.9958),
     dict(slug='udupi', name='Udupi', area='Udupi', region='Udupi District', lat=13.3409, lng=74.7421),
     dict(slug='manipal', name='Manipal', area='Manipal, Udupi', region='Udupi District', lat=13.3525, lng=74.7928),
-    dict(slug='padubidri', name='Padubidri', area='Padubidri, Udupi', region='Udupi District', lat=13.1390, lng=74.7690),
+    dict(slug='padubidri', name='Padubidri', area='Padubidri, Udupi', region='Udupi District', lat=13.1390, lng=74.7690,
+         address='Veena Complex, NH-66, Padubidri, Udupi District, Karnataka 574111',
+         phone='+916364500377', phone_txt='+91 63645 00377', wa='916364500377', clinic=True,
+         clinic_txt='Eye clinic and multi brand optical store under one roof.'),
     dict(slug='karkala', name='Karkala', area='Karkala', region='Udupi District', lat=13.2114, lng=74.9926),
     dict(slug='kundapura', name='Kundapura', area='Kundapura', region='Udupi District', lat=13.6269, lng=74.6906, since='1994',
          note='Kundapura is where it all began — iNeeds opened its very first store here in 1994.'),
-    dict(slug='hebri', name='Hebri', area='Hebri', region='Udupi District', lat=13.4652, lng=74.9870),
+    dict(slug='hebri', name='Hebri', area='Hebri', region='Udupi District', lat=13.4652, lng=74.9870,
+         address='Namratha Trade Center, Shimoga Road, Hebri, Udupi District, Karnataka',
+         phone='+919141168427', phone_txt='+91 91411 68427', wa='919141168427'),
     dict(slug='kalasa', name='Kalasa', area='Kalasa', region='Chikkamagaluru District', lat=13.2386, lng=75.3553),
 ]
 for s in STORES:
@@ -50,8 +64,8 @@ for s in STORES:
     s.setdefault('phone', MAIN_TEL); s.setdefault('phone_txt', MAIN_TEL_TXT); s.setdefault('landline', '')
     s.setdefault('wa', ''); s.setdefault('exact', False); s.setdefault('since', ''); s.setdefault('note', '')
     s.setdefault('rating', ''); s.setdefault('reviews', ''); s.setdefault('clinic', False)
-    s.setdefault('hours', '')
-    q = f"i needs optical store {s['name']} Karnataka".replace(' ', '+')
+    s.setdefault('hours', ''); s.setdefault('clinic_txt', 'Consultations with Dr Ajay A. Kudva, consultant eye specialist.')
+    q = (f"iNeeds Opticals {s['address']}" if s['address'] else f"i needs optical store {s['name']} Karnataka").replace(' ', '+').replace(',', '%2C')
     s.setdefault('maps', f'https://www.google.com/maps/search/?api=1&query={q}')
     s['dir'] = (f"https://www.google.com/maps/dir/?api=1&destination={s['lat']},{s['lng']}" if s['exact']
                 else f'https://www.google.com/maps/dir/?api=1&destination={q}')
@@ -919,7 +933,7 @@ def branch(s):
     services = [('c-eye', 'Eye testing', 'Comprehensive eye tests by trained optometrists.'), ('c-rx', 'Eyeglasses', 'Frames and prescription lenses for every age.'),
                 ('c-sun', 'Rx Sunglasses &amp; sunglasses', 'Sunglasses with your power, or without power.'), ('c-trans', 'Transition glasses', 'Clear indoors, dark in the sun.'), ('c-contact', 'Contact lenses', 'Prescription and coloured lenses.'),
                 ('c-myopia', 'Myopia control', 'Lenses that help slow myopia in children.'), ('c-heart', 'After-sales care', 'Adjustments, repairs and guidance.')]
-    if s['clinic']: services.insert(1, ('c-hosp', 'Eye clinic', 'Consultations with Dr Ajay A. Kudva, consultant eye specialist.'))
+    if s['clinic']: services.insert(1, ('c-hosp', 'Eye clinic', s['clinic_txt']))
     team = (f'<figure class="media-r" style="aspect-ratio:16/10" data-reveal><img src="{R}assets/img/store-team.jpg" alt="The iNeeds {s["name"]} team" loading="lazy"></figure>' if s['slug'] == 'surathkal'
             else f'<div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>Store photos &amp; team</b>Photos of the {s["name"]} store and team will be added here.</div></div>')
     body += f'''<section class="sec"><div class="wrap binfo">
