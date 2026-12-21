@@ -817,12 +817,17 @@ def branch(s):
     if s['rating']: facts.append(f'{I["star-o"]}{s["rating"]} ★ · {s["reviews"]} Google reviews')
     if s['since']: facts.append(f'{I["star-o"]}Since {s["since"]}')
     wa = s['wa'] or MAIN_WA
-    body = phero(R, [f'<a href="{R}locations.html">Locations</a>', s['name']], f'iNeeds Opticals <em>{s["name"]}</em>',
-                 (s['note'] + ' ' if s['note'] else '') + f'Comprehensive eye testing, authorised brands and expert guidance at our {s["name"]} store — part of the 13-store iNeeds family.',
-                 f'<iframe title="iNeeds {s["name"]} on Google Maps" src="{s["embed"]}" loading="lazy"></iframe>',
-                 f'<a class="btn" href="tel:{s["phone"]}">Call {s["phone_txt"]}</a><a class="btn btn-line" href="https://wa.me/{wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line" href="{s["dir"]}" target="_blank" rel="noopener">Directions</a>',
-                 extra='<div class="facts">' + ''.join(f'<span>{f}</span>' for f in facts) + '</div>')
-    body = body.replace('class="phero"', 'class="phero bhero"')
+    mapframe = f'<iframe title="iNeeds {s["name"]} on Google Maps" src="{s["embed"]}" loading="lazy"></iframe>'
+    if s['slug'] == 'surathkal':
+        art = f'<div class="ph2-img"><img src="{R}assets/img/store-surathkal.jpg" alt="iNeeds Opticals Surathkal store" style="object-position:50% center" fetchpriority="high"></div>'
+    else:
+        art = f'<div class="ph2-img ph2-map">{mapframe}</div>'
+    body = phero2(R, [f'<a href="{R}locations.html">Locations</a>', f'iNeeds {s["name"]}'], f'iNeeds Opticals <em>{s["name"]}</em>',
+                 (s['note'] + ' ' if s['note'] else '') + f'Comprehensive eye testing, authorised brands and expert guidance at our {s["name"]} store, part of the 13-store iNeeds family.',
+                 '', f'<a class="btn" href="tel:{s["phone"]}">Call {s["phone_txt"]}</a><a class="btn btn-line" href="https://wa.me/{wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line" href="{s["dir"]}" target="_blank" rel="noopener">Directions</a>',
+                 extra='<div class="facts">' + ''.join(f'<span>{f}</span>' for f in facts) + '</div>', art=art)
+    if s['slug'] == 'surathkal':
+        body += f'<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="card bmap" data-reveal>{mapframe}</div></div></section>'
     services = [('c-eye', 'Eye testing', 'Comprehensive eye tests by trained optometrists.'), ('c-rx', 'Eyeglasses', 'Frames and prescription lenses for every age.'),
                 ('c-sun', 'Rx Sunglasses &amp; sunglasses', 'Sunglasses with your power, or without power.'), ('c-trans', 'Transition glasses', 'Clear indoors, dark in the sun.'), ('c-contact', 'Contact lenses', 'Prescription and coloured lenses.'),
                 ('c-myopia', 'Myopia control', 'Lenses that help slow myopia in children.'), ('c-heart', 'After-sales care', 'Adjustments, repairs and guidance.')]
