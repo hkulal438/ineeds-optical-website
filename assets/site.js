@@ -326,6 +326,36 @@
     const h = location.hash.slice(1); if (bySlug(h)) setTimeout(() => highlight(h, true), 900);
   }
 
+  /* ---------- Hero image live counters ---------- */
+  const hns = $$('.hn');
+  if (hns.length) {
+    const fmt = n => n.toLocaleString('en-IN');
+    let beatT = null;
+    const run = () => {
+      clearInterval(beatT);
+      hns.forEach((el, k) => {
+        const b = $('b', el), plus = $('i', el), to = +el.dataset.to, dur = 1800 + k * 120, t0 = performance.now() + k * 140;
+        plus && plus.classList.remove('pop'); plus && (plus.style.opacity = 0);
+        if (reduce) { b.textContent = fmt(to); plus && (plus.style.opacity = 1); return; }
+        const step = now => {
+          const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - t, 4);
+          b.textContent = fmt(Math.round(to * e));
+          if (t < 1) requestAnimationFrame(step);
+          else if (plus) { plus.style.opacity = ''; void plus.offsetWidth; plus.classList.add('pop'); }
+        };
+        requestAnimationFrame(step);
+      });
+      if (!reduce) beatT = setInterval(() => {
+        hns.forEach((el, k) => setTimeout(() => { el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat'); }, k * 180));
+      }, 4200);
+    };
+    let seen = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !seen) { seen = true; setTimeout(run, $('#loader') && !$('#loader').classList.contains('done') ? 1400 : 500); }
+      if (!e.isIntersecting) seen = false;
+    }), { threshold: .35 }).observe($('.himg-in'));
+  }
+
   /* ---------- Gallery filter + lightbox ---------- */
   const gal = $('.masonry');
   if (gal) {

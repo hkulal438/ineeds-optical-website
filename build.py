@@ -208,7 +208,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <meta name="theme-color" content="#E30613">
 <link rel="icon" href="{R}assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
 {lf_css}<link rel="stylesheet" href="{R}assets/site.css"><link rel="stylesheet" href="{R}assets/pages.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -332,6 +332,11 @@ def home():
   <div class="himg-in">
     <img src="assets/img/hero-home.webp" width="1600" height="902" alt="iNeeds Multi Brand Optical Store — 4,00,000+ customers, 2,000+ designs, 15+ awards, 30+ years. Stores in Mangaluru, Padubidri, Surathkal, Manipal, Udupi, Kundapura, Hebri, Karkala and Kalasa. Premium lenses, expert care, trusted since 1994." fetchpriority="high">
     {hs}
+    <span class="hn" style="left:25.45%;top:47.4%;--w:8.7cqw" data-to="400000" aria-hidden="true"><b>0</b><i>+</i></span>
+    <span class="hn" style="left:25.45%;top:54.4%;--w:6.1cqw" data-to="2000" aria-hidden="true"><b>0</b><i>+</i></span>
+    <span class="hn" style="left:25.45%;top:62.2%;--w:3.3cqw" data-to="15" aria-hidden="true"><b>0</b><i>+</i></span>
+    <span class="hn" style="left:25.45%;top:68.1%;--w:3.3cqw" data-to="15" aria-hidden="true"><b>0</b><i>+</i></span>
+    <span class="hn" style="left:25.45%;top:73.7%;--w:1.05cqw" data-to="1" aria-hidden="true"><b>0</b></span>
     <button class="hs hs-btn" data-near type="button" aria-label="Find a Store Near You" style="left:25.3%;top:90.4%;width:25.5%;height:6.2%"></button>
     <a class="hs hs-btn" href="locations.html" aria-label="View All Locations" style="left:52.9%;top:90.4%;width:21.5%;height:6.2%"></a>
   </div>
@@ -550,7 +555,7 @@ def myopia():
     <path d="M140 110q-16 40 0 80" stroke="#0E0E0E" stroke-width="3"/><ellipse cx="160" cy="150" rx="14" ry="44" stroke="#E30613" stroke-width="3" fill="#fff1f1"/>
     <path class="ray" d="M10 100 L160 120 L420 150" stroke="#E30613" stroke-width="2"/><path class="ray" d="M10 200 L160 180 L420 150" stroke="#E30613" stroke-width="2"/>
     <circle cx="420" cy="150" r="7" fill="#E30613"/><path d="M470 60q30 90 0 180" stroke="#6B6B6B" stroke-width="3"/>
-    <text x="400" y="128" font-family="Lexend Deca" font-size="13" fill="#E30613">focus</text><text x="452" y="275" font-family="Lexend Deca" font-size="13" fill="#6B6B6B">retina</text>
+    <text x="400" y="128" font-family="Plus Jakarta Sans" font-size="13" fill="#E30613">focus</text><text x="452" y="275" font-family="Plus Jakarta Sans" font-size="13" fill="#6B6B6B">retina</text>
   </svg></div>
 </div></section>
 <section class="sec soft"><div class="wrap">{head("Why it matters", "Early care makes <em>a difference.</em>", "Slowing myopia during childhood helps keep vision more stable as your child grows.", True)}

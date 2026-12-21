@@ -505,3 +505,20 @@ footer .fstores{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1rem}
 .curtain svg circle:nth-child(2){animation-delay:.1s}
 .curtain svg path{animation-delay:.18s}
 .curtain.cover svg *{animation:none;stroke-dashoffset:0}
+
+/* ---------- Hero live counters (cover the printed numbers) ---------- */
+.himg-in{container-type:inline-size}
+.hn{position:absolute;transform:translateY(-50%);min-width:var(--w);height:2.15cqw;background:#fefefe;display:flex;align-items:center;
+  font-family:var(--sans);font-weight:800;font-size:1.74cqw;line-height:1;color:#d8111b;letter-spacing:-.035em;white-space:nowrap;
+  pointer-events:none;padding-right:.1cqw}
+.hn i{font-style:normal;display:inline-block;margin-left:0;transform-origin:50% 55%}
+.hn i.pop{animation:plusPop .7s cubic-bezier(.3,1.8,.5,1) both}
+.hn.beat i{animation:plusBeat 1s ease-in-out}
+@keyframes plusPop{0%{transform:scale(0) rotate(-90deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes plusBeat{0%,100%{transform:none}30%{transform:scale(1.55) rotate(90deg);color:#ff2d36}60%{transform:scale(.9) rotate(90deg)}}
+
+/* ---------- Premium typography ---------- */
+h1,h2,h3,.h2,.h3{font-optical-sizing:auto}
+.h2{font-weight:400;letter-spacing:-.025em}
+.eyebrow{letter-spacing:.22em}
+.btn{font-weight:600;letter-spacing:.01em}
