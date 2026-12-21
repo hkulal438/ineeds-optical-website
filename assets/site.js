@@ -294,7 +294,7 @@
           ${k ? '' : '<span class="nm-badge">Nearest to you</span>'}
           <div class="nm-top"><h3>iNeeds ${esc(s.name)}</h3><div class="nm-km"><b>${s.exact ? fmtKm(r.d) : '~' + (r.d < 1 ? '1 km' : fmtKm(r.d))}</b><span>${s.exact ? 'away' : 'approx.'}</span></div></div>
           <ul class="nm-meta"><li>${pinI}<span>${addr}</span></li><li>${phoneI}<a href="tel:${s.phone}">${esc(s.phone_txt)}</a></li><li>${clockI}<span>${s.hours ? esc(s.hours) : 'Timings to be confirmed'}</span></li></ul>
-          <div class="nm-acts"><a class="btn" href="${dirUrl(s, origin)}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a><a class="btn btn-line" href="${ROOT}stores/${s.slug}/">Store page</a></div>
+          <div class="nm-acts"><a class="btn" href="${dirUrl(s, origin)}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a><a class="btn btn-line" href="${s.url || ROOT + 'stores/' + s.slug + '/'}">Store page</a></div>
         </article>`;
       }).join('');
       nm.res.hidden = false;
@@ -481,7 +481,7 @@
       const icon = L.divIcon({ className: 'mk', html: '<svg viewBox="0 0 34 44"><path d="M17 0C7.6 0 0 7.6 0 17c0 12.8 17 27 17 27s17-14.2 17-27C34 7.6 26.4 0 17 0z" fill="#E30613"/><circle cx="17" cy="17" r="6.5" fill="#fff"/></svg>', iconSize: [34, 44] });
       const pts = [];
       D.stores.forEach(s => {
-        const m = L.marker([s.lat, s.lng], { icon }).addTo(map).bindPopup(`<b>iNeeds ${s.name}</b><br>${s.area}<br><a href="${ROOT}stores/${s.slug}/">Store page →</a> &nbsp; <a href="${s.dir}" target="_blank" rel="noopener">Directions ↗</a>`);
+        const m = L.marker([s.lat, s.lng], { icon }).addTo(map).bindPopup(`<b>iNeeds ${s.name}</b><br>${s.area}<br><a href="${s.url || ROOT + 'stores/' + s.slug + '/'}">Store page →</a> &nbsp; <a href="${s.dir}" target="_blank" rel="noopener">Directions ↗</a>`);
         m.on('click', () => highlight(s.slug, true)); markers[s.slug] = m; pts.push([s.lat, s.lng]);
       });
       map.fitBounds(pts, { padding: [40, 40] });

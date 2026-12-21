@@ -1,0 +1,593 @@
+{
+ "cleanUrls": false,
+ "routes": [
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "surathkal.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/surathkal/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "surathkal.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/surathkal/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://surathkal.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/surathkal/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://surathkal.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "bejai.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/bejai/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "bejai.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/bejai/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://bejai.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/bejai/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://bejai.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "car-street.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/car-street/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "car-street.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/car-street/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://car-street.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/car-street/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://car-street.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kadri.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/kadri/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "kadri.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/kadri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://kadri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/kadri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://kadri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "moodabidri.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/moodabidri/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "moodabidri.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/moodabidri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://moodabidri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/moodabidri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://moodabidri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "udupi.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/udupi/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "udupi.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/udupi/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://udupi.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/udupi/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://udupi.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "manipal.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/manipal/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "manipal.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/manipal/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://manipal.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/manipal/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://manipal.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "padubidri.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/padubidri/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "padubidri.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/padubidri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://padubidri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/padubidri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://padubidri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "karkala.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/karkala/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "karkala.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/karkala/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://karkala.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/karkala/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://karkala.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kundapura.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/kundapura/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "kundapura.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/kundapura/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://kundapura.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/kundapura/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://kundapura.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "hebri.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/hebri/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "hebri.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/hebri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://hebri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/hebri/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://hebri.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalasa.ineedsopticals.com"
+    }
+   ],
+   "dest": "/stores/kalasa/index.html"
+  },
+  {
+   "src": "/(.+\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "kalasa.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://ineedsopticals.com/$1"
+   }
+  },
+  {
+   "src": "/stores/kalasa/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://kalasa.ineedsopticals.com/"
+   }
+  },
+  {
+   "src": "/stores/kalasa/?(index\\.html)?",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.ineedsopticals.com"
+    }
+   ],
+   "status": 308,
+   "headers": {
+    "Location": "https://kalasa.ineedsopticals.com/"
+   }
+  }
+ ]
+}
