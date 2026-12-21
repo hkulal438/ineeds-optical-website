@@ -325,7 +325,19 @@ def glasses_guide(R, sec_cls='sec soft'):
     cards = ''.join(f'''<div class="gcard" data-reveal>{ic(i)}<small>{sub}</small><h3>{t}</h3>
       <dl><dt>Power</dt><dd>{pw}</dd><dt>Tint</dt><dd>{tn}</dd></dl><p>{best}</p></div>''' for i, t, sub, pw, tn, best in rows)
     return f'''<section class="{sec_cls}" id="which-glasses"><div class="wrap">{head("Which glasses do I need?", "Sunglasses, Rx sunglasses or <em>transition glasses?</em>", "", True)}
-  <div class="rxnote" data-reveal><b>Rx</b><p><strong>What does “Rx” mean?</strong> Rx means <em>prescription</em> — the power of your eyes, measured in an eye test and prescribed by an eye doctor (ophthalmologist) or an optometrist. Rx glasses are simply <strong>power glasses</strong>. Regular sunglasses usually have <strong>no power</strong>; Rx sunglasses have your power built in.</p></div>
+  <div class="rxbox" data-reveal>
+    <div class="rx-badge"><b>Rx</b><span>means</span><strong>Prescription</strong></div>
+    <div class="rx-body">
+      <h3>What does Rx mean?</h3>
+      <p class="rx-lead">Rx is simply your eye power — the number that tells us which lenses help you see clearly.</p>
+      <ol class="rx-steps">
+        <li><i>1</i><div><b>Eye test</b><span>We check your eyes and measure your power.</span></div></li>
+        <li><i>2</i><div><b>Prescribed by an expert</b><span>An eye doctor or optometrist writes your Rx.</span></div></li>
+        <li><i>3</i><div><b>Lenses made for you</b><span>Rx glasses are power glasses. Rx sunglasses are sunglasses with your power.</span></div></li>
+      </ol>
+      <p class="rx-note">Regular sunglasses have no power.</p>
+    </div>
+  </div>
   <div class="gguide">{cards}</div>
   <p class="center" style="margin-top:1.8rem" data-reveal>{btn(R + "contact.html#book", "Book an eye test to check your power")}</p></div></section>'''
 
