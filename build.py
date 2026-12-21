@@ -179,6 +179,31 @@ def footer(R, store=None):
 </footer>
 <a class="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="https://wa.me/{wa}">{I["wa"]}</a>'''
 
+def V(path):
+    import hashlib
+    try:
+        return hashlib.md5(open(path, 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return '1'
+
+
+def cta_band(R, out, store=None):
+    if out == 'contact.html':
+        return ''
+    if store:
+        label, href, ext = f'Talk to our {store["name"]} team', f'https://wa.me/{store.get("wa") or MAIN_WA}', ' target="_blank" rel="noopener"'
+    else:
+        label, href, ext = 'Talk to our experts', f'{R}contact.html', ''
+    return f'''<section class="cta2" aria-label="Get in touch">
+  <div class="cta2-art"><img src="{R}assets/img/store-sketch.jpg" alt="Sketch of the iNeeds store at Amrutha Saudha, Surathkal" loading="lazy" width="984" height="768"></div>
+  <span class="cta2-k" aria-hidden="true"></span>
+  <div class="cta2-red"><div class="cta2-in">
+    <div class="cta2-tx"><small>{label}</small><h2>Need Our Services?</h2><p>Eye tests, frames, lenses &amp; contact lenses — 13 stores across coastal Karnataka.</p></div>
+    <a class="cta2-btn" href="{href}"{ext}>Get in Touch{I["arrow"]}</a>
+  </div></div>
+</section>'''
+
+
 def page(out, title, desc, body, active='', store=None, loader=False, leaflet=False):
     depth = out.count('/')
     R = '../' * depth
@@ -209,7 +234,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <link rel="icon" href="{R}assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
-{lf_css}<link rel="stylesheet" href="{R}assets/site.css"><link rel="stylesheet" href="{R}assets/pages.css">
+{lf_css}<link rel="stylesheet" href="{R}assets/site.css?v={V('assets/site.css')}"><link rel="stylesheet" href="{R}assets/pages.css?v={V('assets/pages.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -219,12 +244,13 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <main id="top">
 {body}
 </main>
+{cta_band(R, out, store)}
 {footer(R, store)}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-{lf_js}<script src="{R}assets/stores.js"></script>
-<script src="{R}assets/site.js"></script>
+{lf_js}<script src="{R}assets/stores.js?v={V('assets/stores.js')}"></script>
+<script src="{R}assets/site.js?v={V('assets/site.js')}"></script>
 </body>
 </html>
 '''

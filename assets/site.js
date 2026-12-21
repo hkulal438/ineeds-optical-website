@@ -326,6 +326,13 @@
     const h = location.hash.slice(1); if (bySlug(h)) setTimeout(() => highlight(h, true), 900);
   }
 
+  /* ---------- CTA band reveal ---------- */
+  $$('.cta2').forEach(c => {
+    if (reduce || !('IntersectionObserver' in window)) { c.classList.add('in'); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c.classList.add('in'); io.disconnect(); } }), { threshold: .3 });
+    io.observe(c);
+  });
+
   /* ---------- Hero image live counters ---------- */
   const hns = $$('.hn');
   if (hns.length) {
