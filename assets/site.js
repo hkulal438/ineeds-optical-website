@@ -162,7 +162,7 @@
       onEnter: els => gsap.fromTo(els, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: .09, overwrite: true })
     });
     $$('[data-parallax]').forEach(img => gsap.fromTo(img, { yPercent: -8, scale: 1.12 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-    $$('.num').forEach(n => {
+    $$('.num[data-to]').forEach(n => {
       const to = +n.dataset.to, o = { v: 0 };
       gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 92%', once: true }, onUpdate: () => n.textContent = Math.round(o.v).toLocaleString('en-IN') });
     });
@@ -336,6 +336,7 @@
       window.ScrollTrigger && ScrollTrigger.refresh();
     }));
     const lb = $('#lb'); let cur = 0;
+    if (lb) {
     const vis = () => figs.filter(f => !f.classList.contains('hide'));
     const open = i => { const v = vis(); cur = (i + v.length) % v.length; const f = v[cur]; $('img', lb).src = $('img', f).src; $('p', lb).textContent = $('figcaption', f)?.textContent || ''; lb.classList.add('on'); lenis && lenis.stop(); };
     const close = () => { lb.classList.remove('on'); lenis && lenis.start(); };
@@ -345,6 +346,7 @@
     $('.nx', lb).addEventListener('click', e => { e.stopPropagation(); open(cur + 1); });
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
     addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
+    }
   }
 
   /* ---------- Products sub-nav highlight ---------- */

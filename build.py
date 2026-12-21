@@ -99,8 +99,8 @@ NAV = [
     ('About', 'about.html', [('About iNeeds', 'about.html', ''), ('Our Legacy &amp; Journey', 'about.html#legacy', ''),
                              ('Why iNeeds?', 'why-ineeds.html', ''), ('Certifications &amp; Training', 'why-ineeds.html#training', ''),
                              ('Customer Testimonials', 'why-ineeds.html#reviews', '')]),
-    ('Products', 'products.html', [('Eyeglasses (RX)', 'products.html#rx', ''), ('Sunglasses', 'products.html#sunglasses', ''),
-                                   ('Prescription Sunglasses', 'products.html#rx-sun', ''), ('Transition Lenses', 'products.html#transition', ''),
+    ('Products', 'products.html', [('Rx Glasses', 'products.html#rx', 'Power glasses'), ('Rx Sunglasses', 'products.html#rx-sun', 'Sunglasses with power'),
+                                   ('Sunglasses', 'products.html#sunglasses', 'Without power'), ('Transition Glasses', 'products.html#transition', 'Clear in, dark out'),
                                    ('Contact Lenses', 'products.html#contact', ''), ('Smart Glasses', 'products.html#smart', ''),
                                    ('Premium Lens Brands', 'products.html#lens-brands', ''), ('Myopia Control Lenses', 'myopia-control.html', 'For children')]),
     ('Locations', 'locations.html', 'STORES'),
@@ -170,7 +170,7 @@ def footer(R, store=None):
       <div><div class="flogo"><img src="{R}assets/logo.png" alt="iNeeds Opticals"></div><p style="margin-top:1.3rem;max-width:34ch">A group of professional scientific opticians committed to excellence in eye care — trusted since 1994.</p>
         <div class="fsoc"><a class="s-ig" href="{IG}" target="_blank" rel="noopener" aria-label="iNeeds on Instagram">{I["ig"]}</a><a class="s-wa" href="https://wa.me/{wa}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{I["wa"]}</a></div></div>
       <div><h5>Explore</h5><ul><li><a href="{R}about.html">About iNeeds</a></li><li><a href="{R}about.html#legacy">Our Legacy</a></li><li><a href="{R}why-ineeds.html">Why iNeeds?</a></li><li><a href="{R}doctors.html">Doctors</a></li><li><a href="{R}corporate.html">Corporate Services</a></li><li><a href="{R}gallery.html">Gallery &amp; CSR</a></li></ul></div>
-      <div><h5>Products</h5><ul><li><a href="{R}products.html#rx">Eyeglasses</a></li><li><a href="{R}products.html#sunglasses">Sunglasses</a></li><li><a href="{R}products.html#transition">Transition Lenses</a></li><li><a href="{R}products.html#contact">Contact Lenses</a></li><li><a href="{R}myopia-control.html">Myopia Control</a></li><li><a href="{R}products.html#lens-brands">Lens Brands</a></li></ul></div>
+      <div><h5>Products</h5><ul><li><a href="{R}products.html#rx">Rx Glasses</a></li><li><a href="{R}products.html#rx-sun">Rx Sunglasses</a></li><li><a href="{R}products.html#sunglasses">Sunglasses</a></li><li><a href="{R}products.html#transition">Transition Glasses</a></li><li><a href="{R}products.html#contact">Contact Lenses</a></li><li><a href="{R}myopia-control.html">Myopia Control</a></li><li><a href="{R}products.html#lens-brands">Lens Brands</a></li></ul></div>
       <div><h5>Our Stores</h5><div class="fstores">{stores}</div><p style="margin-top:.9rem"><a href="{R}locations.html" style="color:#fff">All locations →</a></p></div>
       <div><h5>Get in Touch</h5><ul><li><a href="tel:{tel}">{teltxt}</a></li><li><a href="{amap}" target="_blank" rel="noopener">{addr}</a></li><li><a href="{IG}" target="_blank" rel="noopener">Instagram: @chaithanya_ineeds</a></li><li><a href="{R}contact.html">Contact &amp; enquiries →</a></li></ul></div>
     </div>
@@ -267,7 +267,7 @@ def book_form(R, store=None, title='Book an Appointment', h='Your clearest view 
     <label>Phone<input name="phone" data-label="Phone" type="tel" required autocomplete="tel" placeholder="Mobile number" inputmode="tel"></label>
     <label>Preferred date<input name="date" data-label="Preferred date" type="date"></label>
     <label>Store<select name="store" data-label="Store"></select></label>
-    <label>I'm interested in<select name="service" data-label="Interested in"><option>Eye test</option><option>Eyeglasses</option><option>Sunglasses</option><option>Contact lenses</option><option>Myopia control lenses</option><option>Kids eyewear</option></select></label>
+    <label>I'm interested in<select name="service" data-label="Interested in"><option>Eye test</option><option>Rx glasses (power glasses)</option><option>Rx sunglasses</option><option>Sunglasses</option><option>Transition glasses</option><option>Contact lenses</option><option>Myopia control lenses</option><option>Kids eyewear</option></select></label>
     <div class="full"><button class="btn" type="submit">Send on WhatsApp {I["arrow"]}</button></div>
     <small class="waNote"></small>
   </form></div></div></section>'''
@@ -291,6 +291,17 @@ def lens_logos(R):
 def dealer_ads(R):
     A = [('ad-rayban', 'Ray-Ban prescription lenses at iNeeds'), ('ad-oakley', 'Oakley authentic prescription at iNeeds'), ('ad-crizal', 'Essilor Crizal Rock lenses at iNeeds'), ('ad-zeiss', 'ZEISS DuraVision Gold lenses at iNeeds')]
     return '<div class="ads">' + ''.join(f'<figure data-reveal><img src="{R}assets/img/{f}.jpg" alt="{a}" loading="lazy"></figure>' for f, a in A) + '</div>'
+
+def glasses_guide(R, sec_cls='sec soft'):
+    rows = [('c-sun', 'Sunglasses', 'Regular sunglasses', 'No power', 'Always dark', 'People who see clearly without glasses — for sun, style and UV protection.'),
+            ('c-rx', 'Rx Sunglasses', 'Prescription sunglasses', 'Yes — your power', 'Always dark', 'People who wear power glasses and want clear vision in the sun — driving, travel, outdoors.'),
+            ('c-trans', 'Transition Glasses', 'Photochromic lenses', 'With or without power', 'Clear indoors, dark outdoors', 'One pair for the whole day — no need to switch between glasses and sunglasses.')]
+    cards = ''.join(f'''<div class="gcard" data-reveal>{ic(i)}<small>{sub}</small><h3>{t}</h3>
+      <dl><dt>Power</dt><dd>{pw}</dd><dt>Tint</dt><dd>{tn}</dd></dl><p>{best}</p></div>''' for i, t, sub, pw, tn, best in rows)
+    return f'''<section class="{sec_cls}" id="which-glasses"><div class="wrap">{head("Which glasses do I need?", "Sunglasses, Rx sunglasses or <em>transition glasses?</em>", "", True)}
+  <div class="rxnote" data-reveal><b>Rx</b><p><strong>What does “Rx” mean?</strong> Rx means <em>prescription</em> — the power of your eyes, measured in an eye test and prescribed by an eye doctor (ophthalmologist) or an optometrist. Rx glasses are simply <strong>power glasses</strong>. Regular sunglasses usually have <strong>no power</strong>; Rx sunglasses have your power built in.</p></div>
+  <div class="gguide">{cards}</div>
+  <p class="center" style="margin-top:1.8rem" data-reveal>{btn(R + "contact.html#book", "Book an eye test to check your power")}</p></div></section>'''
 
 # ================================================================ HOME
 def sections_from_old():
@@ -335,11 +346,12 @@ def home():
   </div>
   <span class="swoosh" aria-hidden="true"></span>
 </section>'''
-    cats = [('c-rx', 'RX Glasses', 'Prescription eyewear', 'products.html#rx'), ('c-sun', 'Sunglasses', 'UV protection', 'products.html#sunglasses'),
-            ('c-trans', 'Transition Lenses', 'Clear indoors, dark outside', 'products.html#transition'), ('c-myopia', 'Myopia Control Lenses', 'For growing eyes', 'myopia-control.html'),
-            ('c-contact', 'Contact Lenses', 'Prescription &amp; cosmetic', 'products.html#contact'), ('c-brands', 'Premium Lens Brands', 'ZEISS · Essilor · HOYA', 'products.html#lens-brands')]
+    cats = [('c-rx', 'Rx Glasses', 'Power glasses', 'products.html#rx'), ('c-sun', 'Rx Sunglasses', 'Sunglasses with your power', 'products.html#rx-sun'),
+            ('c-sun', 'Sunglasses', 'Without power · UV protection', 'products.html#sunglasses'), ('c-trans', 'Transition Glasses', 'Clear indoors, sunglasses outdoors', 'products.html#transition'),
+            ('c-myopia', 'Myopia Control Lenses', 'For growing eyes', 'myopia-control.html'), ('c-contact', 'Contact Lenses', 'Prescription &amp; cosmetic', 'products.html#contact'),
+            ('c-smart', 'Smart Glasses', 'Ray-Ban | Meta', 'products.html#smart'), ('c-brands', 'Premium Lens Brands', 'ZEISS · Essilor · HOYA', 'products.html#lens-brands')]
     catrow = '<section class="cats cats-home"><div class="wrap"><div class="row">' + ''.join(
-        f'<a class="cat" href="{h}">{ic(i)}<b>{t}</b><small>{s}</small></a>' for i, t, s, h in cats) + '</div></div></section>'
+        f'<a class="cat" href="{h}">{ic(i)}<span class="tx"><b>{t}</b><small>{s}</small></span></a>' for i, t, s, h in cats) + '</div></div></section>'
 
     loc = f'''<section class="sec" id="stores"><div class="wrap loc-home">
   <div class="mapart" data-reveal><img src="assets/img/map-coastal.png" alt="Map of iNeeds stores in coastal Karnataka" loading="lazy"><div class="cap"><b>13</b>stores · 7 cities</div></div>
@@ -405,7 +417,7 @@ def home():
     brands = old['BRANDS'] + f'<section class="sec" style="padding-top:0"><div class="wrap">{head("Authorised Dealer For", "Go for <em>originals</em> at iNeeds.", "Don’t fall for imitation. Every frame and lens we sell comes from the brand or its authorised distributor.")}{dealer_ads(R)}</div></section>'
     faq = old['FAQ']
     journey = old['EYE TEST JOURNEY'].replace('href="#stores"', 'href="locations.html"')
-    body = '\n'.join([hero, catrow, loc, about, whyhtml, shop, journey, old['FOCUS LENS'], myopia, old['FRAME FINDER'], brands, doctors, training, reviews, corp, faq, book_form(R)])
+    body = '\n'.join([hero, catrow, glasses_guide(R), loc, about, whyhtml, shop, journey, old['FOCUS LENS'], myopia, old['FRAME FINDER'], brands, doctors, training, reviews, corp, faq, book_form(R)])
     page('index.html', 'iNeeds Opticals — Multi Brand Optical Store | 13 Stores in Mangaluru &amp; Udupi',
          'iNeeds Opticals (i·needs Multi Brand Optical Store) — 30+ years of eyecare, 13 stores across Mangaluru, Surathkal, Udupi, Manipal, Kundapura and more. Comprehensive eye testing, authorised international brands, contact lenses and myopia control lenses.',
          body, 'index.html', loader=True)
@@ -503,23 +515,24 @@ def why():
 # ================================================================ PRODUCTS
 def products():
     R = ''
-    body = phero(R, ['Products &amp; Lens Solutions'], 'Frames, lenses &amp; sunglasses — <em>only originals.</em>', 'Eyeglasses, prescription and regular sunglasses, transition lenses, contact lenses, smart glasses and myopia control lenses — from the world’s leading brands.',
+    body = phero(R, ['Products &amp; Lens Solutions'], 'Frames, lenses &amp; sunglasses — <em>only originals.</em>', 'Rx (power) glasses, Rx sunglasses, regular sunglasses, transition glasses, contact lenses, smart glasses and myopia control lenses — from the world’s leading brands.',
                  '<img src="https://images.unsplash.com/photo-1590526599411-42bcd63d50fe?auto=format&fit=crop&w=1200&q=78" alt="Eyeglasses on a table">', btn('#rx', 'Explore products') + btn('locations.html', 'Try in store', True))
-    tabs = [('rx', 'Eyeglasses'), ('rx-sun', 'Prescription Sunglasses'), ('sunglasses', 'Sunglasses'), ('transition', 'Transition Lenses'), ('contact', 'Contact Lenses'), ('smart', 'Smart Glasses'), ('myopia', 'Myopia Control'), ('lens-brands', 'Lens Brands'), ('frame-brands', 'Frame Brands')]
+    tabs = [('which-glasses', 'Which glasses?'), ('rx', 'Rx Glasses'), ('rx-sun', 'Rx Sunglasses'), ('sunglasses', 'Sunglasses'), ('transition', 'Transition Glasses'), ('contact', 'Contact Lenses'), ('smart', 'Smart Glasses'), ('myopia', 'Myopia Control'), ('lens-brands', 'Lens Brands'), ('frame-brands', 'Frame Brands')]
     body += '<div class="pnav"><div class="wrap">' + ''.join(f'<a href="#{a}">{b}</a>' for a, b in tabs) + '</div></div>'
+    body += glasses_guide(R, 'sec prod')
     def prod(id_, num, eyebrow, h, p, ticks, media, rev=False, cls=''):
         t = '<ul class="list-ticks">' + ''.join(f'<li>{x}</li>' for x in ticks) + '</ul>' if ticks else ''
         return f'<section class="sec prod {cls}" id="{id_}"><div class="wrap split{" rev" if rev else ""}"><div><span class="num">{num}</span><br><span class="eyebrow">{eyebrow}</span><h2 class="h2" data-split>{h}</h2><p class="lead" data-reveal>{p}</p><div data-reveal>{t}</div></div><div data-reveal>{media}</div></div></section>'
     U = lambda i, w=1000: f'https://images.unsplash.com/{i}?auto=format&fit=crop&w={w}&q=78'
-    body += prod('rx', '01', 'Prescription Glasses (RX)', 'Eyeglasses made <em>for your eyes.</em>', '2,000+ frame designs and lenses made to your exact prescription — single vision, bifocal and progressive, with anti-glare, blue-light and scratch-resistant coatings.',
-                 ['Single vision, bifocal &amp; progressive lenses', 'Thin &amp; light high-index lenses', 'Blue-light and anti-reflective coatings', 'Kids’ frames that last'], f'<div class="media-r"><img src="{U("photo-1610013598025-8e6562cefc4e")}" alt="Woman wearing prescription glasses" loading="lazy" data-parallax></div>')
-    body += prod('rx-sun', '02', 'Prescription Sunglasses', 'See clearly <em>in the sun.</em>', 'Your prescription in a pair of authentic sunglasses — Ray-Ban, Oakley, Carrera, Maui Jim, Vogue and more, available in prescription.',
-                 ['Ray-Ban &amp; Oakley authentic prescription', 'Polarised and tinted options', '100% UV protection'], f'<div class="media-r contain" style="background:#fff"><img src="assets/img/ad-oakley.jpg" alt="Oakley authentic prescription" loading="lazy"></div>', True, 'soft')
-    body += prod('sunglasses', '03', 'Sunglasses', 'Style with <em>real UV protection.</em>', 'Original sunglasses from international brands — tested UV protection, perfect fit and brand warranty.',
-                 ['Ray-Ban, Oakley, Carrera, Police, Maui Jim', 'Polarised options for driving', 'Brand warranty on every pair'], f'<div class="media-r"><img src="{U("photo-1783697459692-2e0c1a28d5d8")}" alt="Woman wearing sunglasses" loading="lazy" data-parallax></div>')
-    body += f'''<section class="sec prod soft" id="transition"><div class="wrap split rev"><div><span class="num">04</span><br><span class="eyebrow">Transition Lenses</span><h2 class="h2" data-split>Clear indoors, <em>dark in sunlight.</em></h2>
-  <p class="lead" data-reveal>Photochromic lenses adjust automatically — clear inside, darkening outdoors as UV light increases. One pair of glasses for the whole day.</p>
-  <ul class="list-ticks" data-reveal><li>Automatic light adaptation</li><li>Blocks 100% UVA &amp; UVB</li><li>Available with most prescriptions</li></ul></div>
+    body += prod('rx', '01', 'Rx Glasses · Power glasses', 'Glasses made to <em>your power.</em>', 'Rx means prescription. Your power is measured in an eye test and prescribed by an eye doctor (ophthalmologist) or optometrist — then we make lenses to that exact power, in any of our 2,000+ frame designs.',
+                 ['Eye test by trained optometrists', 'Single vision, bifocal &amp; progressive lenses', 'Thin &amp; light high-index lenses', 'Blue-light and anti-reflective coatings', 'Kids’ frames that last'], f'<div class="media-r"><img src="{U("photo-1610013598025-8e6562cefc4e")}" alt="Woman wearing prescription glasses" loading="lazy" data-parallax></div>')
+    body += prod('rx-sun', '02', 'Rx Sunglasses · Prescription sunglasses', 'Sunglasses <em>with your power.</em>', 'Regular sunglasses usually have no power — so if you wear power glasses, the world looks blurred through them. Rx sunglasses have your prescription built into dark, UV-protective lenses, so you see clearly in the sun.',
+                 ['Your exact power in tinted or polarised lenses', 'Ray-Ban &amp; Oakley authentic prescription', 'Ideal for driving, travel and outdoors', '100% UV protection'], f'<div class="media-r contain" style="background:#fff"><img src="assets/img/ad-oakley.jpg" alt="Oakley authentic prescription" loading="lazy"></div>', True, 'soft')
+    body += prod('sunglasses', '03', 'Sunglasses · Without power', 'Style with <em>real UV protection.</em>', 'Regular sunglasses have no power (plain dark lenses) — for people who see clearly without glasses. Original sunglasses from international brands, with tested UV protection, perfect fit and brand warranty.',
+                 ['No power — plain UV-protective lenses', 'Ray-Ban, Oakley, Carrera, Police, Maui Jim', 'Polarised options for driving', 'Brand warranty on every pair'], f'<div class="media-r"><img src="{U("photo-1783697459692-2e0c1a28d5d8")}" alt="Woman wearing sunglasses" loading="lazy" data-parallax></div>')
+    body += f'''<section class="sec prod soft" id="transition"><div class="wrap split rev"><div><span class="num">04</span><br><span class="eyebrow">Transition Glasses</span><h2 class="h2" data-split>Clear indoors, <em>sunglasses outdoors.</em></h2>
+  <p class="lead" data-reveal>Transition (photochromic) lenses are clear when you are inside. Step out into the sun and they darken on their own, becoming like sunglasses — then turn clear again when you come back in. One pair of glasses for the whole day.</p>
+  <ul class="list-ticks" data-reveal><li>Clear indoors, dark in sunlight — automatically</li><li>Available with your power (Rx) or without power</li><li>Blocks 100% UVA &amp; UVB</li><li>No need to carry a second pair</li></ul></div>
   <div data-reveal><div class="tdemo"><img src="{U("photo-1486670082170-b54a98edda89", 1200)}" alt="Indoors with clear lenses"><div class="dark"><img src="{U("photo-1486670082170-b54a98edda89", 1200)}" alt=""></div><span class="handle"></span><span class="lab l">Indoors · clear</span><span class="lab r">Outdoors · dark</span></div><p style="font-size:.8rem;color:var(--mute);margin-top:.6rem">Drag across the photo to see the effect.</p></div></div></section>'''
     body += f'''<section class="sec prod" id="contact"><div class="wrap">{head("05 · Contact Lenses", "Prescription &amp; <em>cosmetic.</em>", "Daily, monthly and coloured contact lenses from CooperVision, Alcon and other trusted makers — with fitting and guidance for first-time wearers.")}
   <div class="cards c2"><figure class="media-r" data-reveal><img src="assets/img/contact-lens.jpg" alt="Putting in a contact lens" loading="lazy"></figure><figure class="media-r" data-reveal><img src="assets/img/lens-colours.jpg" alt="Coloured contact lens shades" loading="lazy"></figure></div></div></section>'''
@@ -530,7 +543,7 @@ def products():
     body += f'<section class="sec prod soft" id="lens-brands"><div class="wrap">{head("08 · Premium &amp; Certified Lens Brands", "Lenses from the names <em>opticians trust.</em>", "Essilor Experts and ZEISS Vision Partner — plus HOYA, Nova, Kodak, CooperVision and Alcon.")}{lens_logos(R)}<div style="margin-top:2.4rem">{dealer_ads(R)}</div></div></section>'
     body += f'<section class="sec prod" id="frame-brands"><div class="wrap">{head("09 · Frame &amp; Sunglass Brands", "26 international brands, <em>under one roof.</em>")}<div class="brandgrid">' + ''.join(f'<span data-reveal>{b}</span>' for b in BRANDS_FRAMES) + '</div></div></section>'
     body += band(R, 'Try them on in store.', 'Our opticians will help you find the right frame and lens for your eyes and lifestyle.', btn('locations.html', 'Find a store') + btn('contact.html#book', 'Book an eye test', True))
-    page('products.html', 'Products &amp; Lens Solutions — Eyeglasses, Sunglasses, Contact &amp; Transition Lenses | iNeeds Opticals', 'Prescription glasses, prescription sunglasses, sunglasses, transition lenses, contact lenses, smart glasses and myopia control lenses from authorised brands at iNeeds Opticals.', body, 'products.html')
+    page('products.html', 'Products — Rx Glasses, Rx Sunglasses, Sunglasses, Transition Glasses &amp; Contact Lenses | iNeeds Opticals', 'Rx (power) glasses, Rx sunglasses (prescription sunglasses), sunglasses, transition glasses, contact lenses, smart glasses and myopia control lenses from authorised brands at iNeeds Opticals.', body, 'products.html')
 
 # ================================================================ MYOPIA
 def myopia():
@@ -701,7 +714,7 @@ def branch(s):
                  extra='<div class="facts">' + ''.join(f'<span>{f}</span>' for f in facts) + '</div>')
     body = body.replace('class="phero"', 'class="phero bhero"')
     services = [('c-eye', 'Eye testing', 'Comprehensive eye tests by trained optometrists.'), ('c-rx', 'Eyeglasses', 'Frames and prescription lenses for every age.'),
-                ('c-sun', 'Sunglasses', 'Original sunglasses, including prescription.'), ('c-contact', 'Contact lenses', 'Prescription and coloured lenses.'),
+                ('c-sun', 'Rx Sunglasses &amp; sunglasses', 'Sunglasses with your power, or without power.'), ('c-trans', 'Transition glasses', 'Clear indoors, dark in the sun.'), ('c-contact', 'Contact lenses', 'Prescription and coloured lenses.'),
                 ('c-myopia', 'Myopia control', 'Lenses that help slow myopia in children.'), ('c-heart', 'After-sales care', 'Adjustments, repairs and guidance.')]
     if s['clinic']: services.insert(1, ('c-hosp', 'Eye clinic', 'Consultations with Dr Ajay A. Kudva, consultant eye specialist.'))
     team = (f'<figure class="media-r" style="aspect-ratio:16/10" data-reveal><img src="{R}assets/img/store-team.jpg" alt="The iNeeds {s["name"]} team" loading="lazy"></figure>' if s['slug'] == 'surathkal'

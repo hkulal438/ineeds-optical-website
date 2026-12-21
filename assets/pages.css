@@ -458,3 +458,31 @@ footer .fstores{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1rem}
   .hctas .btn{width:100%;justify-content:center;padding:1rem 1.2rem;font-size:.92rem}
   .hglass .swoosh{width:60vw;height:40vw;right:-25vw;bottom:-28vw}
 }
+
+/* ---------- Which glasses guide ---------- */
+.cats .row{grid-template-columns:repeat(4,1fr)}
+.cat{flex-direction:row;text-align:left;padding:1.1rem 1.2rem;gap:1rem}
+.cat .ic{flex:none}
+.cat>b{display:block}
+.cat small{margin-top:0}
+.cat .tx{display:grid;gap:.15rem}
+@media (max-width:980px){.cats .row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.cat{flex-direction:column;text-align:center;padding:1rem .6rem}}
+.rxnote{display:flex;gap:1.4rem;align-items:center;max-width:900px;margin:0 auto 2rem;background:#fff;border-radius:22px;padding:1.4rem 1.6rem;box-shadow:0 0 0 1px var(--line)}
+.rxnote b{flex:none;width:68px;height:68px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.7rem;font-style:normal}
+.rxnote p{font-size:.95rem;color:var(--ink-2)}
+.rxnote strong{font-weight:600;color:var(--ink)}
+.gguide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gcard{background:#fff;border-radius:24px;padding:1.8rem;box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.gcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25),0 0 0 1px rgba(227,6,19,.3)}
+.gcard .ic{width:54px;height:54px;border-radius:16px;background:#fff1f1;display:grid;place-items:center;margin-bottom:1rem}
+.gcard .ic svg{width:28px;height:28px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gcard small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gcard h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:.2rem 0 1rem}
+.gcard dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:1rem;font-size:.9rem}
+.gcard dt{color:var(--mute)}
+.gcard dd{font-weight:500}
+.gcard p{font-size:.9rem;color:var(--ink-2)}
+.gcard:nth-child(2){box-shadow:0 0 0 2px var(--red)}
+.gcard:nth-child(2) .ic{background:var(--red)}.gcard:nth-child(2) .ic svg{stroke:#fff}
+@media (max-width:900px){.gguide{grid-template-columns:1fr}.rxnote{flex-direction:column;text-align:center}}
