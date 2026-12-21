@@ -329,16 +329,22 @@ def home():
     hs = ''.join(f'<a class="hs" href="{h}" aria-label="{n}" style="left:{x}%;top:{y}%;width:{w}%;height:{hh}%"></a>' for h, n, x, y, w, hh in spots)
     hero = f'''<section class="himg" id="hero">
   <h1 class="sr">iNeeds Opticals — 30+ years of eyecare across coastal Karnataka</h1>
-  <div class="himg-in">
-    <img src="assets/img/hero-home.webp" width="1600" height="902" alt="iNeeds Multi Brand Optical Store — 4,00,000+ customers, 2,000+ designs, 15+ awards, 30+ years. Stores in Mangaluru, Padubidri, Surathkal, Manipal, Udupi, Kundapura, Hebri, Karkala and Kalasa. Premium lenses, expert care, trusted since 1994." fetchpriority="high">
+  <div class="himg-in"><div class="himg-art">
+    <img src="assets/img/hero-home.webp" srcset="assets/img/hero-home.webp 1600w, assets/img/hero-home@2x.webp 3200w" sizes="100vw" width="1600" height="902" alt="iNeeds Multi Brand Optical Store — 4,00,000+ customers, 2,000+ designs, 15+ awards, 30+ years. Stores in Mangaluru, Padubidri, Surathkal, Manipal, Udupi, Kundapura, Hebri, Karkala and Kalasa. Premium lenses, expert care, trusted since 1994." fetchpriority="high">
     {hs}
     <span class="hn" style="left:25.45%;top:47.4%;--w:8.7cqw" data-to="400000" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:54.4%;--w:6.1cqw" data-to="2000" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:62.2%;--w:3.3cqw" data-to="15" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:68.1%;--w:3.3cqw" data-to="15" aria-hidden="true"><b>0</b><i>+</i></span>
     <span class="hn" style="left:25.45%;top:73.7%;--w:1.05cqw" data-to="1" aria-hidden="true"><b>0</b></span>
-    <button class="hs hs-btn" data-near type="button" aria-label="Find a Store Near You" style="left:25.3%;top:90.4%;width:25.5%;height:6.2%"></button>
-    <a class="hs hs-btn" href="locations.html" aria-label="View All Locations" style="left:52.9%;top:90.4%;width:21.5%;height:6.2%"></a>
+  </div>
+    <div class="hbar">
+      <p class="htag"><span>Premium Lenses</span><span>Expert Care</span><span>Trusted Since 1994</span></p>
+      <div class="hbtns">
+        <button class="hb hb-red" data-near type="button">{I["pin"]}<span>Find a Store Near You</span>{I["arrow"]}</button>
+        <a class="hb hb-line" href="locations.html">{I["c-store"]}<span>View All Locations</span></a>
+      </div>
+    </div>
   </div>
   <p id="nearOut" class="center" aria-live="polite"></p>
 </section>'''
@@ -346,8 +352,8 @@ def home():
             ('c-sun', 'Sunglasses', 'Without power · UV protection', 'products.html#sunglasses'), ('c-trans', 'Transition Glasses', 'Clear indoors, sunglasses outdoors', 'products.html#transition'),
             ('c-myopia', 'Myopia Control Lenses', 'For growing eyes', 'myopia-control.html'), ('c-contact', 'Contact Lenses', 'Prescription &amp; cosmetic', 'products.html#contact'),
             ('c-smart', 'Smart Glasses', 'Ray-Ban | Meta', 'products.html#smart'), ('c-brands', 'Premium Lens Brands', 'ZEISS · Essilor · HOYA', 'products.html#lens-brands')]
-    catrow = '<section class="cats cats-home"><div class="wrap"><div class="row">' + ''.join(
-        f'<a class="cat" href="{h}">{ic(i)}<span class="tx"><b>{t}</b><small>{s}</small></span></a>' for i, t, s, h in cats) + '</div></div></section>'
+    catrow = '<section class="cats cats-home"><div class="wrap"><div class="cats-head"><span class="eyebrow">Shop by category</span><h2 class="h2" data-split>Eyewear for <em>every need.</em></h2><p class="lead">From power glasses to sunglasses with your prescription — find the right pair, from the world’s leading brands.</p></div><div class="row">' + ''.join(
+        f'<a class="cat" href="{h}" data-reveal>{ic(i)}<span class="tx"><b>{t}</b><small>{s}</small></span><span class="go">{I["arrow"]}</span></a>' for i, t, s, h in cats) + '</div></div></section>'
 
     loc = f'''<section class="sec" id="stores"><div class="wrap loc-home">
   <div class="mapart" data-reveal><img src="assets/img/map-coastal.png" alt="Map of iNeeds stores in coastal Karnataka" loading="lazy"><div class="cap"><b>13</b>stores · 7 cities</div></div>
