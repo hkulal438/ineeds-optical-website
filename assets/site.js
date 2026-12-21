@@ -38,6 +38,8 @@
     window.lenis = lenis;
   }
   const hdr = $('#hdr');
+  const setHH = () => { const t = $('.topbar'), h = $('#hdr'); const hh = (t ? t.offsetHeight : 0) + (h ? h.offsetHeight : 0); if (hh) document.documentElement.style.setProperty('--hh', hh + 'px'); };
+  setHH(); addEventListener('resize', setHH); addEventListener('load', setHH);
   const goTo = (el, instant) => {
     if (typeof el === 'string') el = document.getElementById(el.slice(1));
     if (!el) return;
