@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """
 iNeeds Opticals — static site generator.
@@ -233,7 +234,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <meta name="theme-color" content="#E30613">
 <link rel="icon" href="{R}assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
 {lf_css}<link rel="stylesheet" href="{R}assets/site.css?v={V('assets/site.css')}"><link rel="stylesheet" href="{R}assets/pages.css?v={V('assets/pages.css')}">
 <script>(function(d){{d.classList.add('js');try{{var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,r=document.referrer,inside=r&&new URL(r).origin===location.origin;if(inside&&t!=='reload')d.classList.add('nocurtain')}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -268,6 +269,33 @@ def phero(R, crumbs, title, lead, media='', ctas='', cls='', extra=''):
   <p class="lead">{lead}</p>
   {f'<div class="ctas">{ctas}</div>' if ctas else ''}{extra}
 </div>{m}</div></section>'''
+
+PH2 = {
+    'About iNeeds': ('assets/img/store-team.jpg', 'The iNeeds store team welcoming customers', '62% center'),
+    'Why iNeeds?': ('assets/img/train-lab2.jpg', 'iNeeds team visiting a lens laboratory', '70% center'),
+    'Products &amp; Lens Solutions': ('assets/img/hero-woman.jpg', 'Woman wearing glasses', '58% 30%'),
+    'Our Locations': ('assets/img/store-building.jpg', 'iNeeds Opticals store building', '60% center'),
+    'Gallery': ('assets/img/staff-visit.jpg', 'iNeeds team on a training visit', '55% center'),
+    'Contact Us': ('assets/img/store-surathkal.jpg', 'iNeeds Opticals Surathkal store', '55% center'),
+    'Corporate &amp; Institutional Services': ('assets/img/staff-essilor.jpg', 'iNeeds team at EssilorLuxottica', '55% center'),
+}
+
+def phero2(R, crumbs, title, lead, media='', ctas='', cls='', extra='', art=''):
+    tag = re.sub(r'<[^>]+>', '', crumbs[-1])
+    img, alt, pos = PH2.get(tag, ('', '', '65% center'))
+    if not img and media:
+        m = re.search(r'src="([^"]+)"', media); a = re.search(r'alt="([^"]*)"', media)
+        img, alt = (m.group(1) if m else ''), (a.group(1) if a else '')
+        if img and not img.startswith('http'): img = R + img
+    elif img:
+        img = R + img
+    right = art or (f'<div class="ph2-img"><img src="{img}" alt="{alt}" style="object-position:{pos}" fetchpriority="high"></div>' if img else '')
+    return f'''<section class="ph2{" ph2-art-on" if art else ""}">{right}<div class="wrap"><div class="ph2-tx">
+  <span class="ph2-tag">{tag}</span>
+  <h1>{title}</h1>
+  <p class="ph2-lead">{lead}</p>
+  {f'<div class="ctas">{ctas}</div>' if ctas else ''}{extra}
+</div></div></section>'''
 
 def head(eyebrow, h2, lead='', center=False):
     if center:
@@ -465,7 +493,7 @@ def home():
 # ================================================================ ABOUT + LEGACY
 def about():
     R = ''
-    body = phero(R, ['About iNeeds'], 'Thirty years of helping coastal Karnataka <em>see better.</em>',
+    body = phero2(R, ['About iNeeds'], 'Thirty years of helping coastal Karnataka <em>see better.</em>',
                  'iNeeds is a family-run group of professional scientific opticians. Since 1994 we have paired careful eye testing with authorised international and domestic brands — and the right guidance for every customer.',
                  '<img src="assets/img/store-team.jpg" alt="The iNeeds Surathkal team welcoming customers">',
                  btn('#legacy', 'Our journey') + btn('locations.html', 'Visit a store', True),
@@ -513,7 +541,7 @@ def about():
 # ================================================================ WHY
 def why():
     R = ''
-    body = phero(R, ['Why iNeeds?'], 'Your eyes deserve <em>professional care.</em>', 'Not just a pair of spectacles. Here is what makes iNeeds the trusted choice for 4,00,000+ customers across coastal Karnataka.',
+    body = phero2(R, ['Why iNeeds?'], 'Your eyes deserve <em>professional care.</em>', 'Not just a pair of spectacles. Here is what makes iNeeds the trusted choice for 4,00,000+ customers across coastal Karnataka.',
                  '<img src="assets/img/staff-visit.jpg" alt="iNeeds team at a training visit">', btn('#training', 'Training &amp; certifications') + btn('locations.html', 'Find a store', True))
     rs = [('c-shield', 'Genuine, authorised products', 'We are authorised dealers for Ray-Ban, Oakley, Essilor and ZEISS. Every product comes with the brand’s warranty.'),
           ('c-eye', 'Comprehensive eye testing', 'Accurate refraction and eye-health checks by trained optometrists, using modern diagnostic equipment.'),
@@ -555,7 +583,7 @@ def why():
 # ================================================================ PRODUCTS
 def products():
     R = ''
-    body = phero(R, ['Products &amp; Lens Solutions'], 'Frames, lenses &amp; sunglasses — <em>only originals.</em>', 'Rx (power) glasses, Rx sunglasses, regular sunglasses, transition glasses, contact lenses, smart glasses and myopia control lenses — from the world’s leading brands.',
+    body = phero2(R, ['Products &amp; Lens Solutions'], 'Frames, lenses &amp; sunglasses — <em>only originals.</em>', 'Rx (power) glasses, Rx sunglasses, regular sunglasses, transition glasses, contact lenses, smart glasses and myopia control lenses — from the world’s leading brands.',
                  '<img src="https://images.unsplash.com/photo-1590526599411-42bcd63d50fe?auto=format&fit=crop&w=1200&q=78" alt="Eyeglasses on a table">', btn('#rx', 'Explore products') + btn('locations.html', 'Try in store', True))
     tabs = [('which-glasses', 'Which glasses?'), ('rx', 'Rx Glasses'), ('rx-sun', 'Rx Sunglasses'), ('sunglasses', 'Sunglasses'), ('transition', 'Transition Glasses'), ('contact', 'Contact Lenses'), ('smart', 'Smart Glasses'), ('myopia', 'Myopia Control'), ('lens-brands', 'Lens Brands'), ('frame-brands', 'Frame Brands')]
     body += '<div class="pnav"><div class="wrap">' + ''.join(f'<a href="#{a}">{b}</a>' for a, b in tabs) + '</div></div>'
@@ -588,7 +616,7 @@ def products():
 # ================================================================ MYOPIA
 def myopia():
     R = ''
-    body = phero(R, ['Products', 'Myopia Control Lenses'], 'Myopia control lenses <em>for growing eyes.</em>', 'Short-sightedness (myopia) in children often increases year after year. Myopia control lenses are specially designed spectacle lenses that can help slow that progression.',
+    body = phero2(R, ['Products', 'Myopia Control Lenses'], 'Myopia control lenses <em>for growing eyes.</em>', 'Short-sightedness (myopia) in children often increases year after year. Myopia control lenses are specially designed spectacle lenses that can help slow that progression.',
                  '<img src="https://images.unsplash.com/photo-1742321694002-77d33db25f68?auto=format&fit=crop&w=1200&q=78" alt="Smiling child wearing glasses">', btn('contact.html#book', 'Book a child eye test') + btn('#how', 'How it works', True))
     body += f'''<section class="sec"><div class="wrap split">
   <div><span class="eyebrow">What is myopia?</span><h2 class="h2" data-split>Clear up close, <em>blurry far away.</em></h2>
@@ -629,7 +657,7 @@ def store_card(R, s):
 
 def locations():
     R = ''
-    body = phero(R, ['Our Locations'], '13 stores across <em>coastal Karnataka.</em>', 'Find your nearest iNeeds store — with address, phone, timings, Google Maps directions and a link to each store’s own page.',
+    body = phero2(R, ['Our Locations'], '13 stores across <em>coastal Karnataka.</em>', 'Find your nearest iNeeds store — with address, phone, timings, Google Maps directions and a link to each store’s own page.',
                  '<img src="assets/img/map-coastal.png" alt="Map of iNeeds store locations">', f'<button class="btn" data-near type="button">Find my nearest store {I["locate"]}</button>' + btn('#list', 'Browse all stores', True), 'contain')
     tabs = '<button class="ftab on" data-reg="all">All</button>' + ''.join(f'<button class="ftab" data-reg="{r}">{r}</button>' for r in REGIONS)
     body += f'''<section class="sec" id="list" style="padding-top:clamp(50px,6vw,80px)"><div class="wrap">
@@ -646,23 +674,17 @@ def doctors():
     R = ''
     dsvc = ['Eye check-up', 'Cataract surgery', 'Glaucoma check', 'Diabetic eye care', 'Children’s eye care', 'Contact lenses', 'Computer glasses']
     sopts = ''.join(f'<option value="{x["wa"]}|{x["name"]}">iNeeds {x["name"]}</option>' for x in STORES)
-    body = f"""<section class="dh"><div class="wrap">
-  <div class="dh-top">
-    <div class="dh-left">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Doctors &amp; Optometrists</span></nav>
-      <h1>Expert <span class="ul">eye care</span><br>from <span class="ul">qualified</span><br><span class="ul">professionals</span></h1>
-      <p class="dh-lead">A consultant eye specialist at the iNeeds Clinic, Surathkal, and trained optometrists across our stores, so every eye test and every pair of glasses is done right.</p>
-      <ul class="dh-ticks"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Qualified eye doctor</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Trained optometrists</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Modern eye-test equipment</li></ul>
-    </div>
-    <div class="dh-right">
-      <span class="dh-dots" aria-hidden="true"></span>
-      <span class="dh-ic i1" aria-hidden="true">+</span><span class="dh-ic i2" aria-hidden="true">+</span><span class="dh-ic i3" aria-hidden="true">●</span>
-      <figure class="dh-doc d1"><div class="dh-arch"><img src="assets/img/yogish.jpg" alt="H Yogish Nayak, Optometrist and Optician"></div>
+    doc_art = f'''<div class="ph2-art" aria-hidden="false">
+      <span class="ph2-bub b1">{I["c-eye"]}</span><span class="ph2-bub b2">{I["c-rx"]}</span><span class="ph2-ring"></span>
+      <figure class="dc dc1"><img src="assets/img/cut-yogish.webp" alt="H Yogish Nayak, Optometrist and Optician" fetchpriority="high">
         <figcaption class="dh-badge"><b>H Yogish Nayak</b><span>Optometrist &amp; Optician</span></figcaption></figure>
-      <figure class="dh-doc d2"><div class="dh-arch"><img src="assets/img/dr-ajay.jpg" alt="Dr Ajay A. Kudva, Consultant Eye Specialist"></div>
+      <figure class="dc dc2"><img src="assets/img/cut-ajay.webp" alt="Dr Ajay A. Kudva, Consultant Eye Specialist">
         <figcaption class="dh-badge"><b>Dr Ajay A. Kudva</b><span>Consultant Eye Specialist</span><em>MBBS, MS Ophthalmology</em></figcaption></figure>
-    </div>
-  </div>
+    </div>'''
+    doc_hero = phero2(R, ['Doctors &amp; Optometrists'], 'Expert eye care from <em>qualified professionals</em>',
+                      'A consultant eye specialist at the iNeeds Clinic, Surathkal, and trained optometrists across our stores, so every eye test and every pair of glasses is done right.',
+                      ctas=btn('#doctors', 'Meet our doctors'), art=doc_art)
+    body = doc_hero + f"""<section class="dh dh-bar"><div class="wrap">
   <form class="dh-find" id="dhFind" onsubmit="return false">
     <div class="dh-row">
       <label class="dh-f">{I["c-eye"]}<select id="dhSvc" aria-label="Choose a service"><option value="">Choose a service</option>{''.join(f'<option>{x}</option>' for x in dsvc)}</select></label>
@@ -709,14 +731,13 @@ def corporate():
              ('n6', 'staff-visit', 'iNeeds team on a training visit'),
              ('n7', 'brothers-expo', 'iNeeds founders at an optical expo')]
     collage = ''.join(f'<figure class="cx-t cx-{c}" style="--d:{k * 90}ms"><img src="assets/img/{f}.jpg" alt="{a}" loading="eager"></figure>' for k, (c, f, a) in enumerate(tiles))
-    body = f'''<section class="cx-hero"><div class="wrap cx-in">
+    body = phero2(R, ['Corporate &amp; Institutional Services'], 'Eye care for <em>your people.</em>', 'Eye-screening camps, staff eyewear programmes and student eye checks for schools, colleges, industries, banks, corporates and hospitals.', '', btn('#enquire', 'Send an enquiry') + btn(f'tel:{MAIN_TEL}', 'Call us', True))
+    body += f'''<section class="cx-hero cx-below"><div class="wrap cx-in">
   <div class="cx-left">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Corporate &amp; Institutional Services</span></nav>
-    <span class="eyebrow">Corporate &amp; Institutional Services</span>
-    <h1>Eye care for <em>your people.</em></h1>
-    <p class="cx-sub">Eye-screening camps, staff eyewear programmes and student eye checks for schools, colleges, industries, banks, corporates and hospitals.</p>
+    <span class="eyebrow">Our people</span>
+    <h2 class="cx-h">Our team, <em>at your premises.</em></h2>
+    <p class="cx-sub">From eye-screening camps to staff eyewear programmes, our trained team brings the same care you get in our stores.</p>
     <ul class="cx-pts"><li><b>13</b><span>Stores</span></li><li><b>30+</b><span>Years of care</span></li><li><b>On-site</b><span>Eye camps</span></li></ul>
-    <div class="ctas">{btn('#enquire', 'Send an enquiry')}{btn(f'tel:{MAIN_TEL}', 'Call us', True)}</div>
   </div>
   <div class="cx-right" aria-label="iNeeds team photos">{collage}</div>
 </div></section>
@@ -748,7 +769,7 @@ def corporate():
 # ================================================================ GALLERY
 def gallery():
     R = ''
-    body = phero(R, ['Gallery'], 'Moments from <em>the iNeeds family.</em>', 'Our stores, our people, our founders and our training — plus videos, campaigns and CSR.', '', btn('#photos', 'Photos') + btn('#videos', 'Videos', True) + btn('#csr', 'CSR &amp; campaigns', True))
+    body = phero2(R, ['Gallery'], 'Moments from <em>the iNeeds family.</em>', 'Our stores, our people, our founders and our training — plus videos, campaigns and CSR.', '', btn('#photos', 'Photos') + btn('#videos', 'Videos', True) + btn('#csr', 'CSR &amp; campaigns', True))
     G = [('stores', 'store-surathkal', 'iNeeds Surathkal store front'), ('team', 'store-team', 'Our Surathkal team'), ('founders', 'brothers-expo', 'The i·needs brothers at an international expo'),
          ('stores', 'store-building', 'Amrutha Saudha, Surathkal'), ('training', 'train-factory', 'Founders at a lens factory'), ('team', 'staff-groups', 'Our staff'),
          ('training', 'train-coopervision', 'CooperVision Centre of Innovation'), ('founders', 'brothers', 'The i·needs brothers'), ('training', 'staff-essilor', 'Staff at EssilorLuxottica'),
@@ -775,7 +796,7 @@ def gallery():
 # ================================================================ CONTACT
 def contact():
     R = ''
-    body = phero(R, ['Contact Us'], 'We’re here <em>to help.</em>', 'Call, WhatsApp or visit any of our 13 stores. For a specific store, open its page for its own phone and WhatsApp.', '', btn('#book', 'Book an appointment') + btn('locations.html', 'Store locator', True))
+    body = phero2(R, ['Contact Us'], 'We’re here <em>to help.</em>', 'Call, WhatsApp or visit any of our 13 stores. For a specific store, open its page for its own phone and WhatsApp.', '', btn('#book', 'Book an appointment') + btn('locations.html', 'Store locator', True))
     body += f'''<section class="sec"><div class="wrap"><div class="ccards">
   <a class="ccard" href="tel:{MAIN_TEL}" data-reveal><span class="ic">{I["phone"]}</span><small>Call</small><b>{MAIN_TEL_TXT}</b><span>Landline (Surathkal): 0824 2478977</span></a>
   <a class="ccard" href="https://wa.me/{MAIN_WA}" target="_blank" rel="noopener" data-reveal><span class="ic">{I["wa"]}</span><small>WhatsApp</small><b>Chat with us</b><span>Quick replies from our team</span></a>
