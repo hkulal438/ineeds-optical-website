@@ -347,27 +347,31 @@ def dealer_ads(R):
     return '<div class="ads">' + ''.join(f'<figure data-reveal><img src="{R}assets/img/{f}.jpg" alt="{a}" loading="lazy"></figure>' for f, a in A) + '</div>'
 
 def glasses_guide(R, sec_cls='sec soft'):
-    rows = [('c-sun', 'Sunglasses', 'Regular sunglasses', 'No power', 'Always dark', 'People who see clearly without glasses — for sun, style and UV protection.'),
-            ('c-rx', 'Rx Sunglasses', 'Prescription sunglasses', 'Yes — your power', 'Always dark', 'People who wear power glasses and want clear vision in the sun — driving, travel, outdoors.'),
-            ('c-trans', 'Transition Glasses', 'Photochromic lenses', 'With or without power', 'Clear indoors, dark outdoors', 'One pair for the whole day — no need to switch between glasses and sunglasses.')]
-    cards = ''.join(f'''<div class="gcard" data-reveal>{ic(i)}<small>{sub}</small><h3>{t}</h3>
-      <dl><dt>Power</dt><dd>{pw}</dd><dt>Tint</dt><dd>{tn}</dd></dl><p>{best}</p></div>''' for i, t, sub, pw, tn, best in rows)
-    return f'''<section class="{sec_cls}" id="which-glasses"><div class="wrap">{head("Which glasses do I need?", "Sunglasses, Rx sunglasses or <em>transition glasses?</em>", "", True)}
-  <div class="rxbox" data-reveal>
-    <div class="rx-badge"><b>Rx</b><span>means</span><strong>Prescription</strong></div>
-    <div class="rx-body">
-      <h3>What does Rx mean?</h3>
-      <p class="rx-lead">Rx is simply your eye power — the number that tells us which lenses help you see clearly.</p>
-      <ol class="rx-steps">
-        <li><i>1</i><div><b>Eye test</b><span>We check your eyes and measure your power.</span></div></li>
-        <li><i>2</i><div><b>Prescribed by an expert</b><span>An eye doctor or optometrist writes your Rx.</span></div></li>
-        <li><i>3</i><div><b>Lenses made for you</b><span>Rx glasses are power glasses. Rx sunglasses are sunglasses with your power.</span></div></li>
-      </ol>
-      <p class="rx-note">Regular sunglasses have no power.</p>
-    </div>
+    rows = [('c-sun', 'Sunglasses', 'No power', 'Always dark', 'For people who see clearly without glasses. Sun, style and UV protection.'),
+            ('c-rx', 'Rx Sunglasses', 'Your power', 'Always dark', 'For people who wear power glasses and want clear vision in the sun.'),
+            ('c-trans', 'Transition Glasses', 'With or without power', 'Clear indoors, dark outdoors', 'One pair for the whole day. No switching between glasses and sunglasses.')]
+    cards = ''.join(f'''<div class="gx-c" data-reveal><span class="gx-ic">{I[i]}</span><h3>{t}</h3>
+      <dl><div><dt>Power</dt><dd>{pw}</dd></div><div><dt>Tint</dt><dd>{tn}</dd></div></dl><p>{best}</p></div>''' for i, t, pw, tn, best in rows)
+    steps = [('c-eye', 'Eye test', 'We check your eyes and measure your power.'),
+             ('c-cert', 'Prescribed by an expert', 'An eye doctor or optometrist writes your Rx.'),
+             ('c-rx', 'Lenses made for you', 'Glasses or sunglasses made to your power.')]
+    st = ''.join(f'<li><span class="gx-ci">{I[i]}</span><div><b>{t}</b><small>{d}</small></div></li>' for i, t, d in steps)
+    stats = [('c-users', '4,00,000+', 'Happy customers'), ('c-award', '30+', 'Years of eye care'), ('c-store', '13', 'Stores'), ('c-shield', '100%', 'Original brands')]
+    sts = ''.join(f'<div><span class="gx-si">{I[i]}</span><div><b>{n}</b><small>{l}</small></div></div>' for i, n, l in stats)
+    return f'''<section class="gx" id="which-glasses"><div class="wrap">
+  <div class="gx-head"><div><span class="eyebrow">Which glasses do I need?</span>
+    <h2 class="h2" data-split>Sunglasses, Rx sunglasses or <em>transition glasses?</em></h2></div>
+    <p class="lead" data-reveal>Three kinds of glasses for the sun. Here is the simple difference, so you can pick the right pair.</p></div>
+  <div class="gx-strip">{cards}</div>
+  <div class="gx-rx" data-reveal>
+    <figure class="gx-ph"><img src="{R}assets/img/hero-woman.jpg" alt="Woman wearing prescription glasses" loading="lazy"></figure>
+    <div class="gx-about"><span class="eyebrow">Rx explained</span><h3>What does <em>Rx</em> mean?</h3>
+      <p>Rx means prescription. It is your eye power, the number that tells us which lenses help you see clearly. Regular sunglasses have no power.</p>
+      {btn(R + "contact.html#book", "Book an eye test")}</div>
+    <div class="gx-how"><span class="eyebrow">How it works</span><ol>{st}</ol></div>
   </div>
-  <div class="gguide">{cards}</div>
-  <p class="center" style="margin-top:1.8rem" data-reveal>{btn(R + "contact.html#book", "Book an eye test to check your power")}</p></div></section>'''
+  <div class="gx-stats" data-reveal>{sts}</div>
+</div></section>'''
 
 # ================================================================ HOME
 def sections_from_old():
@@ -672,11 +676,12 @@ def locations():
           <button class="nm-go" type="submit" aria-label="Search">{I["arrow"]}</button></form>
       </div>
     </div>
+    <p class="nm-safe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your location is used only on this page to find your nearest store. It is never saved or shared, and we only ask when you tap the button.</p>
     <p class="nm-status" id="nmStatus" role="status" aria-live="polite"></p>
     <div class="nm-results" id="nmResults" hidden></div>
   </div>
   <div class="loc-tools"><input id="q" type="search" placeholder="Search by town or area…" aria-label="Search stores">{tabs}</div>
-  <div class="loc-layout"><div class="store-list" id="storeList">{''.join(store_card(R, s) for s in STORES)}</div><div id="storeMap" role="region" aria-label="Map of iNeeds stores"></div></div>
+  <div class="loc-layout"><div class="store-list" id="storeList">{''.join(store_card(R, s) for s in STORES)}</div><div id="storeMap" data-lenis-prevent role="region" aria-label="Map of iNeeds stores"></div></div>
   <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing {len(STORES)} of 13 stores. Exact addresses, timings and the remaining branches will be added from the iNeeds team’s list. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
 </div></section>'''
     body += book_form(R)

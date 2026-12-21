@@ -19,7 +19,8 @@
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
   if (hasGsap && !reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4,
+      prevent: n => !!(n.closest && n.closest('#storeMap, .leaflet-container, iframe, .dd, .mnav, .ns, [data-lenis-prevent]')) });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -331,6 +332,7 @@
       render(me, 'your location', '');
     }, e => {
       loading(false);
+      if (e.code === 1) { try { localStorage.setItem('ineeds-ns-off', String(Date.now() + 365 * 864e5)); } catch (x) {} }
       const msg = e.code === 1 ? 'Location access was blocked. Type your town, area or PIN code above to find stores, or allow location in your browser settings and try again.'
         : e.code === 3 ? 'Finding your location took too long. Please try again, or type your town or PIN code above.'
         : 'Your location isn’t available right now (GPS may be off or the signal is weak). Please try again, or type your town or PIN code above.';
@@ -369,55 +371,67 @@
   nm.gps && nm.gps.addEventListener('click', gps);
   nm.form && nm.form.addEventListener('submit', e => { e.preventDefault(); search(nm.q.value); });
 
-  /* ---------- Nearest-store suggestion when a visitor arrives ---------- */
+  /* ---------- Nearest-store suggestion when a visitor arrives ----------
+     Safe by design: we ask in our own words first, the browser only asks after "Allow location",
+     "Don't allow" is final (we never ask again), and the location never leaves the device. */
   (function suggest() {
     const OFF = 'ineeds-ns-off', DONE = 'ineeds-ns-done';
     try { if (sessionStorage.getItem(DONE) || +localStorage.getItem(OFF) > Date.now()) return; } catch (e) {}
     if (!window.isSecureContext || !navigator.geolocation || !D.stores.length) return;
     const snooze = days => { try { localStorage.setItem(OFF, String(Date.now() + days * 864e5)); } catch (e) {} };
     const done = () => { try { sessionStorage.setItem(DONE, '1'); } catch (e) {} };
-    let card = null;
-    const close = () => { if (!card) return; card.classList.remove('in'); setTimeout(() => card && card.remove(), 450); };
+    const lockI = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    const trust = `<p class="ns-safe">${lockI}<span>Used only to find your nearest store. Never saved or shared.</span></p>`;
+    let card = null, timer = null;
+    const close = () => { if (!card) return; clearTimeout(timer); card.classList.remove('in'); const c = card; card = null; setTimeout(() => c.remove(), 450); document.removeEventListener('keydown', onKey); };
+    const onKey = e => { if (e.key === 'Escape') { snooze(7); done(); close(); } };
     const open = html => {
       if (!card) {
         card = document.createElement('aside');
         card.className = 'ns'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Your nearest iNeeds store');
-        card.innerHTML = '<button class="ns-x" type="button" aria-label="Close">×</button><div class="ns-body"></div>';
+        card.innerHTML = '<button class="ns-x" type="button" aria-label="Close">' + '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ns-body"></div>';
         document.body.appendChild(card);
-        $('.ns-x', card).addEventListener('click', () => { snooze(1); done(); close(); });
-        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('in')));
+        $('.ns-x', card).addEventListener('click', () => { snooze(7); done(); close(); });
+        document.addEventListener('keydown', onKey);
+        requestAnimationFrame(() => requestAnimationFrame(() => card && card.classList.add('in')));
       }
       $('.ns-body', card).innerHTML = html;
     };
     const head = '<span class="ns-ic">' + pinI + '</span>';
+    const declined = () => {
+      snooze(365); done();
+      open(`${head}<div class="ns-main"><b class="ns-t">Okay, we won’t ask again.</b>
+        <p>You can still find a store by typing your town on our Locations page.</p><a class="ns-more" href="${ROOT}locations.html#near-me">Search by town →</a></div>`);
+      timer = setTimeout(close, 6000);
+    };
     const locate = auto => {
-      if (!auto) open(`${head}<div><b class="ns-t">Finding your nearest store…</b><span class="ns-load"><i></i><i></i><i></i></span></div>`);
+      if (!auto) open(`${head}<div class="ns-main"><b class="ns-t">Finding your nearest store…</b><span class="ns-load"><i></i><i></i><i></i></span></div>`);
       navigator.geolocation.getCurrentPosition(p => {
         done();
         const me = { lat: p.coords.latitude, lng: p.coords.longitude }, best = rank(me)[0], s = best.s;
         try { sessionStorage.setItem('ineeds-near', JSON.stringify(me)); } catch (e) {}
-        if (nm.res) { render(me, 'your location', '', true); close(); return; }   // locations page: fill the panel instead
+        if (nm.res) { render(me, 'your location', '', true); close(); return; }
         const dist = s.exact ? fmtKm(best.d) : '~' + (best.d < 1 ? '1 km' : fmtKm(best.d));
         open(`${head}<div class="ns-main"><small>Your nearest iNeeds store</small><b class="ns-t">iNeeds ${esc(s.name)} <em>${dist}</em></b>
           <p>${s.address ? esc(s.address) : esc(s.area)}</p>
           <div class="ns-acts"><a class="btn" href="${dirUrl(s, '')}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a></div>
           <a class="ns-more" href="${ROOT}locations.html#near-me">See all stores near you →</a></div>`);
       }, e => {
+        if (auto) { done(); return; }
+        if (e.code === 1) return declined();          // the visitor said no in the browser too: respect it
         done();
-        if (auto) return;
-        if (e.code === 1) snooze(7);
-        open(`${head}<div class="ns-main"><b class="ns-t">${e.code === 1 ? 'No problem.' : 'We couldn’t find your location.'}</b>
-          <p>You can still find a store by typing your town or PIN code.</p><a class="ns-more" href="${ROOT}locations.html#near-me">Search by town →</a></div>`);
-        setTimeout(close, 9000);
+        open(`${head}<div class="ns-main"><b class="ns-t">We couldn’t find your location.</b>
+          <p>GPS may be off. You can type your town instead.</p><a class="ns-more" href="${ROOT}locations.html#near-me">Search by town →</a></div>`);
+        timer = setTimeout(close, 8000);
       }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
     };
     const ask = () => {
-      if (nm.res) return;   // the locations page already has its own big button
-      open(`${head}<div class="ns-main"><b class="ns-t">Find the iNeeds store nearest to you</b>
-        <p>Allow location and we’ll show your closest store with distance and directions.</p>
-        <div class="ns-acts"><button class="btn ns-yes" type="button">Use my location</button><button class="btn btn-line ns-no" type="button">Not now</button></div></div>`);
+      if (nm.res) return;
+      open(`${head}<div class="ns-main"><b class="ns-t">Find your nearest iNeeds store?</b>
+        <p>Allow location to see the closest store with distance and directions.</p>
+        <div class="ns-acts"><button class="btn ns-yes" type="button">Allow location</button><button class="btn btn-line ns-no" type="button">Don’t allow</button></div>${trust}</div>`);
       $('.ns-yes', card).addEventListener('click', () => locate(false));
-      $('.ns-no', card).addEventListener('click', () => { snooze(7); done(); close(); });
+      $('.ns-no', card).addEventListener('click', () => { snooze(365); done(); close(); });
     };
     const firstOpen = document.documentElement.classList.contains('nocurtain') ? 1800 : 3800;
     setTimeout(() => {
@@ -425,6 +439,7 @@
         navigator.permissions.query({ name: 'geolocation' }).then(st => {
           if (st.state === 'granted') locate(true);
           else if (st.state === 'prompt') ask();
+          else snooze(365);                              // blocked in the browser: stay quiet
         }).catch(ask);
       } else ask();
     }, firstOpen);
