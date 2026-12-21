@@ -577,3 +577,20 @@
     (function loop() { cx += (tx - cx) * .22; cy += (ty - cy) * .22; cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
   } else if (cur) cur.remove();
 })();
+
+/* ---------- Home tiles: crossfade slider (men & women) ---------- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.tile-sl').forEach((t, n) => {
+    const imgs = [...t.querySelectorAll('img.sl')], dots = [...t.querySelectorAll('.sl-dots i')];
+    if (imgs.length < 2 || reduce) return;
+    imgs.forEach(i => { i.loading = 'eager'; });
+    let k = 0;
+    setTimeout(() => setInterval(() => {
+      if (document.hidden) return;
+      imgs[k].classList.remove('on'); dots[k] && dots[k].classList.remove('on');
+      k = (k + 1) % imgs.length;
+      imgs[k].classList.add('on'); dots[k] && dots[k].classList.add('on');
+    }, 3600), n * 1300);
+  });
+})();

@@ -1161,3 +1161,12 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 .dhx+.dh-bar .dh-chips button{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:999px;padding:.5rem 1rem}
 .dhx+.dh-bar .dh-chips button:hover,.dhx+.dh-bar .dh-chips button.on{border-color:var(--red)}
 @media (max-width:900px){.dhx+.dh-bar .dh-row{grid-template-columns:1fr}.dhx+.dh-bar .dh-go{min-height:54px}}
+
+/* ===== Home tiles: men & women photo slider ===== */
+.tile-sl img.sl{opacity:0;transition:opacity 1.1s ease,transform 1.2s var(--ease)}
+.tile-sl img.sl.on{opacity:1}
+.sl-dots{position:absolute;top:18px;right:18px;display:flex;gap:6px;z-index:2}
+.sl-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .4s,width .4s}
+.sl-dots i.on{background:#fff;width:20px;border-radius:4px}
+.tile-sl img.sl{object-position:50% 22%}
+@media (max-width:700px){.tile-sl img.sl{object-position:50% 18%}}
