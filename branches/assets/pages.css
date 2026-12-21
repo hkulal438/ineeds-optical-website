@@ -1183,3 +1183,7 @@ img[src*="step-book.webp"]{object-position:70% 50%!important}
   .cta2-solo .cta2-btn{width:100%!important;justify-content:center}
   .cta2-solo .cta2-tx h2{white-space:normal}
 }
+
+/* About timeline: show every photo in full, no cropping */
+.tli .im{aspect-ratio:auto!important;background:#fff}
+.tli .im img{height:auto!important;object-fit:contain!important;display:block}
