@@ -959,3 +959,77 @@ html.nocurtain .curtain{display:none!important}
 .ph2 .facts svg{width:15px;height:15px;fill:none;stroke:var(--red);stroke-width:2}
 .bmap{padding:0!important;overflow:hidden;height:clamp(300px,40vw,440px)}
 .bmap iframe{width:100%;height:100%;border:0;display:block}
+
+/* =========================================================
+   NEARBY STORE LOCATOR (locations page)
+   ========================================================= */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nm{background:#fff;border:1px solid rgba(17,17,17,.07);border-radius:26px;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 30px 60px -40px rgba(0,0,0,.35);margin-bottom:clamp(2rem,4vw,3rem);scroll-margin-top:calc(var(--hh,112px) + 16px)}
+.nm-head{display:grid;grid-template-columns:1fr auto;gap:1.6rem 2.4rem;align-items:end}
+.nm-head .h2{font-size:clamp(1.7rem,2.8vw,2.4rem);margin:.6rem 0 .4rem}
+.nm-sub{margin:0;color:var(--ink-2);font-size:.95rem}
+.nm-ctrl{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.nm-gps{position:relative;gap:.6rem}
+.nm-gps svg{width:18px;height:18px}
+.nm-spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:nmSpin .8s linear infinite}
+.nm-gps.loading .nm-spin{display:inline-block}
+.nm-gps.loading svg{display:none}
+.nm-gps:disabled{cursor:progress;opacity:.92}
+@keyframes nmSpin{to{transform:rotate(360deg)}}
+.nm-or{font-size:.85rem;color:var(--mute)}
+.nm-search{display:flex;align-items:center;border:1.5px solid rgba(17,17,17,.14);border-radius:999px;background:#fff;padding:.25rem .3rem .25rem 1.1rem;min-width:min(320px,100%);transition:border-color .3s}
+.nm-search:focus-within{border-color:var(--red)}
+.nm-search input{flex:1;border:0;outline:none;font:inherit;font-size:.95rem;background:transparent;min-width:0;padding:.55rem 0}
+.nm-go{width:40px;height:40px;border-radius:50%;border:0;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:background .3s}
+.nm-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.nm-go:hover{background:var(--red)}
+.nm-status{margin:1.2rem 0 0;font-size:.92rem;color:var(--ink-2);min-height:1.2em}
+.nm-status:empty{margin:0;min-height:0}
+.nm-status.err{color:#b0000b;background:#fdecec;border-radius:12px;padding:.8rem 1rem}
+.nm-status.ok{color:#2b2b2b}
+.nm-results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1.4rem;transition:opacity .3s}
+.nm-results.busy{opacity:.4}
+.nm-card{position:relative;display:flex;flex-direction:column;gap:1rem;border:1.5px solid rgba(17,17,17,.08);border-radius:20px;padding:1.4rem 1.3rem 1.3rem;background:#fcfbfb;
+  animation:ph2Up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k) * 90ms)}
+.nm-card.best{border-color:var(--red);background:#fff;box-shadow:0 26px 50px -30px rgba(227,6,19,.45)}
+.nm-badge{position:absolute;top:-12px;left:1.2rem;background:var(--red);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.35rem .8rem}
+.nm-top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.nm-top h3{margin:0;font-size:1.15rem;font-weight:600}
+.nm-km{text-align:right;flex:none}
+.nm-km b{display:block;font-size:1.35rem;font-weight:700;color:var(--red);line-height:1}
+.nm-km span{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.nm-meta{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font-size:.88rem;color:var(--ink-2)}
+.nm-meta li{display:flex;gap:.55rem;align-items:flex-start}
+.nm-meta svg{width:16px;height:16px;flex:none;margin-top:.15rem;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nm-meta small{color:var(--mute)}
+.nm-meta a{color:inherit;font-weight:500}
+.nm-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.nm-acts .btn{padding:.65rem 1.05rem;font-size:.85rem}
+.nm-tip{background:#111;color:#fff;border:0;border-radius:8px;font-family:inherit;font-weight:500;padding:.3rem .6rem;box-shadow:none}
+.nm-tip::before{border-top-color:#111}
+@media (max-width:1000px){.nm-head{grid-template-columns:1fr}.nm-results{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.nm-results{grid-template-columns:1fr}.nm-ctrl{flex-direction:column;align-items:stretch}.nm-or{text-align:center}.nm-gps{justify-content:center}.nm-search{min-width:0}}
+
+/* Nearest-store suggestion card (all pages) */
+.ns{position:fixed;left:22px;bottom:22px;z-index:80;width:min(380px,calc(100vw - 44px));background:#fff;border-radius:22px;padding:1.2rem 1.2rem 1.15rem;
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.05);opacity:0;transform:translateY(24px) scale(.98);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.ns.in{opacity:1;transform:none}
+.ns-x{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;background:transparent;font-size:1.4rem;line-height:1;color:#888;cursor:pointer;border-radius:50%}
+.ns-x:hover{background:#f3f0f0;color:#111}
+.ns-body{display:flex;gap:.9rem;align-items:flex-start;padding-right:1.4rem}
+.ns-ic{flex:none;width:42px;height:42px;border-radius:14px;background:#fdecec;display:grid;place-items:center}
+.ns-ic svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ns-main{display:grid;gap:.45rem;min-width:0}
+.ns-main small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ns-t{font-size:1.02rem;font-weight:600;color:#111;line-height:1.35}
+.ns-t em{font-style:normal;color:var(--red);font-weight:700;margin-left:.35rem;white-space:nowrap}
+.ns-main p{margin:0;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.ns-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+.ns-acts .btn{padding:.6rem 1rem;font-size:.84rem}
+.ns-more{font-size:.84rem;font-weight:500;color:var(--red)}
+.ns-load{display:inline-flex;gap:5px;margin-top:.5rem}
+.ns-load i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:nsDot 1s ease-in-out infinite}
+.ns-load i:nth-child(2){animation-delay:.15s}.ns-load i:nth-child(3){animation-delay:.3s}
+@keyframes nsDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@media (max-width:640px){.ns{left:12px;right:12px;width:auto;bottom:86px;border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.ns{transition:none}}

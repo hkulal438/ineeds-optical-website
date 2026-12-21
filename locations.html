@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="assets/site.css?v=e80f789e"><link rel="stylesheet" href="assets/pages.css?v=e1708b66">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="assets/site.css?v=e80f789e"><link rel="stylesheet" href="assets/pages.css?v=c698a51b">
 <script>(function(d){d.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,r=document.referrer,inside=r&&new URL(r).origin===location.origin;if(inside&&t!=='reload')d.classList.add('nocurtain')}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Optician", "name": "iNeeds Opticals", "url": "https://ineeds-optical.vercel.app/locations.html", "telephone": "+918095428199", "image": "https://ineeds-optical.vercel.app/assets/logo.png"}</script>
 </head>
@@ -41,9 +41,23 @@
   <span class="ph2-tag">Our Locations</span>
   <h1>13 stores across <em>coastal Karnataka.</em></h1>
   <p class="ph2-lead">Find your nearest iNeeds store — with address, phone, timings, Google Maps directions and a link to each store’s own page.</p>
-  <div class="ctas"><button class="btn" data-near type="button">Find my nearest store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><a href="#list" class="btn btn-line">Browse all stores <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="ctas"><button class="btn" data-near type="button">Find Stores Near Me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><a href="#list" class="btn btn-line">Browse all stores <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></div></section><section class="sec" id="list" style="padding-top:clamp(50px,6vw,80px)"><div class="wrap">
-  <p id="nearOut" aria-live="polite" style="margin-bottom:1rem"></p>
+  <div class="nm" id="near-me">
+    <div class="nm-head">
+      <div><span class="eyebrow">Stores near you</span><h2 class="h2">Find the iNeeds store <em>nearest to you.</em></h2>
+        <p class="nm-sub">Use your phone’s location, or type your town, area or PIN code.</p></div>
+      <div class="nm-ctrl">
+        <button class="btn nm-gps" id="nmGps" type="button"><span class="nm-spin" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="nm-gl">Find Stores Near Me</span></button>
+        <span class="nm-or">or</span>
+        <form class="nm-search" id="nmForm" role="search"><label class="sr-only" for="nmQ">Your town, area or PIN code</label>
+          <input id="nmQ" type="search" placeholder="Town, area or PIN code" autocomplete="address-level2" enterkeyhint="search">
+          <button class="nm-go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      </div>
+    </div>
+    <p class="nm-status" id="nmStatus" role="status" aria-live="polite"></p>
+    <div class="nm-results" id="nmResults" hidden></div>
+  </div>
   <div class="loc-tools"><input id="q" type="search" placeholder="Search by town or area…" aria-label="Search stores"><button class="ftab on" data-reg="all">All</button><button class="ftab" data-reg="Dakshina Kannada">Dakshina Kannada</button><button class="ftab" data-reg="Udupi District">Udupi District</button><button class="ftab" data-reg="Chikkamagaluru District">Chikkamagaluru District</button></div>
   <div class="loc-layout"><div class="store-list" id="storeList"><article class="scard" data-slug="surathkal" id="surathkal" data-reveal>
   <div class="top"><div><span class="reg">Dakshina Kannada</span><h3>iNeeds Surathkal</h3></div><span class="dist" hidden></span></div>
@@ -127,6 +141,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="assets/stores.js?v=6adf6644"></script>
-<script src="assets/site.js?v=d1b9aca4"></script>
+<script src="assets/site.js?v=6b5ee4e1"></script>
 </body>
 </html>

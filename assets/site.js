@@ -266,27 +266,185 @@
     });
   });
 
-  /* ---------- Nearest store (home + locations) ---------- */
+  /* ---------- Nearby store locator (GPS + town / PIN search) ---------- */
   const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
-  const pinIcon = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const fmtKm = d => (d < 1 ? 'Under 1' : d < 10 ? d.toFixed(1) : Math.round(d)) + ' km';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rank = me => D.stores.map(s => ({ s, d: km(me, s) })).sort((a, b) => a.d - b.d);
+  // Google Maps directions. With GPS we leave the origin out, so Google uses the phone's own current location.
+  const dirUrl = (s, origin) => 'https://www.google.com/maps/dir/?api=1' + (origin ? '&origin=' + encodeURIComponent(origin) : '') + `&destination=${s.lat},${s.lng}&travelmode=driving`;
+  // Towns around our stores, for searching without GPS (approximate town centres)
+  const TOWNS = { mangaluru: [12.8698, 74.843], mangalore: [12.8698, 74.843], udupi: [13.3409, 74.7421], manipal: [13.3525, 74.7928], surathkal: [13.0103, 74.7943], kundapura: [13.6269, 74.6907], kundapur: [13.6269, 74.6907],
+    karkala: [13.2142, 74.9925], moodabidri: [13.0687, 74.9949], moodbidri: [13.0687, 74.9949], hebri: [13.4644, 74.9783], kalasa: [13.2333, 75.3667], padubidri: [13.1414, 74.771], puttur: [12.7597, 75.2018],
+    bantwal: [12.8906, 75.0348], ullal: [12.8058, 74.8573], kaup: [13.2264, 74.7456], brahmavar: [13.437, 74.743], byndoor: [13.8667, 74.6333], belthangady: [12.9876, 75.2813], sullia: [12.559, 75.387],
+    kota: [13.5276, 74.7069], mulki: [13.091, 74.793], kinnigoli: [13.0731, 74.855], bajpe: [12.979, 74.887], thokkottu: [12.8264, 74.8611], kateel: [13.042, 74.871], uppinangady: [12.84, 75.25],
+    sringeri: [13.417, 75.252], koppa: [13.53, 75.36], chikmagalur: [13.3161, 75.772], chikkamagaluru: [13.3161, 75.772], bhatkal: [13.985, 74.555], shirva: [13.246, 74.843], bejai: [12.885, 74.843],
+    kankanady: [12.87, 74.86], hampankatta: [12.87, 74.842], kadri: [12.885, 74.855], kulai: [12.995, 74.8], panambur: [12.95, 74.81], malpe: [13.35, 74.703], katapady: [13.29, 74.75], hiriyadka: [13.33, 74.87] };
+  const nm = { gps: $('#nmGps'), form: $('#nmForm'), q: $('#nmQ'), st: $('#nmStatus'), res: $('#nmResults') };
+  let meLayer = null;
+  const status = (html, kind) => { if (nm.st) { nm.st.className = 'nm-status' + (kind ? ' ' + kind : ''); nm.st.innerHTML = html; } if (kind === 'err' && nm.res) { nm.res.hidden = true; nm.res.innerHTML = ''; if (meLayer && map) { map.removeLayer(meLayer); meLayer = null; } } };
+  const loading = on => { if (nm.gps) { nm.gps.classList.toggle('loading', on); nm.gps.disabled = on; $('.nm-gl', nm.gps).textContent = on ? 'Finding your location…' : 'Find Stores Near Me'; } nm.res && nm.res.classList.toggle('busy', on); };
+
+  function render(me, label, origin, quiet) {
+    const ranked = rank(me), top = ranked.slice(0, 3);
+    if (nm.res) {
+      nm.res.innerHTML = top.map((r, k) => {
+        const s = r.s, addr = s.address ? esc(s.address) : esc(s.area) + ' <small>(exact address to be confirmed)</small>';
+        return `<article class="nm-card${k ? '' : ' best'}" style="--k:${k}">
+          ${k ? '' : '<span class="nm-badge">Nearest to you</span>'}
+          <div class="nm-top"><h3>iNeeds ${esc(s.name)}</h3><div class="nm-km"><b>${s.exact ? fmtKm(r.d) : '~' + (r.d < 1 ? '1 km' : fmtKm(r.d))}</b><span>${s.exact ? 'away' : 'approx.'}</span></div></div>
+          <ul class="nm-meta"><li>${pinI}<span>${addr}</span></li><li>${phoneI}<a href="tel:${s.phone}">${esc(s.phone_txt)}</a></li><li>${clockI}<span>${s.hours ? esc(s.hours) : 'Timings to be confirmed'}</span></li></ul>
+          <div class="nm-acts"><a class="btn" href="${dirUrl(s, origin)}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a><a class="btn btn-line" href="${ROOT}stores/${s.slug}/">Store page</a></div>
+        </article>`;
+      }).join('');
+      nm.res.hidden = false;
+      status(`Showing the stores nearest to <b>${esc(label)}</b>. Distances are straight-line; road distance may be a little more.`, 'ok');
+    }
+    // full list: show distances and sort nearest first
+    if (list) {
+      ranked.forEach(r => { const el = $(`.scard[data-slug="${r.s.slug}"] .dist`); if (el) { el.textContent = r.s.exact ? fmtKm(r.d) : '~' + (r.d < 1 ? '1 km' : fmtKm(r.d)); el.hidden = false; } });
+      sortList(ranked.map(r => r.s.slug));
+      $$('.scard').forEach(c => c.classList.toggle('hl', c.dataset.slug === ranked[0].s.slug));
+    }
+    // map: customer marker, line to the nearest store, zoom to fit
+    if (map && window.L) {
+      meLayer && map.removeLayer(meLayer);
+      const best = ranked[0].s;
+      meLayer = L.layerGroup([
+        L.circleMarker([me.lat, me.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#111', fillOpacity: 1 }).bindTooltip(origin ? esc(label) : 'You are here', { permanent: true, direction: 'top', offset: [0, -8], className: 'nm-tip' }),
+        L.polyline([[me.lat, me.lng], [best.lat, best.lng]], { color: '#E30613', weight: 3, dashArray: '6 8', opacity: .85 })
+      ]).addTo(map);
+      map.fitBounds([[me.lat, me.lng], ...top.map(r => [r.s.lat, r.s.lng])], { padding: [50, 50], maxZoom: 13 });
+      markers[best.slug] && markers[best.slug].openPopup();
+    }
+    nm.res && !quiet && goTo($('#near-me'));
+  }
+
+  function gps() {
+    if (!window.isSecureContext) { status('Location only works on a secure (https) page. Please type your town or PIN code instead.', 'err'); nm.q && nm.q.focus(); return; }
+    if (!navigator.geolocation) { status('Your browser can’t share its location. Please type your town or PIN code instead.', 'err'); nm.q && nm.q.focus(); return; }
+    loading(true); status('Finding your location… please allow location access if your browser asks.');
+    navigator.geolocation.getCurrentPosition(p => {
+      loading(false);
+      const me = { lat: p.coords.latitude, lng: p.coords.longitude };
+      try { sessionStorage.setItem('ineeds-near', JSON.stringify(me)); } catch (e) {}
+      render(me, 'your location', '');
+    }, e => {
+      loading(false);
+      const msg = e.code === 1 ? 'Location access was blocked. Type your town, area or PIN code above to find stores, or allow location in your browser settings and try again.'
+        : e.code === 3 ? 'Finding your location took too long. Please try again, or type your town or PIN code above.'
+        : 'Your location isn’t available right now (GPS may be off or the signal is weak). Please try again, or type your town or PIN code above.';
+      status(msg, 'err'); nm.q && nm.q.focus();
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+  }
+
+  async function search(raw) {
+    const q = raw.trim(); if (!q) { nm.q.focus(); return; }
+    const key = q.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+    const store = D.stores.find(s => s.name.toLowerCase() === key || s.slug === key);
+    const town = TOWNS[key] || TOWNS[key.split(' ')[0]] || Object.entries(TOWNS).find(([t]) => key.includes(t))?.[1];
+    if (store) return render({ lat: store.lat, lng: store.lng }, store.name, store.name + ', Karnataka');
+    if (town && !/^\d{6}$/.test(key)) return render({ lat: town[0], lng: town[1] }, q, q + ', Karnataka');
+    // anything else (PIN codes, villages, landmarks): look it up on OpenStreetMap
+    status('Looking up <b>' + esc(q) + '</b>…'); nm.res && nm.res.classList.add('busy');
+    try {
+      const u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&accept-language=en&' + (/^\d{6}$/.test(key) ? 'postalcode=' + key : 'q=' + encodeURIComponent(q + ', Karnataka'));
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+      const r = await fetch(u, { signal: ctl.signal, headers: { Accept: 'application/json' } }); clearTimeout(t);
+      const js = r.ok ? await r.json() : [];
+      nm.res && nm.res.classList.remove('busy');
+      if (!js.length) { status(`We couldn’t find “${esc(q)}”. Try a nearby town such as Udupi, Mangaluru or Karkala.`, 'err'); return; }
+      render({ lat: +js[0].lat, lng: +js[0].lon }, q, q + ', Karnataka');
+    } catch (e) {
+      nm.res && nm.res.classList.remove('busy');
+      status(`We couldn’t look up “${esc(q)}” right now. Try a nearby town such as Udupi, Mangaluru or Karkala, or browse all stores below.`, 'err');
+    }
+  }
+
+  const pinI = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const phoneI = '<svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+  const clockI = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   let markers = {}, map = null;
-  const nearBtn = $$('[data-near]');
-  nearBtn.forEach(btn => btn.addEventListener('click', () => {
+  const list = $('#storeList');
+  nm.gps && nm.gps.addEventListener('click', gps);
+  nm.form && nm.form.addEventListener('submit', e => { e.preventDefault(); search(nm.q.value); });
+
+  /* ---------- Nearest-store suggestion when a visitor arrives ---------- */
+  (function suggest() {
+    const OFF = 'ineeds-ns-off', DONE = 'ineeds-ns-done';
+    try { if (sessionStorage.getItem(DONE) || +localStorage.getItem(OFF) > Date.now()) return; } catch (e) {}
+    if (!window.isSecureContext || !navigator.geolocation || !D.stores.length) return;
+    const snooze = days => { try { localStorage.setItem(OFF, String(Date.now() + days * 864e5)); } catch (e) {} };
+    const done = () => { try { sessionStorage.setItem(DONE, '1'); } catch (e) {} };
+    let card = null;
+    const close = () => { if (!card) return; card.classList.remove('in'); setTimeout(() => card && card.remove(), 450); };
+    const open = html => {
+      if (!card) {
+        card = document.createElement('aside');
+        card.className = 'ns'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Your nearest iNeeds store');
+        card.innerHTML = '<button class="ns-x" type="button" aria-label="Close">×</button><div class="ns-body"></div>';
+        document.body.appendChild(card);
+        $('.ns-x', card).addEventListener('click', () => { snooze(1); done(); close(); });
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('in')));
+      }
+      $('.ns-body', card).innerHTML = html;
+    };
+    const head = '<span class="ns-ic">' + pinI + '</span>';
+    const locate = auto => {
+      if (!auto) open(`${head}<div><b class="ns-t">Finding your nearest store…</b><span class="ns-load"><i></i><i></i><i></i></span></div>`);
+      navigator.geolocation.getCurrentPosition(p => {
+        done();
+        const me = { lat: p.coords.latitude, lng: p.coords.longitude }, best = rank(me)[0], s = best.s;
+        try { sessionStorage.setItem('ineeds-near', JSON.stringify(me)); } catch (e) {}
+        if (nm.res) { render(me, 'your location', '', true); close(); return; }   // locations page: fill the panel instead
+        const dist = s.exact ? fmtKm(best.d) : '~' + (best.d < 1 ? '1 km' : fmtKm(best.d));
+        open(`${head}<div class="ns-main"><small>Your nearest iNeeds store</small><b class="ns-t">iNeeds ${esc(s.name)} <em>${dist}</em></b>
+          <p>${s.address ? esc(s.address) : esc(s.area)}</p>
+          <div class="ns-acts"><a class="btn" href="${dirUrl(s, '')}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a></div>
+          <a class="ns-more" href="${ROOT}locations.html#near-me">See all stores near you →</a></div>`);
+      }, e => {
+        done();
+        if (auto) return;
+        if (e.code === 1) snooze(7);
+        open(`${head}<div class="ns-main"><b class="ns-t">${e.code === 1 ? 'No problem.' : 'We couldn’t find your location.'}</b>
+          <p>You can still find a store by typing your town or PIN code.</p><a class="ns-more" href="${ROOT}locations.html#near-me">Search by town →</a></div>`);
+        setTimeout(close, 9000);
+      }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
+    };
+    const ask = () => {
+      if (nm.res) return;   // the locations page already has its own big button
+      open(`${head}<div class="ns-main"><b class="ns-t">Find the iNeeds store nearest to you</b>
+        <p>Allow location and we’ll show your closest store with distance and directions.</p>
+        <div class="ns-acts"><button class="btn ns-yes" type="button">Use my location</button><button class="btn btn-line ns-no" type="button">Not now</button></div></div>`);
+      $('.ns-yes', card).addEventListener('click', () => locate(false));
+      $('.ns-no', card).addEventListener('click', () => { snooze(7); done(); close(); });
+    };
+    const firstOpen = document.documentElement.classList.contains('nocurtain') ? 1800 : 3800;
+    setTimeout(() => {
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then(st => {
+          if (st.state === 'granted') locate(true);
+          else if (st.state === 'prompt') ask();
+        }).catch(ask);
+      } else ask();
+    }, firstOpen);
+  })();
+
+  // "Find Stores Near Me" buttons elsewhere (home hero, locations hero)
+  $$('[data-near]').forEach(btn => btn.addEventListener('click', () => {
+    if (nm.gps) { goTo($('#near-me')); gps(); return; }
+    // home page: find the nearest store here, then offer the full list
     const out = $('#nearOut');
-    if (!navigator.geolocation) { out && (out.textContent = 'Location is not available in this browser — pick a store from the list.'); return; }
+    if (!window.isSecureContext || !navigator.geolocation) { location.href = ROOT + 'locations.html#near-me'; return; }
     out && (out.textContent = 'Finding your nearest store…');
     navigator.geolocation.getCurrentPosition(p => {
-      const me = { lat: p.coords.latitude, lng: p.coords.longitude };
-      const ranked = D.stores.map(s => ({ s, d: km(me, s) })).sort((a, b) => a.d - b.d);
-      const best = ranked[0];
-      $$('.pin').forEach(x => x.classList.toggle('near', x.dataset.slug === best.s.slug));
-      if (out) out.innerHTML = `Your nearest store is <b>iNeeds ${best.s.name}</b>, about ${Math.round(best.d)} km away. <a href="${ROOT}stores/${best.s.slug}/" style="color:var(--red);font-weight:500">Open store page →</a>`;
-      if ($('#storeList')) { ranked.forEach(r => { const el = $(`.scard[data-slug="${r.s.slug}"] .dist`); if (el) { el.textContent = Math.round(r.d) + ' km'; el.hidden = false; } }); sortList(ranked.map(r => r.s.slug)); highlight(best.s.slug, true); }
-    }, () => { out && (out.textContent = 'We could not get your location. Please choose the store closest to you below.'); }, { timeout: 9000 });
+      const me = { lat: p.coords.latitude, lng: p.coords.longitude }, best = rank(me)[0];
+      try { sessionStorage.setItem('ineeds-near', JSON.stringify(me)); } catch (e) {}
+      if (out) out.innerHTML = `Your nearest store is <b>iNeeds ${esc(best.s.name)}</b>, about ${fmtKm(best.d)} away. <a href="${dirUrl(best.s, '')}" target="_blank" rel="noopener" style="color:var(--red);font-weight:500">Get directions ↗</a> · <a href="${ROOT}locations.html#near-me" style="color:var(--red);font-weight:500">All stores near you →</a>`;
+    }, e => { if (out) out.innerHTML = (e.code === 1 ? 'Location access was blocked.' : 'We couldn’t get your location.') + ` <a href="${ROOT}locations.html#near-me" style="color:var(--red);font-weight:500">Search by town instead →</a>`; }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
   }));
 
   /* ---------- Locations page ---------- */
-  const list = $('#storeList');
   function sortList(order) { order.forEach(sl => list.appendChild($(`.scard[data-slug="${sl}"]`, list))); }
   function highlight(slug, scroll) {
     $$('.scard').forEach(c => c.classList.toggle('hl', c.dataset.slug === slug));
@@ -314,6 +472,7 @@
       map.fitBounds(pts, { padding: [40, 40] });
     }
     const h = location.hash.slice(1); if (bySlug(h)) setTimeout(() => highlight(h, true), 900);
+    if (h === 'near-me' && nm.res) { let me = null; try { me = JSON.parse(sessionStorage.getItem('ineeds-near') || 'null'); } catch (e) {} if (me && me.lat) setTimeout(() => render(me, 'your location', ''), 700); else setTimeout(() => { goTo($('#near-me')); nm.q && nm.q.focus({ preventScroll: true }); }, 700); }
   }
 
   /* ---------- CTA band reveal ---------- */

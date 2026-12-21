@@ -658,10 +658,24 @@ def store_card(R, s):
 def locations():
     R = ''
     body = phero2(R, ['Our Locations'], '13 stores across <em>coastal Karnataka.</em>', 'Find your nearest iNeeds store — with address, phone, timings, Google Maps directions and a link to each store’s own page.',
-                 '<img src="assets/img/map-coastal.png" alt="Map of iNeeds store locations">', f'<button class="btn" data-near type="button">Find my nearest store {I["locate"]}</button>' + btn('#list', 'Browse all stores', True), 'contain')
+                 '<img src="assets/img/map-coastal.png" alt="Map of iNeeds store locations">', f'<button class="btn" data-near type="button">Find Stores Near Me {I["locate"]}</button>' + btn('#list', 'Browse all stores', True), 'contain')
     tabs = '<button class="ftab on" data-reg="all">All</button>' + ''.join(f'<button class="ftab" data-reg="{r}">{r}</button>' for r in REGIONS)
     body += f'''<section class="sec" id="list" style="padding-top:clamp(50px,6vw,80px)"><div class="wrap">
-  <p id="nearOut" aria-live="polite" style="margin-bottom:1rem"></p>
+  <div class="nm" id="near-me">
+    <div class="nm-head">
+      <div><span class="eyebrow">Stores near you</span><h2 class="h2">Find the iNeeds store <em>nearest to you.</em></h2>
+        <p class="nm-sub">Use your phone’s location, or type your town, area or PIN code.</p></div>
+      <div class="nm-ctrl">
+        <button class="btn nm-gps" id="nmGps" type="button"><span class="nm-spin" aria-hidden="true"></span>{I["locate"]}<span class="nm-gl">Find Stores Near Me</span></button>
+        <span class="nm-or">or</span>
+        <form class="nm-search" id="nmForm" role="search"><label class="sr-only" for="nmQ">Your town, area or PIN code</label>
+          <input id="nmQ" type="search" placeholder="Town, area or PIN code" autocomplete="address-level2" enterkeyhint="search">
+          <button class="nm-go" type="submit" aria-label="Search">{I["arrow"]}</button></form>
+      </div>
+    </div>
+    <p class="nm-status" id="nmStatus" role="status" aria-live="polite"></p>
+    <div class="nm-results" id="nmResults" hidden></div>
+  </div>
   <div class="loc-tools"><input id="q" type="search" placeholder="Search by town or area…" aria-label="Search stores">{tabs}</div>
   <div class="loc-layout"><div class="store-list" id="storeList">{''.join(store_card(R, s) for s in STORES)}</div><div id="storeMap" role="region" aria-label="Map of iNeeds stores"></div></div>
   <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing {len(STORES)} of 13 stores. Exact addresses, timings and the remaining branches will be added from the iNeeds team’s list. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
