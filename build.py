@@ -74,7 +74,8 @@ STORES = [
     dict(slug='kundapura', name='Kundapura', area='Kundapura', region='Udupi District', lat=13.6269, lng=74.6906, since='1994',
          note='Kundapura is where it all began — iNeeds opened its very first store here in 1994.'),
     dict(slug='kundapura-titan', name='Kundapura Titan', area='Kundapura', region='Udupi District', lat=13.6312, lng=74.6938,
-         mapq='Kundapura, Karnataka'),   # town only until the client sends the address
+         address='MGM Complex, Near Corporation Bank, Municipal Road, Kundapura, Udupi District, Karnataka 576201',
+         mapq='Kundapura, Karnataka'),   # Google does not know MGM Complex; phone: main line until the store's own number arrives
     dict(slug='hebri', name='Hebri', area='Hebri', region='Udupi District', lat=13.4652, lng=74.9870,
          address='Namratha Trade Center, Shimoga Road, Hebri, Udupi District, Karnataka',
          phone='+919141168427', phone_txt='+91 91411 68427', wa='919141168427'),

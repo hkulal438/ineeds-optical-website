@@ -177,7 +177,7 @@ window.INEEDS = {
    "name": "Kundapura Titan",
    "area": "Kundapura",
    "region": "Udupi District",
-   "address": "",
+   "address": "MGM Complex, Near Corporation Bank, Municipal Road, Kundapura, Udupi District, Karnataka 576201",
    "phone": "+918095428199",
    "phone_txt": "+91 80954 28199",
    "wa": "",
