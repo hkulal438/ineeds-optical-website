@@ -562,11 +562,12 @@
   $$('.tdemo').forEach(t => {
     const dk = $('.dark', t), hd = $('.handle', t);
     const set = x => { const r = t.getBoundingClientRect(); const p = Math.min(96, Math.max(4, (x - r.left) / r.width * 100)); dk.style.clipPath = `inset(0 0 0 ${p}%)`; hd.style.left = p + '%'; };
-    let drag = false;
-    t.addEventListener('pointerdown', e => { drag = true; set(e.clientX); });
+    let drag = false, demo = null;
+    const stop = () => { if (demo) { demo.scrollTrigger && demo.scrollTrigger.kill(); demo.kill(); demo = null; } };
+    t.addEventListener('pointerdown', e => { stop(); drag = true; set(e.clientX); });
     addEventListener('pointerup', () => drag = false);
-    t.addEventListener('pointermove', e => { if (drag || e.pointerType === 'mouse') set(e.clientX); });
-    if (hasGsap && !reduce) { const o = { p: 85 }; gsap.to(o, { p: 30, duration: 1.8, ease: 'power2.inOut', yoyo: true, repeat: 1, scrollTrigger: { trigger: t, start: 'top 70%', once: true }, onUpdate: () => { dk.style.clipPath = `inset(0 0 0 ${o.p}%)`; hd.style.left = o.p + '%'; } }); }
+    t.addEventListener('pointermove', e => { if (drag || e.pointerType === 'mouse') { stop(); set(e.clientX); } });
+    if (hasGsap && !reduce) { const o = { p: 50 }; demo = gsap.to(o, { keyframes: [{ p: 88, duration: 1.1 }, { p: 12, duration: 1.6 }, { p: 50, duration: 1.1 }], ease: 'power2.inOut', scrollTrigger: { trigger: t, start: 'top 70%', once: true }, onUpdate: () => { dk.style.clipPath = `inset(0 0 0 ${o.p}%)`; hd.style.left = o.p + '%'; } }); }
   });
 
   /* ---------- Cursor ring ---------- */

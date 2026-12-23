@@ -1187,3 +1187,11 @@ img[src*="step-book.webp"]{object-position:70% 50%!important}
 /* About timeline: show every photo in full, no cropping */
 .tli .im{aspect-ratio:auto!important;background:#fff}
 .tli .im img{height:auto!important;object-fit:contain!important;display:block}
+
+/* Transition section: real photochromic photos, no fake tint */
+.tdemo .dark img{filter:none}
+.tdemo .dark::after{content:none}
+.pc-fig{margin:1.2rem 0 0;border-radius:26px;overflow:hidden}
+.pc-fig img{display:block;width:100%;height:auto}
+/* Sticky bars fully solid so page text never shows through */
+header,.pnav{background:#fff!important}
