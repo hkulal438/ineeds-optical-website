@@ -48,9 +48,25 @@
   /* ---------- Header + menu ---------- */
   if (hdr) { const onScroll = () => hdr.classList.toggle('small', scrollY > 120); addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
   const burger = $('#burger');
+  // Phone menu: one section open at a time
+  const heads = $$('.mlist button.mi');
+  const openSec = h => heads.forEach(x => x.setAttribute('aria-expanded', x === h));
+  heads.forEach(h => h.addEventListener('click', () => {
+    const opening = h.getAttribute('aria-expanded') !== 'true', nav = $('#mnav'), t0 = performance.now();
+    openSec(opening ? h : null);
+    // while the previous section closes above, keep the tapped heading just below the header
+    if (opening) (function keep(now) {
+      const gap = h.getBoundingClientRect().top - (hdr ? hdr.getBoundingClientRect().bottom : 0) - 8;
+      if (gap < 0) nav.scrollTop += gap;
+      if (now - t0 < 450) requestAnimationFrame(keep);
+    })(t0);
+  }));
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => { if (!document.body.classList.contains('menu-open')) burger && burger.setAttribute('aria-expanded', 'false'); }));
   burger && burger.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) { openSec(null); $('#mnav').scrollTop = 0; }
     if (lenis) open ? lenis.stop() : lenis.start();
   });
 

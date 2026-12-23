@@ -54,8 +54,16 @@ STORES = [
     dict(slug='kadri', name='Kadri', area='Kadri, Mangaluru', region='Dakshina Kannada', lat=12.8853, lng=74.8552,
          address='Yenepoya Mall, near Canara Bank, Kadri Road, Mangaluru, Karnataka 575003',
          phone='+917892887713', phone_txt='+91 78928 87713', landline='+91 76761 96734', wa='917892887713'),
-    dict(slug='udupi', name='Udupi', area='Udupi', region='Udupi District', lat=13.3409, lng=74.7421),
-    dict(slug='manipal', name='Manipal', area='Manipal, Udupi', region='Udupi District', lat=13.3525, lng=74.7928),
+    dict(slug='udupi', name='Udupi', area='Udupi', region='Udupi District', lat=13.3409, lng=74.7421,
+         address='Mitra Hospital, Old Post Office Road, Udupi, Karnataka',
+         mapq='Mitra Hospital, Old Post Office Road, Udupi, Karnataka',
+         phone='+919880374225', phone_txt='+91 98803 74225', wa='919880374225',
+         note='You will find us at Mitra Hospital on Old Post Office Road.'),
+    dict(slug='manipal', name='Manipal', area='Manipal, Udupi', region='Udupi District', lat=13.3525, lng=74.7928,
+         address='iNeeds Trendz, Opposite Union Bank of India, Madhav Nagar, Manipal, Karnataka',
+         mapq='Madhav Nagar, Manipal, Karnataka 576104',   # "Trendz" makes Google show the Trends clothing shop
+         phone='+919986644980', phone_txt='+91 99866 44980', wa='919986644980',
+         note='Our Manipal store is iNeeds Trendz, opposite Union Bank of India in Madhav Nagar.'),
     dict(slug='padubidri', name='Padubidri', area='Padubidri, Udupi', region='Udupi District', lat=13.1390, lng=74.7690,
          address='Veena Complex, NH-66, Padubidri, Udupi District, Karnataka 574111',
          phone='+916364500377', phone_txt='+91 63645 00377', wa='916364500377', clinic=True,
@@ -74,7 +82,7 @@ for s in STORES:
     s.setdefault('wa', ''); s.setdefault('exact', False); s.setdefault('since', ''); s.setdefault('note', '')
     s.setdefault('rating', ''); s.setdefault('reviews', ''); s.setdefault('clinic', False)
     s.setdefault('hours', ''); s.setdefault('clinic_txt', 'Consultations with Dr Ajay A. Kudva, consultant eye specialist.')
-    q = (f"iNeeds Opticals {s['address']}" if s['address'] else f"i needs optical store {s['name']} Karnataka").replace(' ', '+').replace(',', '%2C')
+    q = (s['mapq'] if s.get('mapq') else f"iNeeds Opticals {s['address']}" if s['address'] else f"i needs optical store {s['name']} Karnataka").replace(' ', '+').replace(',', '%2C')
     s.setdefault('maps', f'https://www.google.com/maps/search/?api=1&query={q}')
     s['dir'] = (f"https://www.google.com/maps/dir/?api=1&destination={s['lat']},{s['lng']}" if s['exact']
                 else f'https://www.google.com/maps/dir/?api=1&destination={q}')
@@ -165,12 +173,16 @@ def header(R, active, store=None):
     # mobile menu
     m = []
     for k, (name, href, sub) in enumerate(NAV):
-        subs = ''
-        if sub == 'STORES':
-            subs = '<div class="sub">' + ''.join(f'<a href="{R}stores/{s["slug"]}/">{s["name"]}</a>' for s in STORES) + '</div>'
-        elif sub:
-            subs = '<div class="sub">' + ''.join(f'<a href="{R}{h}">{n}</a>' for n, h, x in sub) + '</div>'
-        m.append(f'<li><a href="{R}{href}">{name} <span>{k+1:02d}</span></a>{subs}</li>')
+        on = ' on' if active == href else ''
+        if not sub:
+            m.append(f'<li><a class="mi{on}" href="{R}{href}">{name}</a></li>')
+            continue
+        links = [(x["name"], f'stores/{x["slug"]}/') for x in STORES] if sub == 'STORES' else [(n, h) for n, h, x in sub]
+        first = {'Products': 'All products', 'Locations': 'All stores &amp; map'}.get(name)
+        if first: links.insert(0, (first, href))
+        two = ' two' if sub == 'STORES' else ''
+        m.append(f'<li><button type="button" class="mi{on}" aria-expanded="false" aria-controls="ms{k}">{name}<i class="mx" aria-hidden="true"></i></button>'
+                 f'<div class="msub" id="ms{k}"><div class="msub-in{two}">' + ''.join(f'<a href="{R}{h}">{n}</a>' for n, h in links) + '</div></div></li>')
     return f'''<div class="curtain" id="curtain" aria-hidden="true"><svg viewBox="0 0 240 90"><circle cx="58" cy="50" r="34"/><circle cx="182" cy="50" r="34"/><path d="M92 47 Q120 30 148 47 M24 46 L6 28 M216 46 L234 28"/></svg></div>
 <div class="cursor" id="cursor"></div>
 <div class="topbar"><div class="wrap">
@@ -187,8 +199,8 @@ def header(R, active, store=None):
     </div>
   </nav>
 </header>
-<div class="mnav" id="mnav"><ul>{''.join(m)}</ul>
-  <div class="mfoot"><a href="tel:{tel}">{teltxt}</a><a href="https://wa.me/{wa}" target="_blank" rel="noopener">WhatsApp us</a><span>{" · ".join(s["name"] for s in STORES)}</span></div>
+<div class="mnav" id="mnav"><ul class="mlist">{''.join(m)}</ul>
+  <div class="mfoot"><a href="tel:{tel}">{teltxt}</a><a href="https://wa.me/{wa}" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div>'''
 
 def footer(R, store=None):
