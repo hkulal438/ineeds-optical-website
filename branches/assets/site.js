@@ -570,6 +570,19 @@
     if (hasGsap && !reduce) { const o = { p: 50 }; demo = gsap.to(o, { keyframes: [{ p: 88, duration: 1.1 }, { p: 12, duration: 1.6 }, { p: 50, duration: 1.1 }], ease: 'power2.inOut', scrollTrigger: { trigger: t, start: 'top 70%', once: true }, onUpdate: () => { dk.style.clipPath = `inset(0 0 0 ${o.p}%)`; hd.style.left = o.p + '%'; } }); }
   });
 
+  /* ---------- Smart glasses: tap a pair, it goes on his face ---------- */
+  $$('.tryon').forEach(t => {
+    const pic = $('.ty-p', t), cap = $('.ty-cap', t), st = $('.ty-stage', t), btns = $$('.ty-row button', t);
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      cap.textContent = b.dataset.cap;
+      if (b.dataset.view) { pic.src = b.dataset.view; pic.classList.add('on'); }
+      else { pic.classList.remove('on'); $$('.ty-g', t).forEach(g => g.classList.toggle('on', g.dataset.g === b.dataset.try)); }
+      const need = (hdr ? hdr.offsetHeight : 0) + ($('.pnav') ? 64 : 0);
+      if (st.getBoundingClientRect().top < need - 60) goTo(st);   // bring the face back into view on phones
+    }));
+  });
+
   /* ---------- Cursor ring ---------- */
   const cur = $('#cursor');
   if (cur && fine) {

@@ -1196,10 +1196,25 @@ img[src*="step-book.webp"]{object-position:70% 50%!important}
 /* Sticky bars fully solid so page text never shows through */
 header,.pnav{background:#fff!important}
 
-/* Smart glasses: three client photos */
-.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sm-grid img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:20px;aspect-ratio:1/1;object-position:47% 50%}
-.sm-grid img:first-child{grid-column:1/-1;aspect-ratio:830/800;object-position:50% 0}
+/* Smart glasses: tap-to-try */
+.ty-stage{position:relative;border-radius:26px;overflow:hidden;background:#fff;aspect-ratio:1200/1125}
+.ty-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ty-stage>.ty-g{opacity:0;transform:translateY(-7%);transition:opacity .35s,transform .55s var(--ease)}
+.ty-stage>.ty-g.on{opacity:1;transform:none}
+.ty-stage>.ty-p{object-fit:contain;background:#fff;padding:6%;opacity:0;transition:opacity .35s}
+.ty-stage>.ty-p.on{opacity:1}
+.ty-cap{position:absolute;left:14px;bottom:14px;padding:.45rem .95rem;border-radius:100px;background:var(--ink);color:#fff;font-size:.8rem;font-weight:500}
+.ty-h{margin:1.1rem 0 .6rem;font-size:.9rem;font-weight:500}
+.ty-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ty-row.ty-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ty-row button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:0;border-radius:16px;padding:.5rem .4rem .6rem;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
+.ty-row img{display:block;width:100%;height:auto;border-radius:10px}
+.ty-row span{display:block;text-align:center;font-size:.8rem;font-weight:500}
+.ty-row button:hover{box-shadow:inset 0 0 0 1px var(--red)}
+.ty-row button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--red)}
+.ty-row button[aria-pressed=true] span{color:var(--red)}
+.ty-row button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ty-stage>.ty-g,.ty-stage>.ty-p{transition:none}}
 
 /* Phone footer: columns may shrink, so the page is never wider than the screen */
 .fgrid>div{min-width:0;overflow-wrap:anywhere}
@@ -1207,3 +1222,6 @@ header,.pnav{background:#fff!important}
   .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:2.2rem 1.4rem}
   .fgrid>div:first-child,.fgrid>div:nth-child(n+4){grid-column:1/-1}
 }
+
+/* Laptop: compact option cards */
+@media (min-width:901px){.ty-row img{width:auto;max-width:100%;height:74px;margin:auto}.ty-row.ty-4 img{height:58px}}
