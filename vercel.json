@@ -61,21 +61,6 @@
    "permanent": true
   },
   {
-   "source": "/stores/moodabidri",
-   "destination": "https://ineeds-branches.vercel.app/moodabidri/",
-   "permanent": true
-  },
-  {
-   "source": "/stores/moodabidri/",
-   "destination": "https://ineeds-branches.vercel.app/moodabidri/",
-   "permanent": true
-  },
-  {
-   "source": "/stores/moodabidri/:rest+",
-   "destination": "https://ineeds-branches.vercel.app/moodabidri/",
-   "permanent": true
-  },
-  {
    "source": "/stores/udupi",
    "destination": "https://ineeds-branches.vercel.app/udupi/",
    "permanent": true
@@ -179,6 +164,21 @@
    "source": "/stores/kalasa/:rest+",
    "destination": "https://ineeds-branches.vercel.app/kalasa/",
    "permanent": true
+  },
+  {
+   "source": "/stores/moodabidri",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": false
+  },
+  {
+   "source": "/stores/moodabidri/",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": false
+  },
+  {
+   "source": "/stores/moodabidri/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": false
   }
  ]
 }

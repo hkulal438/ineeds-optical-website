@@ -54,7 +54,6 @@ STORES = [
     dict(slug='kadri', name='Kadri', area='Kadri, Mangaluru', region='Dakshina Kannada', lat=12.8853, lng=74.8552,
          address='Yenepoya Mall, near Canara Bank, Kadri Road, Mangaluru, Karnataka 575003',
          phone='+917892887713', phone_txt='+91 78928 87713', landline='+91 76761 96734', wa='917892887713'),
-    dict(slug='moodabidri', name='Moodabidri', area='Moodabidri', region='Dakshina Kannada', lat=13.0716, lng=74.9958),
     dict(slug='udupi', name='Udupi', area='Udupi', region='Udupi District', lat=13.3409, lng=74.7421),
     dict(slug='manipal', name='Manipal', area='Manipal, Udupi', region='Udupi District', lat=13.3525, lng=74.7928),
     dict(slug='padubidri', name='Padubidri', area='Padubidri, Udupi', region='Udupi District', lat=13.1390, lng=74.7690,
@@ -263,7 +262,7 @@ def head_extra(out, canon, title, desc, store):
     # ---- structured data
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "iNeeds Opticals", "alternateName": "Chaithanya iNeeds Multi Brand Optical Store",
            "url": SITE + "/", "logo": SITE + "/assets/logo.png", "foundingDate": "1994", "telephone": MAIN_TEL, "sameAs": [IG],
-           "areaServed": ["Mangaluru", "Udupi", "Manipal", "Surathkal", "Karkala", "Kundapura", "Moodabidri", "Padubidri", "Hebri", "Kalasa"]}
+           "areaServed": ["Mangaluru", "Udupi", "Manipal", "Surathkal", "Karkala", "Kundapura", "Padubidri", "Hebri", "Kalasa"]}
     graph = [org]
     if out == 'index.html':
         graph.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "iNeeds Opticals", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-IN"})
@@ -473,7 +472,7 @@ def sections_from_old():
     return {parts[i]: parts[i + 1] for i in range(1, len(parts), 2)}
 
 LANDMARKS = [('surathkal', 'Surathkal', 'Lighthouse, Surathkal'), ('manipal', 'Manipal', 'Manipal'), ('udupi', 'Udupi', 'Udupi Sri Krishna Temple'),
-             ('moodabidri', 'Moodabidri', 'Temple pillars'), ('mangaluru', 'Mangaluru', 'Light House Hill, Mangaluru')]
+             ('mangaluru', 'Mangaluru', 'Light House Hill, Mangaluru')]
 
 def home():
     R = ''
@@ -778,7 +777,7 @@ def locations():
   <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing {len(STORES)} of 13 stores. Exact addresses, timings and the remaining branches will be added from the iNeeds team’s list. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
 </div></section>'''
     body += book_form(R)
-    page('locations.html', 'Optical Stores Near You | iNeeds Store Locator', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru (Bejai), Moodabidri, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
+    page('locations.html', 'Optical Stores Near You | iNeeds Store Locator', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
 
 # ================================================================ DOCTORS
 def doctors():
@@ -975,11 +974,15 @@ if __name__ == '__main__':
     today = datetime.date.today().isoformat()
     pr = lambda u: '1.0' if u == '' else '0.9' if u in ('locations.html', 'products.html') else '0.8' if u.startswith('stores/') else '0.7'
     open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{branch_url(u.split("/")[1]) if u.startswith("stores/") else SITE + "/" + u}</loc><lastmod>{today}</lastmod><priority>{pr(u)}</priority></url>\n' for u in urls) + '</urlset>\n')
+    CLOSED = ['moodabidri']   # removed stores: old addresses go to the Locations page
     # Main website: old /stores/<slug>/ addresses move to the branch website
     red = []
     for x in STORES:
         for src in (f"/stores/{x['slug']}", f"/stores/{x['slug']}/", f"/stores/{x['slug']}/:rest+"):
             red.append({"source": src, "destination": branch_url(x['slug']), "permanent": True})
+    for c in CLOSED:
+        for src in (f"/stores/{c}", f"/stores/{c}/", f"/stores/{c}/:rest+"):
+            red.append({"source": src, "destination": f"{SITE}/locations.html", "permanent": False})
     open('vercel.json', 'w').write(json.dumps({"redirects": red}, indent=1))
     # Branch website: assets, entry page, sitemap, robots, subdomain routing for later
     import shutil
@@ -992,7 +995,7 @@ if __name__ == '__main__':
     bpr = BRANCH_SITE if not DOMAIN_LIVE else SITE
     open('branches/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{branch_url(x["slug"])}</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n' for x in STORES) + '</urlset>\n')
     open('branches/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BRANCH_SITE}/sitemap.xml\n')
-    routes = []
+    routes = [{"src": f"/{c}(/.*)?", "status": 307, "headers": {"Location": f"{SITE}/locations.html"}} for c in CLOSED]
     for x in STORES:
         sub = f"{x['slug']}.{DOMAIN}"
         routes.append({"src": "/(index\\.html)?", "has": [{"type": "host", "value": sub}], "dest": f"/{x['slug']}/index.html"})

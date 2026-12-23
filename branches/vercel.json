@@ -1,6 +1,13 @@
 {
  "routes": [
   {
+   "src": "/moodabidri(/.*)?",
+   "status": 307,
+   "headers": {
+    "Location": "https://ineeds-optical.vercel.app/locations.html"
+   }
+  },
+  {
    "src": "/(index\\.html)?",
    "has": [
     {
@@ -85,29 +92,6 @@
     {
      "type": "host",
      "value": "kadri.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
-  },
-  {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "moodabidri.ineedsopticals.com"
-    }
-   ],
-   "dest": "/moodabidri/index.html"
-  },
-  {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "moodabidri.ineedsopticals.com"
     }
    ],
    "status": 308,

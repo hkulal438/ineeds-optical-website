@@ -71,23 +71,6 @@ window.INEEDS = {
    "url": "https://ineeds-branches.vercel.app/kadri/"
   },
   {
-   "slug": "moodabidri",
-   "name": "Moodabidri",
-   "area": "Moodabidri",
-   "region": "Dakshina Kannada",
-   "address": "",
-   "phone": "+918095428199",
-   "phone_txt": "+91 80954 28199",
-   "wa": "",
-   "lat": 13.0716,
-   "lng": 74.9958,
-   "exact": false,
-   "dir": "https://www.google.com/maps/dir/?api=1&destination=i+needs+optical+store+Moodabidri+Karnataka",
-   "maps": "https://www.google.com/maps/search/?api=1&query=i+needs+optical+store+Moodabidri+Karnataka",
-   "hours": "",
-   "url": "https://ineeds-branches.vercel.app/moodabidri/"
-  },
-  {
    "slug": "udupi",
    "name": "Udupi",
    "area": "Udupi",
