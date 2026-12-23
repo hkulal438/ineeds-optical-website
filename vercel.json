@@ -61,6 +61,21 @@
    "permanent": true
   },
   {
+   "source": "/stores/kavoor",
+   "destination": "https://ineeds-branches.vercel.app/kavoor/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kavoor/",
+   "destination": "https://ineeds-branches.vercel.app/kavoor/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kavoor/:rest+",
+   "destination": "https://ineeds-branches.vercel.app/kavoor/",
+   "permanent": true
+  },
+  {
    "source": "/stores/udupi",
    "destination": "https://ineeds-branches.vercel.app/udupi/",
    "permanent": true
@@ -133,6 +148,21 @@
   {
    "source": "/stores/kundapura/:rest+",
    "destination": "https://ineeds-branches.vercel.app/kundapura/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kundapura-titan",
+   "destination": "https://ineeds-branches.vercel.app/kundapura-titan/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kundapura-titan/",
+   "destination": "https://ineeds-branches.vercel.app/kundapura-titan/",
+   "permanent": true
+  },
+  {
+   "source": "/stores/kundapura-titan/:rest+",
+   "destination": "https://ineeds-branches.vercel.app/kundapura-titan/",
    "permanent": true
   },
   {

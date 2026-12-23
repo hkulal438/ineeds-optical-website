@@ -301,7 +301,7 @@
     karkala: [13.2142, 74.9925], moodabidri: [13.0687, 74.9949], moodbidri: [13.0687, 74.9949], hebri: [13.4644, 74.9783], kalasa: [13.2333, 75.3667], padubidri: [13.1414, 74.771], puttur: [12.7597, 75.2018],
     bantwal: [12.8906, 75.0348], ullal: [12.8058, 74.8573], kaup: [13.2264, 74.7456], brahmavar: [13.437, 74.743], byndoor: [13.8667, 74.6333], belthangady: [12.9876, 75.2813], sullia: [12.559, 75.387],
     kota: [13.5276, 74.7069], mulki: [13.091, 74.793], kinnigoli: [13.0731, 74.855], bajpe: [12.979, 74.887], thokkottu: [12.8264, 74.8611], kateel: [13.042, 74.871], uppinangady: [12.84, 75.25],
-    sringeri: [13.417, 75.252], koppa: [13.53, 75.36], chikmagalur: [13.3161, 75.772], chikkamagaluru: [13.3161, 75.772], bhatkal: [13.985, 74.555], shirva: [13.246, 74.843], bejai: [12.885, 74.843],
+    sringeri: [13.417, 75.252], koppa: [13.53, 75.36], chikmagalur: [13.3161, 75.772], chikkamagaluru: [13.3161, 75.772], bhatkal: [13.985, 74.555], shirva: [13.246, 74.843], bejai: [12.885, 74.843], kavoor: [12.9226, 74.856],
     kankanady: [12.87, 74.86], hampankatta: [12.87, 74.842], kadri: [12.885, 74.855], kulai: [12.995, 74.8], panambur: [12.95, 74.81], malpe: [13.35, 74.703], katapady: [13.29, 74.75], hiriyadka: [13.33, 74.87] };
   const nm = { gps: $('#nmGps'), form: $('#nmForm'), q: $('#nmQ'), st: $('#nmStatus'), res: $('#nmResults') };
   let meLayer = null;

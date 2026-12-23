@@ -54,6 +54,8 @@ STORES = [
     dict(slug='kadri', name='Kadri', area='Kadri, Mangaluru', region='Dakshina Kannada', lat=12.8853, lng=74.8552,
          address='Yenepoya Mall, near Canara Bank, Kadri Road, Mangaluru, Karnataka 575003',
          phone='+917892887713', phone_txt='+91 78928 87713', landline='+91 76761 96734', wa='917892887713'),
+    dict(slug='kavoor', name='Kavoor', area='Kavoor, Mangaluru', region='Dakshina Kannada', lat=12.9226, lng=74.8560,
+         mapq='Kavoor, Mangaluru, Karnataka'),   # area only until the client sends the address
     dict(slug='udupi', name='Udupi', area='Udupi', region='Udupi District', lat=13.3409, lng=74.7421,
          address='Mitra Hospital, Old Post Office Road, Udupi, Karnataka',
          mapq='Mitra Hospital, Old Post Office Road, Udupi, Karnataka',
@@ -71,6 +73,8 @@ STORES = [
     dict(slug='karkala', name='Karkala', area='Karkala', region='Udupi District', lat=13.2114, lng=74.9926),
     dict(slug='kundapura', name='Kundapura', area='Kundapura', region='Udupi District', lat=13.6269, lng=74.6906, since='1994',
          note='Kundapura is where it all began — iNeeds opened its very first store here in 1994.'),
+    dict(slug='kundapura-titan', name='Kundapura Titan', area='Kundapura', region='Udupi District', lat=13.6312, lng=74.6938,
+         mapq='Kundapura, Karnataka'),   # town only until the client sends the address
     dict(slug='hebri', name='Hebri', area='Hebri', region='Udupi District', lat=13.4652, lng=74.9870,
          address='Namratha Trade Center, Shimoga Road, Hebri, Udupi District, Karnataka',
          phone='+919141168427', phone_txt='+91 91411 68427', wa='919141168427'),
@@ -787,10 +791,10 @@ def locations():
   </div>
   <div class="loc-tools"><input id="q" type="search" placeholder="Search by town or area…" aria-label="Search stores">{tabs}</div>
   <div class="loc-layout"><div class="store-list" id="storeList">{''.join(store_card(R, s) for s in STORES)}</div><div id="storeMap" data-lenis-prevent role="region" aria-label="Map of iNeeds stores"></div></div>
-  <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing {len(STORES)} of 13 stores. Exact addresses, timings and the remaining branches will be added from the iNeeds team’s list. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
+  <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing all {len(STORES)} stores. Some addresses and timings are still to be added. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
 </div></section>'''
     body += book_form(R)
-    page('locations.html', 'Optical Stores Near You | iNeeds Store Locator', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
+    page('locations.html', 'Optical Stores Near You | iNeeds Store Locator', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru, Kavoor, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
 
 # ================================================================ DOCTORS
 def doctors():
