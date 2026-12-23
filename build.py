@@ -4,21 +4,19 @@ import re
 iNeeds Opticals — static site generator.
 Run:  python build.py
 Edit store details in STORES below (or content in the page functions) and re-run.
-Writes: *.html (main site), stores/<slug>/index.html (branch sites), assets/stores.js
+Writes: *.html, stores/<slug>/index.html (one page per store), assets/stores.js, and the forwards in branches/
 """
 import json, os, re, html
 
 # ---- Domain setup -----------------------------------------------------------
-# Two websites:
-#   1. Main website  (this folder)       -> Vercel project 'ineeds-optical'   -> later ineedsopticals.com
-#   2. Branch website (folder branches/) -> Vercel project 'ineeds-branches' -> later <branch>.ineedsopticals.com
-# Until the domain is hosted, both run on their vercel.app addresses (DOMAIN_LIVE = False).
+# One website: every page and all store pages (/stores/<slug>/) -> Vercel project 'ineeds-optical' -> later ineedsopticals.com
+# The old branch website (folder branches/, Vercel project 'ineeds-branches') only forwards its links here.
+# Until the domain is hosted, the site runs on its vercel.app address (DOMAIN_LIVE = False).
 DOMAIN = 'ineedsopticals.com'
 DOMAIN_LIVE = False
 SITE = f'https://{DOMAIN}' if DOMAIN_LIVE else 'https://ineeds-optical.vercel.app'
-BRANCH_SITE = 'https://ineeds-branches.vercel.app'
-def branch_url(slug):
-    return f'https://{slug}.{DOMAIN}/' if DOMAIN_LIVE else f'{BRANCH_SITE}/{slug}/'
+def store_url(slug):
+    return f'{SITE}/stores/{slug}/'
 MAIN_WA = '918095428199'
 MAIN_TEL = '+918095428199'
 
@@ -298,7 +296,7 @@ def head_extra(out, canon, title, desc, store):
     return '\n'.join(tags) + '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + '</script>'
 
 def optician(x):
-    url = branch_url(x['slug'])
+    url = store_url(x['slug'])
     d = {"@type": "Optician", "@id": url + "#store", "name": f"iNeeds Opticals {x['name']}", "url": url, "telephone": x['phone'],
          "image": SITE + "/assets/img/store-surathkal.jpg", "priceRange": "₹₹", "parentOrganization": {"@id": SITE + "/#org"},
          "geo": {"@type": "GeoCoordinates", "latitude": x['lat'], "longitude": x['lng']}, "hasMap": x['maps']}
@@ -312,7 +310,7 @@ def optician(x):
 def page(out, title, desc, body, active='', store=None, loader=False, leaflet=False):
     depth = out.count('/')
     R = '../' * depth
-    canon = branch_url(store['slug']) if store else SITE + '/' + (out[:-10] if out.endswith('index.html') else out)
+    canon = store_url(store['slug']) if store else SITE + '/' + (out[:-10] if out.endswith('index.html') else out)
     lf_css = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">' if leaflet else ''
     lf_js = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>' if leaflet else ''
     ld = {"@context": "https://schema.org", "@type": "Optician",
@@ -343,7 +341,7 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 <script>(function(d){{d.classList.add('js');try{{var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,r=document.referrer,inside=r&&new URL(r).origin===location.origin;if(inside&&t!=='reload')d.classList.add('nocurtain')}}catch(e){{}}}})(document.documentElement)</script>
 {head_extra(out, canon, title, desc, store)}
 </head>
-<body data-root="{R}"{f' data-main="{SITE}/"' if store else ''}>
+<body data-root="{R}">
 {ldr}
 {header(R, active, store)}
 <main id="top">
@@ -360,10 +358,6 @@ def page(out, title, desc, body, active='', store=None, loader=False, leaflet=Fa
 </html>
 '''
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
-    if True:  # store links always go to the branch website; branch pages link back to the main website
-        doc = re.sub(r'href="(?:\.\./)*stores/([a-z-]+)/(?:index\.html)?"', lambda m: f'href="{branch_url(m[1])}"', doc)
-        if store:
-            doc = re.sub(r'href="\.\./\.\./(?!assets/)([^"]*)"', lambda m: f'href="{SITE}/{m[1]}"', doc)
     doc = re.sub(r'<img(?![^>]*decoding=)', '<img decoding="async"', doc)
     open(out, 'w', encoding='utf-8').write(doc)
     print('wrote', out)
@@ -976,49 +970,42 @@ def branch(s):
 <section class="sec soft"><div class="wrap">{head("At this store", f"Everything for your eyes in <em>{s['name']}.</em>")}<div class="cards">''' + ''.join(f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in services) + f'''</div></div></section>
 <section class="sec"><div class="wrap">{head("Authorised brands", "Only <em>originals.</em>", "Frames, sunglasses and lenses from authorised brands — available across iNeeds stores.")}{lens_logos(R)}</div></section>'''
     body += book_form(R, s, f'Book at iNeeds {s["name"]}', f'Visit us in <em>{s["name"]}.</em>')
-    body += f'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">Other iNeeds stores</span><h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">Visit another <em>branch.</em></h2><div class="others" style="margin-top:1.4rem">{others}</div><p style="margin-top:1.6rem">{btn(R + "index.html", "Back to iNeeds Opticals main site", True)}</p></div></section>'
-    page(f'branches/{s["slug"]}/index.html', f'iNeeds Opticals {s["name"]} | Optical Store &amp; Eye Test',
+    body += f'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">Other iNeeds stores</span><h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">Visit another <em>branch.</em></h2><div class="others" style="margin-top:1.4rem">{others}</div><p style="margin-top:1.6rem">{btn(R + "index.html", "Back to Home", True)}</p></div></section>'
+    page(f'stores/{s["slug"]}/index.html', f'iNeeds Opticals {s["name"]} | Optical Store &amp; Eye Test',
          f'iNeeds Opticals {s["name"]}: eye testing, eyeglasses, sunglasses and contact lenses in {s["area"]}. Call {s["phone_txt"]}, WhatsApp or get directions.', body, 'locations.html', store=s)
 
 # ================================================================ build
 if __name__ == '__main__':
-    pub = [{k: s[k] for k in ('slug', 'name', 'area', 'region', 'address', 'phone', 'phone_txt', 'wa', 'lat', 'lng', 'exact', 'dir', 'maps', 'hours')} | {'url': branch_url(s['slug'])} for s in STORES]
+    pub = [{k: s[k] for k in ('slug', 'name', 'area', 'region', 'address', 'phone', 'phone_txt', 'wa', 'lat', 'lng', 'exact', 'dir', 'maps', 'hours')} | {'url': f"/stores/{s['slug']}/"} for s in STORES]
     open('assets/stores.js', 'w', encoding='utf-8').write('/* generated by build.py — edit STORES there */\nwindow.INEEDS = ' + json.dumps({'main': MAIN_WA, 'stores': pub}, ensure_ascii=False, indent=1) + ';\n')
     home(); about(); why(); products(); myopia(); locations(); doctors(); corporate(); gallery(); contact()
     for s in STORES: branch(s)
     # sitemap
-    urls = ['', 'about.html', 'why-ineeds.html', 'products.html', 'myopia-control.html', 'locations.html', 'doctors.html', 'corporate.html', 'gallery.html', 'contact.html']
+    urls = ['', 'about.html', 'why-ineeds.html', 'products.html', 'myopia-control.html', 'locations.html', 'doctors.html', 'corporate.html', 'gallery.html', 'contact.html'] + [f"stores/{x['slug']}/" for x in STORES]
     import datetime
     today = datetime.date.today().isoformat()
     pr = lambda u: '1.0' if u == '' else '0.9' if u in ('locations.html', 'products.html') else '0.8' if u.startswith('stores/') else '0.7'
-    open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{branch_url(u.split("/")[1]) if u.startswith("stores/") else SITE + "/" + u}</loc><lastmod>{today}</lastmod><priority>{pr(u)}</priority></url>\n' for u in urls) + '</urlset>\n')
+    open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod><priority>{pr(u)}</priority></url>\n' for u in urls) + '</urlset>\n')
     CLOSED = ['moodabidri']   # removed stores: old addresses go to the Locations page
-    # Main website: old /stores/<slug>/ addresses move to the branch website
     red = []
-    for x in STORES:
-        for src in (f"/stores/{x['slug']}", f"/stores/{x['slug']}/", f"/stores/{x['slug']}/:rest+"):
-            red.append({"source": src, "destination": branch_url(x['slug']), "permanent": True})
     for c in CLOSED:
         for src in (f"/stores/{c}", f"/stores/{c}/", f"/stores/{c}/:rest+"):
             red.append({"source": src, "destination": f"{SITE}/locations.html", "permanent": False})
     open('vercel.json', 'w').write(json.dumps({"redirects": red}, indent=1))
-    # Branch website: assets, entry page, sitemap, robots, subdomain routing for later
-    import shutil
-    shutil.rmtree('branches/assets', ignore_errors=True)
-    shutil.copytree('assets', 'branches/assets')
+    # Old branch website: only forwards its links to the store pages here
     open('branches/index.html', 'w', encoding='utf-8').write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>iNeeds Opticals branches</title>
 <meta http-equiv="refresh" content="0;url={SITE}/locations.html"><link rel="canonical" href="{SITE}/locations.html"></head>
 <body><p><a href="{SITE}/locations.html">See all iNeeds stores</a></p><script>location.replace("{SITE}/locations.html")</script></body></html>
 ''')
-    bpr = BRANCH_SITE if not DOMAIN_LIVE else SITE
-    open('branches/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{branch_url(x["slug"])}</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n' for x in STORES) + '</urlset>\n')
-    open('branches/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BRANCH_SITE}/sitemap.xml\n')
-    routes = [{"src": f"/{c}(/.*)?", "status": 307, "headers": {"Location": f"{SITE}/locations.html"}} for c in CLOSED]
+    old = []
     for x in STORES:
-        sub = f"{x['slug']}.{DOMAIN}"
-        routes.append({"src": "/(index\\.html)?", "has": [{"type": "host", "value": sub}], "dest": f"/{x['slug']}/index.html"})
-        routes.append({"src": "/(.+\\.html)", "has": [{"type": "host", "value": sub}], "status": 308, "headers": {"Location": f"https://{DOMAIN}/$1"}})
-    open('branches/vercel.json', 'w').write(json.dumps({"routes": routes}, indent=1))
+        for src in (f"/{x['slug']}", f"/{x['slug']}/", f"/{x['slug']}/:rest+"):
+            old.append({"source": src, "destination": store_url(x['slug']), "permanent": True})
+    for c in CLOSED:
+        for src in (f"/{c}", f"/{c}/", f"/{c}/:rest+"):
+            old.append({"source": src, "destination": f"{SITE}/locations.html", "permanent": False})
+    old.append({"source": "/", "destination": f"{SITE}/locations.html", "permanent": True})
+    open('branches/vercel.json', 'w').write(json.dumps({"redirects": old}, indent=1))
     open('branches/.vercelignore', 'w').write('.vercel\n.env*\n.gitignore\n')
     open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print('done')

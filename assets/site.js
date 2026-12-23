@@ -6,7 +6,7 @@
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const D = window.INEEDS || { main: '918095428199', stores: [] };
   const ROOT = document.body.dataset.root || '';
-  const MAIN = document.body.dataset.main || ROOT;   // branch website links back to the main website
+  const MAIN = ROOT;
   if (!hasGsap || reduce) document.documentElement.classList.add('no-anim');
   $$('.cy').forEach(e => e.textContent = new Date().getFullYear());
   const fmt = n => '+' + n.slice(0, 2) + ' ' + n.slice(2, 7) + ' ' + n.slice(7);

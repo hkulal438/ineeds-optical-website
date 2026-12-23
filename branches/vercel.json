@@ -1,310 +1,219 @@
 {
- "routes": [
+ "redirects": [
   {
-   "src": "/moodabidri(/.*)?",
-   "status": 307,
-   "headers": {
-    "Location": "https://ineeds-optical.vercel.app/locations.html"
-   }
+   "source": "/surathkal",
+   "destination": "https://ineeds-optical.vercel.app/stores/surathkal/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "surathkal.ineedsopticals.com"
-    }
-   ],
-   "dest": "/surathkal/index.html"
+   "source": "/surathkal/",
+   "destination": "https://ineeds-optical.vercel.app/stores/surathkal/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "surathkal.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/surathkal/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/surathkal/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "bejai.ineedsopticals.com"
-    }
-   ],
-   "dest": "/bejai/index.html"
+   "source": "/bejai",
+   "destination": "https://ineeds-optical.vercel.app/stores/bejai/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "bejai.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/bejai/",
+   "destination": "https://ineeds-optical.vercel.app/stores/bejai/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "car-street.ineedsopticals.com"
-    }
-   ],
-   "dest": "/car-street/index.html"
+   "source": "/bejai/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/bejai/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "car-street.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/car-street",
+   "destination": "https://ineeds-optical.vercel.app/stores/car-street/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "kadri.ineedsopticals.com"
-    }
-   ],
-   "dest": "/kadri/index.html"
+   "source": "/car-street/",
+   "destination": "https://ineeds-optical.vercel.app/stores/car-street/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "kadri.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/car-street/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/car-street/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "kavoor.ineedsopticals.com"
-    }
-   ],
-   "dest": "/kavoor/index.html"
+   "source": "/kadri",
+   "destination": "https://ineeds-optical.vercel.app/stores/kadri/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "kavoor.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/kadri/",
+   "destination": "https://ineeds-optical.vercel.app/stores/kadri/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "udupi.ineedsopticals.com"
-    }
-   ],
-   "dest": "/udupi/index.html"
+   "source": "/kadri/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/kadri/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "udupi.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/kavoor",
+   "destination": "https://ineeds-optical.vercel.app/stores/kavoor/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "manipal.ineedsopticals.com"
-    }
-   ],
-   "dest": "/manipal/index.html"
+   "source": "/kavoor/",
+   "destination": "https://ineeds-optical.vercel.app/stores/kavoor/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "manipal.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/kavoor/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/kavoor/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "padubidri.ineedsopticals.com"
-    }
-   ],
-   "dest": "/padubidri/index.html"
+   "source": "/udupi",
+   "destination": "https://ineeds-optical.vercel.app/stores/udupi/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "padubidri.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/udupi/",
+   "destination": "https://ineeds-optical.vercel.app/stores/udupi/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "karkala.ineedsopticals.com"
-    }
-   ],
-   "dest": "/karkala/index.html"
+   "source": "/udupi/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/udupi/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "karkala.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/manipal",
+   "destination": "https://ineeds-optical.vercel.app/stores/manipal/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "kundapura.ineedsopticals.com"
-    }
-   ],
-   "dest": "/kundapura/index.html"
+   "source": "/manipal/",
+   "destination": "https://ineeds-optical.vercel.app/stores/manipal/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "kundapura.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/manipal/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/manipal/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "kundapura-titan.ineedsopticals.com"
-    }
-   ],
-   "dest": "/kundapura-titan/index.html"
+   "source": "/padubidri",
+   "destination": "https://ineeds-optical.vercel.app/stores/padubidri/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "kundapura-titan.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/padubidri/",
+   "destination": "https://ineeds-optical.vercel.app/stores/padubidri/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "hebri.ineedsopticals.com"
-    }
-   ],
-   "dest": "/hebri/index.html"
+   "source": "/padubidri/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/padubidri/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "hebri.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/karkala",
+   "destination": "https://ineeds-optical.vercel.app/stores/karkala/",
+   "permanent": true
   },
   {
-   "src": "/(index\\.html)?",
-   "has": [
-    {
-     "type": "host",
-     "value": "kalasa.ineedsopticals.com"
-    }
-   ],
-   "dest": "/kalasa/index.html"
+   "source": "/karkala/",
+   "destination": "https://ineeds-optical.vercel.app/stores/karkala/",
+   "permanent": true
   },
   {
-   "src": "/(.+\\.html)",
-   "has": [
-    {
-     "type": "host",
-     "value": "kalasa.ineedsopticals.com"
-    }
-   ],
-   "status": 308,
-   "headers": {
-    "Location": "https://ineedsopticals.com/$1"
-   }
+   "source": "/karkala/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/karkala/",
+   "permanent": true
+  },
+  {
+   "source": "/kundapura",
+   "destination": "https://ineeds-optical.vercel.app/stores/kundapura/",
+   "permanent": true
+  },
+  {
+   "source": "/kundapura/",
+   "destination": "https://ineeds-optical.vercel.app/stores/kundapura/",
+   "permanent": true
+  },
+  {
+   "source": "/kundapura/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/kundapura/",
+   "permanent": true
+  },
+  {
+   "source": "/kundapura-titan",
+   "destination": "https://ineeds-optical.vercel.app/stores/kundapura-titan/",
+   "permanent": true
+  },
+  {
+   "source": "/kundapura-titan/",
+   "destination": "https://ineeds-optical.vercel.app/stores/kundapura-titan/",
+   "permanent": true
+  },
+  {
+   "source": "/kundapura-titan/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/kundapura-titan/",
+   "permanent": true
+  },
+  {
+   "source": "/hebri",
+   "destination": "https://ineeds-optical.vercel.app/stores/hebri/",
+   "permanent": true
+  },
+  {
+   "source": "/hebri/",
+   "destination": "https://ineeds-optical.vercel.app/stores/hebri/",
+   "permanent": true
+  },
+  {
+   "source": "/hebri/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/hebri/",
+   "permanent": true
+  },
+  {
+   "source": "/kalasa",
+   "destination": "https://ineeds-optical.vercel.app/stores/kalasa/",
+   "permanent": true
+  },
+  {
+   "source": "/kalasa/",
+   "destination": "https://ineeds-optical.vercel.app/stores/kalasa/",
+   "permanent": true
+  },
+  {
+   "source": "/kalasa/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/stores/kalasa/",
+   "permanent": true
+  },
+  {
+   "source": "/moodabidri",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": false
+  },
+  {
+   "source": "/moodabidri/",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": false
+  },
+  {
+   "source": "/moodabidri/:rest+",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": false
+  },
+  {
+   "source": "/",
+   "destination": "https://ineeds-optical.vercel.app/locations.html",
+   "permanent": true
   }
  ]
 }

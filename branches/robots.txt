@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://ineeds-branches.vercel.app/sitemap.xml
