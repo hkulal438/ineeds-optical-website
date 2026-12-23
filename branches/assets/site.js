@@ -116,7 +116,6 @@
     if (hasGsap && !reduce) {
       gsap.from('.phero .crumbs, .phero h1, .phero .lead, .phero .ctas, .phero .facts', { y: 36, opacity: 0, duration: 1, ease: 'power3.out', stagger: .09, delay: .35 });
       gsap.from('.phero .pmedia', { clipPath: 'inset(0 0 100% 0 round 26px)', duration: 1.2, ease: 'power4.inOut', delay: .3 });
-      gsap.from('.cats .cat', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', stagger: .07, delay: .7 });
       if ($('.hglass')) {
         const path = $('.arcline path');
         if (path && getComputedStyle($('.arcline')).display !== 'none') {
@@ -163,12 +162,19 @@
     gsap.registerPlugin(ScrollTrigger);
     $$('[data-split]').forEach(h => {
       split(h);
-      gsap.from($$('.sw>span', h), { yPercent: 105, duration: .75, ease: 'power3.out', stagger: .025, scrollTrigger: { trigger: h, start: 'top 94%' } });
+      gsap.set($$('.sw>span', h), { yPercent: 105 });
     });
-    ScrollTrigger.batch('[data-reveal]', {
-      start: 'top 96%', once: true,
-      onEnter: els => gsap.fromTo(els, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out', stagger: .05, overwrite: true, clearProps: 'transform' })
-    });
+    /* Fade in whatever is really on screen. One owner per element: never add a second opacity tween to [data-reveal]. */
+    const showEls = els => gsap.fromTo(els, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out', stagger: { amount: Math.min(.35, els.length * .05) }, overwrite: true, clearProps: 'transform' });
+    const showHead = h => gsap.to($$('.sw>span', h), { yPercent: 0, duration: .75, ease: 'power3.out', stagger: .025, overwrite: true });
+    const rio = new IntersectionObserver(es => {
+      const on = es.filter(e => e.isIntersecting).map(e => e.target);
+      on.forEach(t => rio.unobserve(t));
+      on.filter(t => t.hasAttribute('data-split')).forEach(showHead);
+      const els = on.filter(t => t.hasAttribute('data-reveal'));
+      if (els.length) showEls(els);
+    }, { rootMargin: '0px 0px -3% 0px' });
+    $$('[data-reveal],[data-split]').forEach(e => rio.observe(e));
     $$('.num[data-to]').forEach(n => {
       const to = +n.dataset.to, o = { v: 0 };
       gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 92%', once: true }, onUpdate: () => n.textContent = Math.round(o.v).toLocaleString('en-IN') });
