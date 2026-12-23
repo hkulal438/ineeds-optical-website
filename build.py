@@ -378,9 +378,9 @@ PH2 = {
     'About iNeeds': ('assets/img/store-team.jpg', 'The iNeeds store team welcoming customers', '62% center'),
     'Why iNeeds?': ('assets/img/train-lab2.jpg', 'iNeeds team visiting a lens laboratory', '70% center'),
     'Products &amp; Lens Solutions': ('assets/img/hero-woman.jpg', 'Woman wearing glasses', '58% 30%'),
-    'Our Locations': ('assets/img/store-building.jpg', 'iNeeds Opticals store building', '60% center'),
+    'Our Locations': ('assets/img/store-front.webp', 'iNeeds Multi Brand Optical Store and Eye Clinic, Surathkal', '30% 62%'),
     'Gallery': ('assets/img/staff-visit.jpg', 'iNeeds team on a training visit', '55% center'),
-    'Contact Us': ('assets/img/store-surathkal.jpg', 'iNeeds Opticals Surathkal store', '55% center'),
+    'Contact Us': ('assets/img/store-front.webp', 'iNeeds Multi Brand Optical Store and Eye Clinic, Surathkal', '30% 62%'),
     'Corporate &amp; Institutional Services': ('assets/img/staff-essilor.jpg', 'iNeeds team at EssilorLuxottica', '55% center'),
 }
 
@@ -393,7 +393,7 @@ def phero2(R, crumbs, title, lead, media='', ctas='', cls='', extra='', art=''):
         if img and not img.startswith('http'): img = R + img
     elif img:
         img = R + img
-    right = art or (f'<div class="ph2-img"><img src="{img}" alt="{alt}" style="object-position:{pos}" fetchpriority="high"></div>' if img else '')
+    right = art or (f'<div class="ph2-img{" ph2-store" if "store-front" in img else ""}"><img src="{img}" alt="{alt}" style="object-position:{pos}" fetchpriority="high"></div>' if img else '')
     return f'''<section class="ph2{" ph2-art-on" if art else ""}">{right}<div class="wrap"><div class="ph2-tx">
   <span class="ph2-tag">{tag}</span>
   <h1>{title}</h1>
@@ -945,7 +945,7 @@ def branch(s):
     wa = s['wa'] or MAIN_WA
     mapframe = f'<iframe title="iNeeds {s["name"]} on Google Maps" src="{s["embed"]}" loading="lazy"></iframe>'
     if s['slug'] == 'surathkal':
-        art = f'<div class="ph2-img"><img src="{R}assets/img/store-surathkal.jpg" alt="iNeeds Opticals Surathkal store" style="object-position:50% center" fetchpriority="high"></div>'
+        art = f'<div class="ph2-img ph2-store"><img src="{R}assets/img/store-front.webp" alt="iNeeds Multi Brand Optical Store and Eye Clinic, Surathkal" style="object-position:30% 62%" fetchpriority="high"></div>'
     else:
         art = f'<div class="ph2-img ph2-map">{mapframe}</div>'
     body = phero2(R, [f'<a href="{R}locations.html">Locations</a>', f'iNeeds {s["name"]}'], f'iNeeds Opticals <em>{s["name"]}</em>',
