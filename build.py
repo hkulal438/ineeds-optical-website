@@ -376,7 +376,7 @@ def phero(R, crumbs, title, lead, media='', ctas='', cls='', extra=''):
 
 PH2 = {
     'About iNeeds': ('assets/img/store-team.jpg', 'The iNeeds store team welcoming customers', '62% center'),
-    'Why iNeeds?': ('assets/img/train-lab2.jpg', 'iNeeds team visiting a lens laboratory', '70% center'),
+    'Why iNeeds?': ('assets/img/train-lab-hero.webp', 'iNeeds team visiting a lens laboratory', '70% center'),
     'Products &amp; Lens Solutions': ('assets/img/hero-woman.jpg', 'Woman wearing glasses', '58% 30%'),
     'Our Locations': ('assets/img/store-front.webp', 'iNeeds Multi Brand Optical Store and Eye Clinic, Surathkal', '30% 62%'),
     'Gallery': ('assets/img/staff-visit.jpg', 'iNeeds team on a training visit', '55% center'),
