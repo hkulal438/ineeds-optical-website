@@ -944,6 +944,34 @@ def contact():
     page('contact.html', 'Contact iNeeds Opticals — Call, WhatsApp or Visit a Store', 'Contact iNeeds Opticals: call +91 80954 28199, WhatsApp, or visit one of 13 stores across Mangaluru and Udupi.', body, 'contact.html')
 
 # ================================================================ BRANCH TEMPLATE
+# Certificates: the Ray-Ban one is for every store. The others belong to one store only (key = slug).
+CERT_ALL = [('cert-rayban', 'cert-rb', 'Ray-Ban Certified Store certificate, EssilorLuxottica', 'Ray-Ban Certified Store', 'Certified by EssilorLuxottica, the makers of Ray-Ban. Every Ray-Ban you buy here is genuine.')]
+CERT_STORE = {'surathkal': [
+    ('cert-zeiss', 'cert-zs', 'ZEISS Vision Partner certificate for Chaithanya I Needs, Surathkal', 'ZEISS Vision Partner', 'Our Surathkal store is a certified partner for ZEISS precision lenses.')]}
+
+# Testimonials shown under the certificates: logo, quote, name, role
+TESTI_STORE = {'surathkal': ('testi-alc', 'I Need Opticals provides excellent-quality eyewear with superb service. Mr. Yogish Naik gives personal attention and correct guidance. Great collection, reasonable prices, and fast service. Truly satisfied!', 'Dr. Priya', 'Subsidy Loan Consultant, ALC')}
+
+def testi(R, s):
+    if s['slug'] not in TESTI_STORE: return ''
+    img, q, name, role = TESTI_STORE[s['slug']]
+    return f'''<section class="sec" id="testimonial"><div class="wrap"><figure class="tst" data-reveal>
+  <img src="{R}assets/img/{img}.webp" alt="ALC logo" width="120" height="120" loading="lazy">
+  <div><span class="eyebrow">Testimonial</span><blockquote>“{q}”</blockquote><figcaption><b>{name}</b><span>{role}</span></figcaption></div>
+</figure></div></section>'''
+
+def certs(R, s):
+    items = CERT_ALL + CERT_STORE.get(s['slug'], [])
+    fig = lambda f, c, alt: f'<div class="cert-ph {c}"><img src="{R}assets/img/{f}.webp" alt="{alt}" loading="lazy"></div>'
+    if len(items) == 1:
+        f, c, alt, t, p = items[0]
+        return f'''<section class="sec" id="certifications"><div class="wrap cert-one">
+  <div data-reveal>{fig(f, c, alt)}</div>
+  <div><span class="eyebrow">Certifications</span><h2 class="h2" data-split>{t.replace("Certified Store", "<em>Certified Store.</em>")}</h2><p class="lead" data-reveal>{p}</p></div>
+</div></section>'''
+    cards = ''.join(f'<figure class="cert" data-reveal>{fig(f, c, alt)}<figcaption><h3>{t}</h3><p>{p}</p></figcaption></figure>' for f, c, alt, t, p in items)
+    return f'<section class="sec" id="certifications"><div class="wrap">{head("Certifications", "Certified and <em>trusted.</em>", f"The certificates you will find on the wall at our {s['name']} store.")}<div class="certs">{cards}</div></div></section>'
+
 def branch(s):
     R = '../../'
     others = ''.join(f'<a class="pin" href="{R}stores/{o["slug"]}/">{I["pin"]}{o["name"]}</a>' for o in STORES if o['slug'] != s['slug'])
@@ -978,6 +1006,7 @@ def branch(s):
 </div></section>
 <section class="sec soft"><div class="wrap">{head("At this store", f"Everything for your eyes in <em>{s['name']}.</em>")}<div class="cards">''' + ''.join(f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in services) + f'''</div></div></section>
 <section class="sec"><div class="wrap">{head("Authorised brands", "Only <em>originals.</em>", "Frames, sunglasses and lenses from authorised brands — available across iNeeds stores.")}{lens_logos(R)}</div></section>'''
+    body += certs(R, s) + testi(R, s)
     body += book_form(R, s, f'Book at iNeeds {s["name"]}', f'Visit us in <em>{s["name"]}.</em>')
     body += f'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">Other iNeeds stores</span><h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">Visit another <em>branch.</em></h2><div class="others" style="margin-top:1.4rem">{others}</div><p style="margin-top:1.6rem">{btn(R + "index.html", "Back to Home", True)}</p></div></section>'
     page(f'stores/{s["slug"]}/index.html', f'iNeeds Opticals {s["name"]} | Optical Store &amp; Eye Test',
