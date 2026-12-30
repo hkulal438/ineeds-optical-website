@@ -947,7 +947,7 @@ def contact():
 # ================================================================ BRANCH TEMPLATE
 # Certificates: the Ray-Ban one is for every store. The others belong to one store only (key = slug).
 CERT_ALL = [('cert-rayban', 'cert-rb', 'Ray-Ban Certified Store certificate, EssilorLuxottica', 'Ray-Ban Certified Store', 'Certified by EssilorLuxottica, the makers of Ray-Ban. Every Ray-Ban you buy here is genuine.')]
-ZEISS = ('cert-zeiss', 'cert-zs', 'ZEISS Vision Partner certificate for Chaithanya I Needs, Surathkal', 'ZEISS Vision Partner')
+ZEISS = ('cert-zeiss-full', 'cert-zs', 'ZEISS Vision Partner certificate for Chaithanya I Needs, Surathkal', 'ZEISS Vision Partner')
 CERT_STORE = {
     'surathkal': [ZEISS + ('Our Surathkal store is a certified partner for ZEISS precision lenses.',),
                   ('cert-testimonial', 'cert-ts', 'Testimonial certificate from Dr. Priya, ALC: I Need Opticals provides excellent-quality eyewear with superb service', 'Testimonial', 'From Dr. Priya, Subsidy Loan Consultant, ALC.')],
