@@ -951,6 +951,13 @@ ZEISS = ('cert-zeiss-full', 'cert-zs', 'ZEISS Vision Partner certificate for Cha
 CERT_STORE = {
     'surathkal': [ZEISS + ('Our Surathkal store is a certified partner for ZEISS precision lenses.',),
                   ('cert-testimonial', 'cert-ts', 'Testimonial certificate from Dr. Priya, ALC: I Need Opticals provides excellent-quality eyewear with superb service', 'Testimonial', 'From Dr. Priya, Subsidy Loan Consultant, ALC.')],
+    'manipal': [   # iNeeds Trendz; three upright ones first, then three wide ones
+        ('cert-essilor-appreciation', '', 'Essilor Certificate of Appreciation to I Needs Trendz for the Eyezen category, 2025', 'Essilor Certificate of Appreciation', 'For being a pioneer in building the Eyezen category in 2025.'),
+        ('cert-essilor-letter', '', 'Essilor Experts Program welcome letter to Gajanana Nayak, I Needs Trendz', 'Essilor Experts Program', 'Welcome letter from Essilor to Gajanana Nayak of iNeeds Trendz.'),
+        # the certificate ran June 2024 to May 2026: keep the years in the caption until a renewed one arrives
+        ('cert-essilor-excellence', 'wide', 'Essilor Certificate of Excellence naming I Needs Trendz an Essilor Expert', 'Essilor Certificate of Excellence', 'iNeeds Trendz was certified as an Essilor Expert for 2024 to 2026.'),
+        ('cert-vision-academy', 'wide', 'International Vision Academy certificate for Gajanana Nayak, Singapore, June 2015', 'International Vision Academy', 'Gajanana Nayak completed “Focus in on your Lens Business” in Singapore, 2015.'),
+        ('cert-bausch-lomb', 'wide', 'Bausch + Lomb Elite Members 2014 certificate for I Needs Opticals', 'Bausch + Lomb Elite Member', 'Recognised as a Privileged Retailer of contact lenses and lens care in 2014.')],
     # the certificate itself is issued to Surathkal, so the caption says so
     'kundapura': [ZEISS + ('iNeeds is a ZEISS Vision Partner. Certificate issued to our Surathkal store.',)]}
 

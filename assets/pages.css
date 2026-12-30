@@ -1329,3 +1329,7 @@ body.menu-open .mnav .mlist .mi{opacity:1;transform:none;transition-delay:.12s,.
   .cert figcaption{padding:1rem 1rem 1.2rem}.cert h3{font-size:1.05rem}.cert p{font-size:.9rem}
 }
 @media (max-width:600px){.certs.c2,.certs.c3{grid-template-columns:minmax(0,420px);justify-content:center}}
+.cert-ph{cursor:zoom-in}
+.cert-ph.wide{aspect-ratio:4/3}
+@media (min-width:601px) and (max-width:900px){.certs.c6{gap:.9rem}}
+@media (max-width:600px){.certs.c6{grid-template-columns:minmax(0,420px);justify-content:center}}

@@ -550,6 +550,24 @@
     }), { threshold: .35 }).observe($('.himg-in'));
   }
 
+  /* ---------- Certificates: tap to see one full size ---------- */
+  const certs = $$('.cert-ph img');
+  if (certs.length) {
+    const box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Certificate');
+    box.innerHTML = '<div><img alt=""><p></p></div><button class="x" aria-label="Close">✕</button>';
+    document.body.append(box);
+    let from = null;
+    const shut = () => { box.classList.remove('on'); lenis && lenis.start(); from && from.focus({ preventScroll: true }); from = null; };
+    certs.forEach(i => {
+      const b = i.parentElement; b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'Enlarge: ' + i.alt);
+      const show = () => { from = b; $('img', box).src = i.src; $('img', box).alt = i.alt; $('p', box).textContent = $('h3', b.parentElement)?.textContent || ''; box.classList.add('on'); lenis && lenis.stop(); $('.x', box).focus({ preventScroll: true }); };
+      b.addEventListener('click', show);
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    });
+    box.addEventListener('click', e => { if (e.target.tagName !== 'IMG') shut(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) shut(); });
+  }
+
   /* ---------- Gallery filter + lightbox ---------- */
   const gal = $('.masonry');
   if (gal) {
