@@ -905,12 +905,13 @@ def corporate():
 def gallery():
     R = ''
     body = phero2(R, ['Gallery'], 'Moments from <em>the iNeeds family.</em>', 'Our stores, our people, our founders and our training — plus videos, campaigns and CSR.', '', btn('#photos', 'Photos') + btn('#videos', 'Videos', True) + btn('#csr', 'CSR &amp; campaigns', True))
-    G = [('stores', 'store-surathkal', 'iNeeds Surathkal store front'), ('team', 'store-team', 'Our Surathkal team'), ('founders', 'brothers-expo', 'The i·needs brothers at an international expo'),
+    G = [('camps', 'camp-team', 'Health check-up camp at HPCL, Mangalore POL Terminal'), ('camps', 'camp-eyetest', 'Eye testing at the HPCL camp'), ('camps', 'camp-checkup', 'Staff health check-ups at the HPCL camp'),
+         ('stores', 'store-surathkal', 'iNeeds Surathkal store front'), ('team', 'store-team', 'Our Surathkal team'), ('founders', 'brothers-expo', 'The i·needs brothers at an international expo'),
          ('stores', 'store-building', 'Amrutha Saudha, Surathkal'), ('training', 'train-factory', 'Founders at a lens factory'), ('team', 'staff-groups', 'Our staff'),
          ('training', 'train-coopervision', 'CooperVision Centre of Innovation'), ('founders', 'brothers', 'The i·needs brothers'), ('training', 'staff-essilor', 'Staff at EssilorLuxottica'),
          ('training', 'train-lab', 'Lens laboratory visit'), ('founders', 'yogish', 'H Yogish Nayak, Optometrist &amp; Optician'), ('training', 'train-carrera', 'At a Carrera event'),
          ('team', 'staff-visit', 'Staff factory visit'), ('training', 'train-expo', 'International optical expo'), ('training', 'train-lab3', 'Lens production'), ('training', 'train-lab4', 'Lens production line')]
-    tabs = ''.join(f'<button class="ftab{" on" if k == "all" else ""}" data-f="{k}">{n}</button>' for k, n in [('all', 'All'), ('stores', 'Stores'), ('team', 'Team'), ('founders', 'Founders'), ('training', 'Training')])
+    tabs = ''.join(f'<button class="ftab{" on" if k == "all" else ""}" data-f="{k}">{n}</button>' for k, n in [('all', 'All'), ('camps', 'Eye Check-up Camps'), ('stores', 'Stores'), ('team', 'Team'), ('founders', 'Founders'), ('training', 'Training')])
     body += f'<section class="sec" id="photos"><div class="wrap">{head("Photo Gallery", "Our stores &amp; <em>our people.</em>", "", True)}<div class="gtabs">{tabs}</div><div class="masonry">' + ''.join(
         f'<figure data-cat="{c}" data-reveal><img src="assets/img/{f}.jpg" alt="{a}" loading="lazy"><figcaption>{a}</figcaption></figure>' for c, f, a in G) + '</div></div></section>'
     body += '<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><div><img alt=""><p></p></div><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>'
@@ -926,7 +927,7 @@ def gallery():
     body += f'<section class="sec" id="csr"><div class="wrap">{head("CSR &amp; Campaigns", "Giving back to <em>our community.</em>", "Campaigns, events and awareness programmes — photos and details to be added by the iNeeds team.")}<div class="cards c4">' + ''.join(
         f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in camps) + f'</div><p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">CSR photographs and event descriptions {TBC}</p></div></section>'
     body += band(R, 'Follow iNeeds on Instagram.', 'New arrivals, offers and moments from our stores.', btn(IG, '@chaithanya_ineeds', False, True))
-    page('gallery.html', 'Gallery, Videos &amp; CSR | iNeeds Opticals', 'Photos of iNeeds Opticals stores, team, founders and training, plus videos and CSR campaigns.', body, 'gallery.html')
+    page('gallery.html', 'Gallery, Videos &amp; CSR | iNeeds Opticals', 'Photos of iNeeds Opticals eye check-up camps, stores, team, founders and training, plus videos and CSR campaigns.', body, 'gallery.html')
 
 # ================================================================ CONTACT
 def contact():
@@ -955,10 +956,10 @@ TESTI_STORE = {'surathkal': ('testi-alc', 'I Need Opticals provides excellent-qu
 def testi(R, s):
     if s['slug'] not in TESTI_STORE: return ''
     img, q, name, role = TESTI_STORE[s['slug']]
-    return f'''<section class="sec" id="testimonial"><div class="wrap"><figure class="tst" data-reveal>
-  <img src="{R}assets/img/{img}.webp" alt="ALC logo" width="120" height="120" loading="lazy">
-  <div><span class="eyebrow">Testimonial</span><blockquote>“{q}”</blockquote><figcaption><b>{name}</b><span>{role}</span></figcaption></div>
-</figure></div></section>'''
+    return f'''<figure class="cert cert-t" data-reveal><div class="cert-ph"><div class="tst">
+  <img src="{R}assets/img/{img}.webp" alt="ALC logo" width="240" height="240" loading="lazy">
+  <blockquote>“{q}”</blockquote></div></div>
+  <figcaption><h3>Testimonial</h3><p>{name}, {role}</p></figcaption></figure>'''
 
 def certs(R, s):
     items = CERT_ALL + CERT_STORE.get(s['slug'], [])
@@ -970,7 +971,7 @@ def certs(R, s):
   <div><span class="eyebrow">Certifications</span><h2 class="h2" data-split>{t.replace("Certified Store", "<em>Certified Store.</em>")}</h2><p class="lead" data-reveal>{p}</p></div>
 </div></section>'''
     cards = ''.join(f'<figure class="cert" data-reveal>{fig(f, c, alt)}<figcaption><h3>{t}</h3><p>{p}</p></figcaption></figure>' for f, c, alt, t, p in items)
-    return f'<section class="sec" id="certifications"><div class="wrap">{head("Certifications", "Certified and <em>trusted.</em>", f"The certificates you will find on the wall at our {s['name']} store.")}<div class="certs">{cards}</div></div></section>'
+    return f'<section class="sec" id="certifications"><div class="wrap">{head("Certifications", "Certified and <em>trusted.</em>", f"The certificates and kind words you will find on the wall at our {s['name']} store.")}<div class="certs">{cards}{testi(R, s)}</div></div></section>'
 
 def branch(s):
     R = '../../'
@@ -1006,7 +1007,7 @@ def branch(s):
 </div></section>
 <section class="sec soft"><div class="wrap">{head("At this store", f"Everything for your eyes in <em>{s['name']}.</em>")}<div class="cards">''' + ''.join(f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in services) + f'''</div></div></section>
 <section class="sec"><div class="wrap">{head("Authorised brands", "Only <em>originals.</em>", "Frames, sunglasses and lenses from authorised brands — available across iNeeds stores.")}{lens_logos(R)}</div></section>'''
-    body += certs(R, s) + testi(R, s)
+    body += certs(R, s)
     body += book_form(R, s, f'Book at iNeeds {s["name"]}', f'Visit us in <em>{s["name"]}.</em>')
     body += f'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">Other iNeeds stores</span><h2 class="h2" style="font-size:clamp(1.8rem,3vw,2.6rem)">Visit another <em>branch.</em></h2><div class="others" style="margin-top:1.4rem">{others}</div><p style="margin-top:1.6rem">{btn(R + "index.html", "Back to Home", True)}</p></div></section>'
     page(f'stores/{s["slug"]}/index.html', f'iNeeds Opticals {s["name"]} | Optical Store &amp; Eye Test',
