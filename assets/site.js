@@ -312,11 +312,11 @@
     const ranked = rank(me), top = ranked.slice(0, 3);
     if (nm.res) {
       nm.res.innerHTML = top.map((r, k) => {
-        const s = r.s, addr = s.address ? esc(s.address) : esc(s.area) + ' <small>(exact address to be confirmed)</small>';
+        const s = r.s, addr = s.address ? esc(s.address) : esc(s.area);
         return `<article class="nm-card${k ? '' : ' best'}" style="--k:${k}">
           ${k ? '' : '<span class="nm-badge">Nearest to you</span>'}
           <div class="nm-top"><h3>iNeeds ${esc(s.name)}</h3><div class="nm-km"><b>${s.exact ? fmtKm(r.d) : '~' + (r.d < 1 ? '1 km' : fmtKm(r.d))}</b><span>${s.exact ? 'away' : 'approx.'}</span></div></div>
-          <ul class="nm-meta"><li>${pinI}<span>${addr}</span></li><li>${phoneI}<a href="tel:${s.phone}">${esc(s.phone_txt)}</a></li><li>${clockI}<span>${s.hours ? esc(s.hours) : 'Timings to be confirmed'}</span></li></ul>
+          <ul class="nm-meta"><li>${pinI}<span>${addr}</span></li><li>${phoneI}<a href="tel:${s.phone}">${esc(s.phone_txt)}</a></li>${s.hours ? `<li>${clockI}<span>${esc(s.hours)}</span></li>` : ''}</ul>
           <div class="nm-acts"><a class="btn" href="${dirUrl(s, origin)}" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:${s.phone}">Call</a><a class="btn btn-line" href="${s.url}">Store page</a></div>
         </article>`;
       }).join('');

@@ -34,7 +34,7 @@ GOOGLE_SURATHKAL = 'https://maps.google.com/?cid=4826128417507577075'
 
 # ---------------------------------------------------------------- stores
 # wa: that branch's WhatsApp (country code + number, digits only). '' = use main number.
-# exact: True when lat/lng/map are the store's verified Google listing; False = city-level, to be confirmed.
+# exact: True when lat/lng/map are the store's verified Google listing; False = town-level pin only.
 STORES = [
     dict(slug='surathkal', name='Surathkal', area='Surathkal, Mangaluru', region='Dakshina Kannada',
          address='Society Building, NH-66, Near Bus Stand, Surathkal, Mangaluru, Karnataka 575014',
@@ -157,9 +157,9 @@ NAV = [
                                    ('Contact Lenses', 'products.html#contact', ''), ('Smart Glasses', 'products.html#smart', ''),
                                    ('Premium Lens Brands', 'products.html#lens-brands', ''), ('Myopia Control Lenses', 'myopia-control.html', 'For children')]),
     ('Locations', 'locations.html', 'STORES'),
-    ('Doctors', 'doctors.html', [('Doctors &amp; Optometrists', 'doctors.html', ''), ('Hospital Associations', 'doctors.html#hospitals', '')]),
+    ('Doctors', 'doctors.html', [('Eye Specialist', 'doctors.html#doctors', ''), ('Optometrists &amp; Opticians', 'doctors.html#optometrists', '')]),
     ('Corporate', 'corporate.html', None),
-    ('Gallery', 'gallery.html', [('Photos', 'gallery.html', ''), ('Videos', 'gallery.html#videos', ''), ('CSR &amp; Campaigns', 'gallery.html#csr', '')]),
+    ('Gallery', 'gallery.html', [('Photos', 'gallery.html', ''), ('CSR &amp; Campaigns', 'gallery.html#csr', '')]),
     ('Contact', 'contact.html', None),
 ]
 
@@ -446,7 +446,6 @@ def store_pins(R):
             f'<a class="pin" data-slug="{s["slug"]}" href="{R}stores/{s["slug"]}/">{I["pin"]}{s["name"]}</a>' for s in ss) + '</div></div>')
     return ''.join(out)
 
-TBC = '<span class="tbc">To be confirmed</span>'
 BRANDS_FRAMES = ['Ray-Ban', 'Oakley', 'Vogue', 'Emporio Armani', 'Maui Jim', 'Montblanc', 'BOSS', 'Carrera', 'Police', 'Silhouette', 'Tommy Hilfiger', 'Calvin Klein', 'DKNY', 'Lacoste', "Levi's", 'Polaroid', 'Fossil', 'ELLE', 'Esprit', 'Lee Cooper', 'French Connection', 'Charmant', 'Stepper', 'Nike', 'adidas', 'Puma']
 
 def lens_logos(R):
@@ -687,7 +686,6 @@ def why():
     <figure data-reveal><img src="assets/img/train-lab2.jpg" alt="Lens production line" loading="lazy"><figcaption>Lens production line</figcaption></figure>
     <figure data-reveal><img src="assets/img/staff-groups.jpg" alt="iNeeds staff training groups" loading="lazy"><figcaption>Our staff</figcaption></figure>
   </div>
-  <p class="center" style="color:var(--mute);font-size:.88rem;margin-top:1rem" data-reveal>Training certificates and company certifications will be added here. {TBC}</p>
 </div></section>
 <section class="sec soft" id="reviews"><div class="wrap">{head("Customer Testimonials", "What our customers <em>say.</em>", "", True)}
   <div class="rating" data-reveal><div class="big">4.9</div><div><div class="stars">★★★★★</div><p style="font-size:.95rem;margin:.3rem 0">From 143 Google reviews of iNeeds Surathkal</p><div class="g">Approved customer reviews will be displayed here.</div></div><div style="margin-left:auto">{btn(GOOGLE_SURATHKAL, "Read on Google", True, True)}</div></div>
@@ -751,7 +749,7 @@ def myopia():
 </div></section>
 <section class="sec" id="how"><div class="wrap">{head("How it works at iNeeds", "Four simple <em>steps.</em>")}
   <div class="steps-h"><div data-reveal><h4>Eye assessment</h4><p>A comprehensive eye test for your child by our optometrists.</p></div><div data-reveal><h4>Expert advice</h4><p>We explain whether myopia control lenses suit your child, and the options available.</p></div><div data-reveal><h4>Fitting</h4><p>Lenses fitted in a comfortable, durable frame your child will like wearing.</p></div><div data-reveal><h4>Follow-up</h4><p>Regular check-ups to track progress and update lenses when needed.</p></div></div>
-  <p style="margin-top:2rem;font-size:.85rem;color:var(--mute)" data-reveal>Myopia control lenses help slow progression; they do not cure myopia, and results vary from child to child. Our optometrists will advise what is right for your child. Specific lens brands offered will be listed here. {TBC}</p>
+  <p style="margin-top:2rem;font-size:.85rem;color:var(--mute)" data-reveal>Myopia control lenses help slow progression; they do not cure myopia, and results vary from child to child. Our optometrists will advise what is right for your child.</p>
 </div></section>'''
     body += f'''<section class="sec soft"><div class="wrap faq-grid"><div><span class="eyebrow">Parents ask</span><h2 class="h2" data-split>Questions, <em>answered.</em></h2></div><div class="faqs" data-reveal>
   <div class="qa open"><button aria-expanded="true">At what age can my child start?<span class="pm"></span></button><div class="ans"><div><p>Our optometrists assess each child individually. Bring your child in for an eye test and we will advise based on their eyes and prescription history.</p></div></div></div>
@@ -763,11 +761,10 @@ def myopia():
 
 # ================================================================ LOCATIONS
 def store_card(R, s):
-    addr = esc(s['address']) if s['address'] else f'{s["area"]} &nbsp;{TBC}'
-    hours = s['hours'] or f'Store timings {TBC}'
+    addr = esc(s['address']) if s['address'] else s["area"]
     return f'''<article class="scard" data-slug="{s["slug"]}" id="{s["slug"]}" data-reveal>
   <div class="top"><div><span class="reg">{s["region"]}</span><h3>iNeeds {s["name"]}</h3></div><span class="dist" hidden></span></div>
-  <div class="meta"><div>{I["pin-o"]}<span>{addr}</span></div><div>{I["phone-o"]}<a href="tel:{s["phone"]}">{s["phone_txt"]}</a></div><div>{I["clock-o"]}<span>{hours}</span></div>{f'<div>{I["star-o"]}<span>{s["rating"]} ★ on Google ({s["reviews"]} reviews)</span></div>' if s["rating"] else ''}</div>
+  <div class="meta"><div>{I["pin-o"]}<span>{addr}</span></div><div>{I["phone-o"]}<a href="tel:{s["phone"]}">{s["phone_txt"]}</a></div>{f'<div>{I["clock-o"]}<span>{s["hours"]}</span></div>' if s["hours"] else ''}{f'<div>{I["star-o"]}<span>{s["rating"]} ★ on Google ({s["reviews"]} reviews)</span></div>' if s["rating"] else ''}</div>
   <div class="acts"><a class="btn" href="{R}stores/{s["slug"]}/">Store page {I["arrow"]}</a><a class="btn btn-line" href="{s["dir"]}" target="_blank" rel="noopener">Directions</a><a class="btn btn-line" href="https://wa.me/{s["wa"] or MAIN_WA}" target="_blank" rel="noopener">WhatsApp</a></div>
 </article>'''
 
@@ -795,7 +792,7 @@ def locations():
   </div>
   <div class="loc-tools"><input id="q" type="search" placeholder="Search by town or area…" aria-label="Search stores">{tabs}</div>
   <div class="loc-layout"><div class="store-list" id="storeList">{''.join(store_card(R, s) for s in STORES)}</div><div id="storeMap" data-lenis-prevent role="region" aria-label="Map of iNeeds stores"></div></div>
-  <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing all {len(STORES)} stores. Some addresses and timings are still to be added. Map pins for stores marked “to be confirmed” show the town, not the exact shop.</p>
+  <p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">Showing all {len(STORES)} stores. Some map pins show the town, not the exact shop. Please call the store for directions.</p>
 </div></section>'''
     body += book_form(R)
     page('locations.html', 'Optical Stores Near You | iNeeds Store Locator', 'Find your nearest iNeeds Opticals store: Surathkal, Mangaluru, Kavoor, Udupi, Manipal, Padubidri, Karkala, Kundapura, Hebri and Kalasa. Addresses, phone, directions and WhatsApp.', body, 'locations.html', leaflet=True)
@@ -845,15 +842,9 @@ f.addEventListener('submit',function(){{var v=(t.value||'{MAIN_WA}|').split('|')
   <div class="person" data-reveal><div class="ph"><img src="assets/img/yogish.jpg" alt="H Yogish Nayak" loading="lazy"></div>
     <div><h3>H Yogish Nayak</h3><p class="role">Optometrist &amp; Optician</p><div class="quals"><span class="chip">Optometry</span><span class="chip">iNeeds</span></div>
       <p style="color:var(--ink-2)">“Your eyes deserve professional care, not just a pair of spectacles.” Yogish leads iNeeds’ focus on comprehensive eye testing, genuine products and reliable after-sales service across our stores.</p></div></div>
-  <div class="cards" style="margin-top:18px"><div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>More profiles coming soon</b>Optometrists from each store — qualifications, specialisations and photographs.</div></div>
-    <div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>Associated doctors</b>Visiting ophthalmologists and consultants.</div></div>
-    <div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>Your profile here</b>Designed to add new profiles easily.</div></div></div>
-</div></section>
-<section class="sec" id="hospitals"><div class="wrap">{head("Hospital &amp; Institutional Associations", "Working with <em>hospitals and institutions.</em>", "Partner hospitals, eye-care institutions and referral associations — logos and details shown subject to approval.")}
-  <div class="cards c4">{''.join(f'<div class="ghost" data-reveal><div>{I["c-hosp"].replace("<svg", "<svg")}<b>Partner {k}</b>Logo &amp; association details {TBC}</div></div>' for k in range(1, 5))}</div>
 </div></section>'''
     body += band(R, 'Book a consultation.', 'Eye check-ups at the iNeeds Clinic, Surathkal, and eye tests at all our stores.', btn('contact.html#book', 'Book an appointment') + btn(f'https://wa.me/{MAIN_WA}', 'WhatsApp us', True, True))
-    page('doctors.html', 'Doctors, Optometrists &amp; Hospital Associations | iNeeds Opticals', 'Meet Dr Ajay A. Kudva, consultant eye specialist at the iNeeds Clinic, Surathkal, and the optometrists of iNeeds Opticals.', body, 'doctors.html')
+    page('doctors.html', 'Doctors &amp; Optometrists | iNeeds Opticals', 'Meet Dr Ajay A. Kudva, consultant eye specialist at the iNeeds Clinic, Surathkal, and the optometrists of iNeeds Opticals.', body, 'doctors.html')
 
 # ================================================================ CORPORATE
 def corporate():
@@ -904,7 +895,7 @@ def corporate():
 # ================================================================ GALLERY
 def gallery():
     R = ''
-    body = phero2(R, ['Gallery'], 'Moments from <em>the iNeeds family.</em>', 'Our stores, our people, our founders and our training — plus videos, campaigns and CSR.', '', btn('#photos', 'Photos') + btn('#videos', 'Videos', True) + btn('#csr', 'CSR &amp; campaigns', True))
+    body = phero2(R, ['Gallery'], 'Moments from <em>the iNeeds family.</em>', 'Our stores, our people, our founders and our training — plus campaigns and CSR.', '', btn('#photos', 'Photos') + btn('#csr', 'CSR &amp; campaigns', True))
     G = [('camps', 'camp-team', 'Health check-up camp at HPCL, Mangalore POL Terminal'), ('camps', 'camp-eyetest', 'Eye testing at the HPCL camp'), ('camps', 'camp-checkup', 'Staff health check-ups at the HPCL camp'),
          ('stores', 'store-surathkal', 'iNeeds Surathkal store front'), ('team', 'store-team', 'Our Surathkal team'), ('founders', 'brothers-expo', 'The i·needs brothers at an international expo'),
          ('stores', 'store-building', 'Amrutha Saudha, Surathkal'), ('training', 'train-factory', 'Founders at a lens factory'), ('team', 'staff-groups', 'Our staff'),
@@ -915,19 +906,14 @@ def gallery():
     body += f'<section class="sec" id="photos"><div class="wrap">{head("Photo Gallery", "Our stores &amp; <em>our people.</em>", "", True)}<div class="gtabs">{tabs}</div><div class="masonry">' + ''.join(
         f'<figure data-cat="{c}" data-reveal><img src="assets/img/{f}.jpg" alt="{a}" loading="lazy"><figcaption>{a}</figcaption></figure>' for c, f, a in G) + '</div></div></section>'
     body += '<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><div><img alt=""><p></p></div><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>'
-    play = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'
-    body += f'''<section class="sec dark" id="videos" style="background-color:var(--ink)"><div class="wrap">{head("Videos", "Corporate &amp; <em>promotional videos.</em>", "Existing iNeeds videos will be embedded here, with room for new ones.")}
-  <div class="videos"><div class="vid" data-reveal style="background-image:url(assets/img/store-team.jpg)"><div>{play}<b>Corporate video</b><small>To be added</small></div></div>
-  <div class="vid" data-reveal style="background-image:url(assets/img/brothers-expo.jpg)"><div>{play}<b>Our journey</b><small>To be added</small></div></div>
-  <div class="vid" data-reveal style="background-image:url(assets/img/staff-groups.jpg)"><div>{play}<b>Future videos</b><small>YouTube / Instagram</small></div></div></div></div></section>'''
     camps = [('c-camp', 'Eye-care awareness drives', 'Campaigns that remind families to get their eyes tested regularly — “We take care of all your eye needs.”'),
              ('c-shield', 'Go for originals', 'Our “Don’t fall for imitation” campaign helps customers spot fake and copy eyewear.'),
              ('c-eye', 'Free eye-screening camps', 'Screening camps for communities, schools and workplaces.'),
              ('c-leaf', 'Vocal for local', 'Proudly local — a coastal Karnataka business serving its own community since 1994.')]
-    body += f'<section class="sec" id="csr"><div class="wrap">{head("CSR &amp; Campaigns", "Giving back to <em>our community.</em>", "Campaigns, events and awareness programmes — photos and details to be added by the iNeeds team.")}<div class="cards c4">' + ''.join(
-        f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in camps) + f'</div><p style="margin-top:1.6rem;font-size:.85rem;color:var(--mute)">CSR photographs and event descriptions {TBC}</p></div></section>'
+    body += f'<section class="sec" id="csr"><div class="wrap">{head("CSR &amp; Campaigns", "Giving back to <em>our community.</em>", "Campaigns, events and awareness programmes for the people around us.")}<div class="cards c4">' + ''.join(
+        f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in camps) + '</div></div></section>'
     body += band(R, 'Follow iNeeds on Instagram.', 'New arrivals, offers and moments from our stores.', btn(IG, '@chaithanya_ineeds', False, True))
-    page('gallery.html', 'Gallery, Videos &amp; CSR | iNeeds Opticals', 'Photos of iNeeds Opticals eye check-up camps, stores, team, founders and training, plus videos and CSR campaigns.', body, 'gallery.html')
+    page('gallery.html', 'Photo Gallery &amp; CSR | iNeeds Opticals', 'Photos of iNeeds Opticals eye check-up camps, stores, team, founders and training, plus CSR campaigns.', body, 'gallery.html')
 
 # ================================================================ CONTACT
 def contact():
@@ -976,8 +962,8 @@ def certs(R, s):
 def branch(s):
     R = '../../'
     others = ''.join(f'<a class="pin" href="{R}stores/{o["slug"]}/">{I["pin"]}{o["name"]}</a>' for o in STORES if o['slug'] != s['slug'])
-    addr = esc(s['address']) if s['address'] else f'{s["area"]} {TBC}'
-    facts = [f'{I["pin-o"]}{s["area"]}', f'{I["clock-o"]}{s["hours"] or "Timings to be confirmed"}']
+    addr = esc(s['address']) if s['address'] else s["area"]
+    facts = [f'{I["pin-o"]}{s["area"]}'] + ([f'{I["clock-o"]}{s["hours"]}'] if s["hours"] else [])
     if s['rating']: facts.append(f'{I["star-o"]}{s["rating"]} ★ · {s["reviews"]} Google reviews')
     if s['since']: facts.append(f'{I["star-o"]}Since {s["since"]}')
     wa = s['wa'] or MAIN_WA
@@ -997,12 +983,12 @@ def branch(s):
                 ('c-myopia', 'Myopia control', 'Lenses that help slow myopia in children.'), ('c-heart', 'After-sales care', 'Adjustments, repairs and guidance.')]
     if s['clinic']: services.insert(1, ('c-hosp', 'Eye clinic', s['clinic_txt']))
     team = (f'<figure class="media-r" style="aspect-ratio:16/10" data-reveal><img src="{R}assets/img/store-team.jpg" alt="The iNeeds {s["name"]} team" loading="lazy"></figure>' if s['slug'] == 'surathkal'
-            else f'<div class="ghost" data-reveal><div><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg><b>Store photos &amp; team</b>Photos of the {s["name"]} store and team will be added here.</div></div>')
+            else f'<figure class="media-r" style="aspect-ratio:16/10" data-reveal><img src="{R}assets/img/step-walkin-wide.webp" alt="An iNeeds team member helping a customer" loading="lazy"></figure>')
     body += f'''<section class="sec"><div class="wrap binfo">
   <div class="card" data-reveal><span class="eyebrow">Store details</span><h3 style="margin:.8rem 0 1.4rem;font-size:1.8rem">iNeeds {s["name"]}</h3>
     <dl><dt>Address</dt><dd>{addr}</dd><dt>Phone</dt><dd><a href="tel:{s["phone"]}">{s["phone_txt"]}</a>{f" · {s['landline']}" if s['landline'] else ''}</dd>
-    <dt>WhatsApp</dt><dd><a href="https://wa.me/{wa}" target="_blank" rel="noopener">Chat with this store</a>{'' if s['wa'] else ' <small style="color:var(--mute)">(main line until the store number is added)</small>'}</dd>
-    <dt>Timings</dt><dd>{s["hours"] or TBC}</dd><dt>Maps</dt><dd><a href="{s["maps"]}" target="_blank" rel="noopener">Open in Google Maps ↗</a></dd></dl></div>
+    <dt>WhatsApp</dt><dd><a href="https://wa.me/{wa}" target="_blank" rel="noopener">{"Chat with this store" if s["wa"] else "Chat with iNeeds"}</a></dd>
+    {f'<dt>Timings</dt><dd>{s["hours"]}</dd>' if s["hours"] else ''}<dt>Maps</dt><dd><a href="{s["maps"]}" target="_blank" rel="noopener">Open in Google Maps ↗</a></dd></dl></div>
   <div>{team}</div>
 </div></section>
 <section class="sec soft"><div class="wrap">{head("At this store", f"Everything for your eyes in <em>{s['name']}.</em>")}<div class="cards">''' + ''.join(f'<div class="card" data-reveal>{ic(i)}<h3>{t}</h3><p>{p}</p></div>' for i, t, p in services) + f'''</div></div></section>
