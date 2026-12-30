@@ -947,19 +947,12 @@ def contact():
 # ================================================================ BRANCH TEMPLATE
 # Certificates: the Ray-Ban one is for every store. The others belong to one store only (key = slug).
 CERT_ALL = [('cert-rayban', 'cert-rb', 'Ray-Ban Certified Store certificate, EssilorLuxottica', 'Ray-Ban Certified Store', 'Certified by EssilorLuxottica, the makers of Ray-Ban. Every Ray-Ban you buy here is genuine.')]
-CERT_STORE = {'surathkal': [
-    ('cert-zeiss', 'cert-zs', 'ZEISS Vision Partner certificate for Chaithanya I Needs, Surathkal', 'ZEISS Vision Partner', 'Our Surathkal store is a certified partner for ZEISS precision lenses.')]}
-
-# Testimonials shown under the certificates: logo, quote, name, role
-TESTI_STORE = {'surathkal': ('testi-alc', 'I Need Opticals provides excellent-quality eyewear with superb service. Mr. Yogish Naik gives personal attention and correct guidance. Great collection, reasonable prices, and fast service. Truly satisfied!', 'Dr. Priya', 'Subsidy Loan Consultant, ALC')}
-
-def testi(R, s):
-    if s['slug'] not in TESTI_STORE: return ''
-    img, q, name, role = TESTI_STORE[s['slug']]
-    return f'''<figure class="cert cert-t" data-reveal><div class="cert-ph"><div class="tst">
-  <img src="{R}assets/img/{img}.webp" alt="ALC logo" width="240" height="240" loading="lazy">
-  <blockquote>“{q}”</blockquote></div></div>
-  <figcaption><h3>Testimonial</h3><p>{name}, {role}</p></figcaption></figure>'''
+ZEISS = ('cert-zeiss', 'cert-zs', 'ZEISS Vision Partner certificate for Chaithanya I Needs, Surathkal', 'ZEISS Vision Partner')
+CERT_STORE = {
+    'surathkal': [ZEISS + ('Our Surathkal store is a certified partner for ZEISS precision lenses.',),
+                  ('cert-testimonial', 'cert-ts', 'Testimonial certificate from Dr. Priya, ALC: I Need Opticals provides excellent-quality eyewear with superb service', 'Testimonial', 'From Dr. Priya, Subsidy Loan Consultant, ALC.')],
+    # the certificate itself is issued to Surathkal, so the caption says so
+    'kundapura': [ZEISS + ('iNeeds is a ZEISS Vision Partner. Certificate issued to our Surathkal store.',)]}
 
 def certs(R, s):
     items = CERT_ALL + CERT_STORE.get(s['slug'], [])
@@ -971,7 +964,7 @@ def certs(R, s):
   <div><span class="eyebrow">Certifications</span><h2 class="h2" data-split>{t.replace("Certified Store", "<em>Certified Store.</em>")}</h2><p class="lead" data-reveal>{p}</p></div>
 </div></section>'''
     cards = ''.join(f'<figure class="cert" data-reveal>{fig(f, c, alt)}<figcaption><h3>{t}</h3><p>{p}</p></figcaption></figure>' for f, c, alt, t, p in items)
-    return f'<section class="sec" id="certifications"><div class="wrap">{head("Certifications", "Certified and <em>trusted.</em>", f"The certificates and kind words you will find on the wall at our {s['name']} store.")}<div class="certs">{cards}{testi(R, s)}</div></div></section>'
+    return f'<section class="sec" id="certifications"><div class="wrap">{head("Certifications", "Certified and <em>trusted.</em>", "Partnerships and recognition from names you know.")}<div class="certs c{len(items)}">{cards}</div></div></section>'
 
 def branch(s):
     R = '../../'
